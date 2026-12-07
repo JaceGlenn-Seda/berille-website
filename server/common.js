@@ -1,0 +1,55 @@
+// Shared helpers for the Cloudflare Pages Functions in /functions/api.
+// Settings come from Cloudflare → Pages project → Settings → Variables and secrets.
+
+export const json = (data, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
+
+// Escape anything a visitor typed before it goes into an HTML email.
+export const esc = (v) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+export const clean = (v, max) => String(v ?? "").trim().slice(0, max);
+export const isEmail = (v) => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(v);
+
+export function settings(env) {
+  return {
+    supabaseUrl: env.SUPABASE_URL || env.VITE_SUPABASE_URL,
+    supabaseKey: env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY,
+    resendKey: env.RESEND_API_KEY,
+    office: env.OFFICE_EMAIL || "berillepublisherslimited@gmail.com",
+    from: env.MAIL_FROM || "Berille Publishers <onboarding@resend.dev>",
+  };
+}
+
+// Talk to the Supabase database with the public key: row-level security decides what is allowed.
+export async function db(cfg, path, init = {}) {
+  const res = await fetch(`${cfg.supabaseUrl}/rest/v1/${path}`, {
+    ...init,
+    headers: {
+      apikey: cfg.supabaseKey,
+      Authorization: `Bearer ${cfg.supabaseKey}`,
+      "Content-Type": "application/json",
+      Prefer: "return=minimal",
+      ...(init.headers || {}),
+    },
+  });
+  if (!res.ok) throw new Error(`Database error ${res.status}: ${await res.text()}`);
+  return res.status === 204 || res.headers.get("content-length") === "0" ? null : res.json().catch(() => null);
+}
+
+// Send one email through Resend. Never throws: a failed email must not lose a saved request.
+export async function sendMail(cfg, { to, subject, html, replyTo }) {
+  if (!cfg.resendKey) return { skipped: "RESEND_API_KEY not set" };
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${cfg.resendKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: cfg.from, to: [to], subject, html, reply_to: replyTo || cfg.office }),
+    });
+    return res.ok ? { ok: true } : { error: await res.text() };
+  } catch (e) {
+    return { error: String(e) };
+  }
+}
+
+export const signature = `<p style="color:#555">Berille Publishers<br/>+254 119 444 111 · berillepublisherslimited@gmail.com<br/>Speed Printers Building, 10 Kirinyaga Road, Nairobi</p>`;

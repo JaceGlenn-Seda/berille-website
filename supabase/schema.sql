@@ -331,3 +331,12 @@ create policy "manuscripts: read own or admin" on storage.objects
 -- After you sign up on the website, make yourself admin (change the email):
 --   update public.profiles set role = 'admin' where email = 'you@example.com';
 -- ---------------------------------------------------------------------
+
+-- ---------------------------------------------------------------------------
+-- API access. Newer Supabase projects may not expose new tables to the API
+-- automatically, so grant it explicitly. Row-level security above still decides
+-- which rows each visitor can read or change.
+-- ---------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to anon, authenticated;
+grant execute on all functions in schema public to anon, authenticated;

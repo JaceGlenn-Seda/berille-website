@@ -1,4 +1,4 @@
-import { json, esc, clean, isEmail, settings, db, sendMail, signature } from "../../server/common.js";
+import { json, esc, clean, isEmail, settings, db, sendMail, signature } from "./common.js";
 
 export async function onRequestPost({ request, env }) {
   const cfg = settings(env);

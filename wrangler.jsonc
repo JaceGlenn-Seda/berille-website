@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "berille-website",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Public values only. Secrets (RESEND_API_KEY) go in Cloudflare → Settings → Variables and secrets.
+  "vars": {
+    "SUPABASE_URL": "https://ydiyofxvzdlfjowwqbbk.supabase.co",
+    "SUPABASE_ANON_KEY": "sb_publishable_Qb0vaAjVh9rZ_uSXx0p03g_Bp_iAVNu",
+    "OFFICE_EMAIL": "berillepublisherslimited@gmail.com"
+  }
+}

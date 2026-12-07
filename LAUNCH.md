@@ -18,7 +18,11 @@ Cloudflare → berillepublishers.com → DNS → Records must include:
 The MX record keeps the @berillepublishers.com Google email working. The two CNAMEs keep the old
 site up until step 4. Then tell Karl to save the nameserver change.
 
-## 3. Create the Pages project
+## 3. Cloudflare Worker (project berille-website)
+Settings live in `wrangler.jsonc` and `.env.production`, so every push to main redeploys automatically.
+Only secret to add: Worker → Settings → Variables and secrets → `RESEND_API_KEY` (type Secret), plus `MAIL_FROM` once the domain is verified in Resend.
+
+## 3b. Older Pages notes (not used)
 Workers & Pages → Create → Pages → Connect to Git → `berille-website`
 - Framework preset: **Vite** · Build command: `npm run build` · Output directory: `dist`
 - Variables and secrets (Production):

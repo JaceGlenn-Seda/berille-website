@@ -9,6 +9,9 @@ import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
 import { safeReturnTo } from "@/lib/authReturnTo";
 
+// Google sign-in shows only once the Google provider is switched on in Supabase (VITE_GOOGLE_LOGIN=true).
+const GOOGLE_LOGIN = import.meta.env.VITE_GOOGLE_LOGIN === "true";
+
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -53,6 +56,7 @@ export default function Login() {
         </>
       }
     >
+      {GOOGLE_LOGIN && (<>
       <Button
         variant="outline"
         className="w-full h-12 text-sm font-medium mb-6"
@@ -70,6 +74,7 @@ export default function Login() {
           <span className="bg-card px-3 text-muted-foreground">or</span>
         </div>
       </div>
+      </>)}
 
       {error && (
         <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">

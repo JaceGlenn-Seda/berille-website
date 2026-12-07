@@ -3,6 +3,8 @@
   "name": "berille-website",
   "main": "worker/index.js",
   "compatibility_date": "2025-11-01",
+  // Keep variables added in the Cloudflare dashboard when GitHub pushes redeploy the site.
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

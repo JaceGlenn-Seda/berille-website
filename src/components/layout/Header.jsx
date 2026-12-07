@@ -1,12 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Search, ShoppingBag, User, Menu, X, Phone, Mail } from "lucide-react";
+import { Search, ShoppingBag, User, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
-import {
-  PHONE_PRIMARY, PHONE_SECONDARY, PHONE_PRIMARY_LABEL, PHONE_SECONDARY_LABEL,
-  EMAIL, WHATSAPP,
-} from "@/lib/brand";
 import { useCart } from "@/lib/cart";
 import HeaderNav from "./HeaderNav";
 import HeaderMobileNav from "./HeaderMobileNav";
@@ -41,35 +36,6 @@ export default function Header() {
 
   return (
     <>
-      <div className="bg-primary text-primary-foreground/90">
-        <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
-          <div className="flex h-9 items-center justify-center gap-6 text-[13px] font-medium sm:hidden">
-            <a href={`tel:${PHONE_PRIMARY}`} className="flex items-center gap-1.5 whitespace-nowrap">
-              <Phone className="w-3.5 h-3.5" />{PHONE_PRIMARY_LABEL}
-            </a>
-            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 whitespace-nowrap text-[#25D366]">
-              <WhatsAppIcon className="w-5 h-5" />WhatsApp Us
-            </a>
-          </div>
-          <div className="hidden h-9 items-center justify-between gap-4 text-[13px] font-medium sm:flex">
-            <div className="flex min-w-0 items-center gap-6">
-              <a href={`tel:${PHONE_PRIMARY}`} className="flex items-center gap-1.5 whitespace-nowrap hover:text-accent">
-                <Phone className="w-3.5 h-3.5" />{PHONE_PRIMARY_LABEL}
-              </a>
-              <a href={`tel:${PHONE_SECONDARY}`} className="flex items-center gap-1.5 whitespace-nowrap hover:text-accent">
-                <Phone className="w-3.5 h-3.5" />{PHONE_SECONDARY_LABEL}
-              </a>
-              <a href={`mailto:${EMAIL}`} className="hidden min-w-0 items-center gap-1.5 hover:text-accent md:flex">
-                <Mail className="w-3.5 h-3.5 shrink-0" /><span className="truncate">{EMAIL}</span>
-              </a>
-            </div>
-            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="flex shrink-0 items-center gap-1.5 text-[#25D366] hover:text-[#25D366]/80">
-              <WhatsAppIcon className="w-5 h-5" />WhatsApp Us
-            </a>
-          </div>
-        </div>
-      </div>
-
       <header
         className={`sticky top-0 z-40 transition-all duration-500 ease-out ${hidden ? "-translate-y-full" : ""}
           border-b backdrop-blur-2xl backdrop-saturate-150

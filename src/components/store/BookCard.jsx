@@ -15,7 +15,7 @@ export default function BookCard({ book }) {
   return (
     <div className="group">
       <Link to={`/book/${book.slug}`} className="block relative">
-        <div ref={ref} onMouseMove={move} onMouseLeave={leave} className="transition-transform duration-200 ease-out relative">
+        <div ref={ref} onMouseMove={move} onMouseLeave={leave} className="transition-transform duration-200 ease-out relative overflow-hidden rounded-sm">
           <BookCover book={book} className="w-full" />
           {book.demo && <span className="absolute top-2 left-2 bg-white/90 text-primary text-[10px] font-mono uppercase tracking-wider px-2 py-1 rounded-full">Demo</span>}
           {book.readable_online && <span className="absolute top-2 right-2 bg-accent text-accent-foreground text-[10px] font-mono uppercase tracking-wider px-2 py-1 rounded-full">Read online</span>}

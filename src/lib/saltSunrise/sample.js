@@ -1,0 +1,28 @@
+// Sample excerpt text for the demo book "Salt & Sunrise" (sample data, written for the prototype).
+export const SAMPLE_PARAS = [
+  { chapter: "Chapter One · The Dhow", text: "Before the sun had cleared the mangroves, Zawadi was already knee-deep in the shallows, tying the last knot on a net that had belonged to three generations of her family." },
+  { text: "The village of Mkunguni woke slowly. Smoke curled from kitchens, a radio murmured the news from Mombasa, and somewhere an old man was arguing with a goat. Zawadi loved this hour best, when the whole coast seemed to hold its breath." },
+  { text: "Her grandfather had called it the hour of promises. 'Everything you say to the sea at sunrise,' he used to tell her, 'the sea remembers.' She had laughed at him then. She was not laughing now." },
+  { text: "The dhow lay beached beyond the rocks, her blue paint peeling like old sunburn. Mzee Juma had named her Alfajiri, the dawn, and for forty years she had carried fish, passengers, and once, famously, a wedding party and a very nervous cow." },
+  { text: "The lawyer's letter arrived on a Tuesday. Zawadi read it standing on the jetty, and then read it again, because the first time the words had refused to settle into sense." },
+  { text: "'To my granddaughter Zawadi,' it began, 'I leave the Alfajiri, my nets, and the contents of the small tin box beneath the third plank. Open it only when you are ready to ask the question I never could.'" },
+  { chapter: "Chapter Two · The Tin Box", text: "She did not open it that night. She sat on the porch with the box in her lap while the lamp moths gathered and her mother pretended not to watch from the doorway." },
+  { text: "'Whatever is in there,' her mother said at last, 'it has waited forty years. It can wait for your supper.' It was the kind of thing she said when she was afraid, and both of them knew it." },
+  { text: "They ate in silence: rice, coconut beans, a little grilled kingfish. The salt in the fish tasted sharper than usual, as if the whole evening had been seasoned with something unspoken." },
+  { text: "Later, when the village had gone quiet and the tide had turned, Zawadi carried the box down to the water. The moon laid a long white road across the bay, and for a moment she imagined walking straight along it." },
+  { text: "The lock gave way on the second try. Inside lay a folded map drawn in pencil, a brass compass with a cracked glass, and a photograph of a young woman she had never seen, laughing into the wind." },
+  { text: "On the back of the photograph, in her grandfather's careful hand, were four words: 'She is still waiting.'" },
+  { chapter: "Chapter Three · Low Tide", text: "By morning the whole village knew something had happened. Mkunguni had no secrets, only delays, and the news travelled from the baker to the mosque to the fish market before Zawadi had finished her tea." },
+  { text: "'Is it true Mzee left you treasure?' asked Baraka, who sold mandazi and opinions in equal measure. 'Only questions,' said Zawadi, and that, strangely, made him believe her." },
+  { text: "She spent the morning with the map spread across the kitchen table. The pencil lines traced the coast north past Kipini, past the old Portuguese stones, to a cove that no fisherman she knew had ever named." },
+  { text: "'That's Ras Kiamboni,' her uncle said, squinting over her shoulder. 'Nobody goes there. The currents are wrong. The water is wrong. Your grandfather went once, and came back quiet for a month.'" },
+  { text: "Zawadi folded the map along its old creases. Outside, the Alfajiri rocked gently at her mooring, the way a patient animal waits to be asked." },
+  { text: "She told no one her plan, which in Mkunguni meant that by noon everyone had advice. Fatuma from the tailor's offered a lifejacket she had sewn herself. The old man with the goat offered a prayer." },
+  { text: "That evening Zawadi checked the engine, the sail, the water cans and the weather. Then, because her grandfather would have wanted it, she walked to the end of the jetty and spoke her promise out loud to the sea." },
+  { text: "She promised to bring the Alfajiri home. She promised to find the woman in the photograph. She did not promise to be unafraid, because even the sea has no patience for liars." },
+  { chapter: "Chapter Four · Departure", text: "They left before dawn, Zawadi at the tiller and Baraka, against every instruction, curled in the bow with a flask of tea and a bag of mandazi he swore were for emergencies." },
+  { text: "The first hour was easy. The wind came soft from the south, the sail filled, and the lights of Mkunguni shrank behind them until they were only a handful of golden seeds scattered on the dark." },
+  { text: "Then the sun rose. It rose the way it does only on the Indian Ocean, not gradually but all at once, a door thrown open on a room made entirely of gold, and Zawadi understood what her grandfather had meant." },
+  { text: "'Look at that,' Baraka whispered, his mouth full of mandazi. For once he had nothing to add, and the two of them sailed on in a silence that felt like a kind of prayer." },
+  { text: "Hours passed. The coast slid by in long green ribbons: casuarina, mangrove, sand the colour of old paper. A pod of dolphins kept pace with them for a mile, then vanished without ceremony." }
+];

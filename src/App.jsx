@@ -1,0 +1,89 @@
+import { Toaster } from "@/components/ui/toaster"
+import { QueryClientProvider } from '@tanstack/react-query'
+import { queryClientInstance } from '@/lib/query-client'
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
+import PageNotFound from './lib/PageNotFound';
+import { AuthProvider, useAuth } from '@/lib/AuthContext';
+import UserNotRegisteredError from '@/components/UserNotRegisteredError';
+import ScrollToTop from './components/ScrollToTop';
+import SmoothScroll from './components/SmoothScroll';
+import ProtectedRoute from '@/components/ProtectedRoute';
+import Layout from '@/components/layout/Layout';
+import Home from '@/pages/Home';
+import Bookstore from '@/pages/Bookstore';
+import BookPage from '@/pages/BookPage';
+import Pricing from '@/pages/Pricing';
+import Publish from '@/pages/Publish';
+import Cart from '@/pages/Cart';
+import PrintPrices from '@/pages/PrintPrices';
+import IsbnRegistration from '@/pages/IsbnRegistration';
+import Contact from '@/pages/Contact';
+import Dashboard from '@/pages/Dashboard';
+import Reader from '@/pages/Reader';
+import Login from '@/pages/Login';
+import Register from '@/pages/Register';
+import ForgotPassword from '@/pages/ForgotPassword';
+import ResetPassword from '@/pages/ResetPassword';
+
+const AuthenticatedApp = () => {
+  const { isLoadingAuth, isLoadingPublicSettings, authError } = useAuth();
+
+  // Show loading spinner while checking app public settings or auth
+  if (isLoadingPublicSettings || isLoadingAuth) {
+    return (
+      <div className="fixed inset-0 flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
+      </div>
+    );
+  }
+
+  // Handle authentication errors
+  if (authError && authError.type === 'user_not_registered') {
+    return <UserNotRegisteredError />;
+  }
+
+  // Render the main app (the bookstore is public; only the dashboard requires login)
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/read/:slug" element={<Reader />} />
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/bookstore" element={<Bookstore />} />
+        <Route path="/book/:slug" element={<BookPage />} />
+        <Route path="/pricing" element={<Pricing />} />
+        <Route path="/publish" element={<Publish />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/print-prices" element={<PrintPrices />} />
+        <Route path="/isbn-registration" element={<IsbnRegistration />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+        </Route>
+      </Route>
+      <Route path="*" element={<PageNotFound />} />
+    </Routes>
+  );
+};
+
+
+function App() {
+
+  return (
+    <AuthProvider>
+      <QueryClientProvider client={queryClientInstance}>
+        <Router>
+          <ScrollToTop />
+          <SmoothScroll />
+          <AuthenticatedApp />
+        </Router>
+        <Toaster />
+      </QueryClientProvider>
+    </AuthProvider>
+  )
+}
+
+export default App

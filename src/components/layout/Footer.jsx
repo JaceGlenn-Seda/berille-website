@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Facebook, Twitter, Instagram, MessageCircle, Phone, Mail, Globe, MapPin } from "lucide-react";
+import { Facebook, Twitter, Instagram, Phone, Mail, Globe, MapPin } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Logo from "@/components/Logo";
 import {
   PHONE_PRIMARY, PHONE_SECONDARY, PHONE_PRIMARY_LABEL, PHONE_SECONDARY_LABEL,
@@ -35,7 +36,7 @@ export default function Footer() {
             <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" className="w-10 h-10 rounded-full border border-white/30 grid place-items-center hover:bg-white/10"><Facebook className="w-4 h-4" /></a>
             <a href="https://twitter.com" target="_blank" rel="noreferrer" aria-label="Twitter" className="w-10 h-10 rounded-full border border-white/30 grid place-items-center hover:bg-white/10"><Twitter className="w-4 h-4" /></a>
             <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-full border border-white/30 grid place-items-center hover:bg-white/10"><Instagram className="w-4 h-4" /></a>
-            <a href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="w-10 h-10 rounded-full border border-white/30 grid place-items-center hover:bg-white/10"><MessageCircle className="w-4 h-4" /></a>
+            <a href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="w-10 h-10 rounded-full border border-white/30 grid place-items-center hover:bg-white/10"><WhatsAppIcon variant="white" className="w-5 h-5" /></a>
           </div>
         </div>
         <div className="grid sm:grid-cols-3 gap-10">
@@ -68,8 +69,8 @@ export default function Footer() {
               <a href={WEBSITE} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 opacity-85 hover:opacity-100"><Globe className="w-4 h-4 text-accent" />{WEBSITE_LABEL}</a>
             </div>
             <div className="pt-2 md:flex md:justify-end">
-              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-accent-foreground text-xs font-medium">
-                <MessageCircle className="w-4 h-4" />Chat on WhatsApp
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] text-white text-xs font-medium hover:bg-[#1ebe5b]">
+                <WhatsAppIcon variant="white" className="w-4 h-4" />Chat on WhatsApp
               </a>
             </div>
           </div>

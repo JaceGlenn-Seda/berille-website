@@ -2,6 +2,7 @@ import {
   PHONE_PRIMARY, PHONE_SECONDARY, PHONE_PRIMARY_LABEL, PHONE_SECONDARY_LABEL,
   EMAIL, WEBSITE, WEBSITE_LABEL, WHATSAPP, ADDRESS,
 } from "@/lib/brand";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 export default function ContactBand() {
   return (
@@ -22,7 +23,7 @@ export default function ContactBand() {
             <div>Web: <a className="underline text-primary" href={WEBSITE} target="_blank" rel="noreferrer">{WEBSITE_LABEL}</a></div>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="px-7 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium">Chat on WhatsApp</a>
+            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#25D366] text-white text-sm font-medium hover:bg-[#1ebe5b]"><WhatsAppIcon variant="white" className="w-5 h-5" />Chat on WhatsApp</a>
             <a href={`mailto:${EMAIL}`} className="px-7 py-3 rounded-full border border-primary text-primary text-sm font-medium">Email us</a>
           </div>
         </div>

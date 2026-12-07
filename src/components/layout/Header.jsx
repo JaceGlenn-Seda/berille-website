@@ -43,30 +43,28 @@ export default function Header() {
     <>
       <div className="bg-primary text-primary-foreground/90">
         <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
-          <div className="flex h-9 items-center justify-center gap-5 text-[13px] font-medium sm:hidden">
+          <div className="flex h-9 items-center justify-center gap-6 text-[13px] font-medium sm:hidden">
             <a href={`tel:${PHONE_PRIMARY}`} className="flex items-center gap-1.5 whitespace-nowrap">
               <Phone className="w-3.5 h-3.5" />{PHONE_PRIMARY_LABEL}
             </a>
             <a href={WHATSAPP} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 whitespace-nowrap text-[#25D366]">
-              <WhatsAppIcon className="w-4 h-4" />WhatsApp Us
+              <WhatsAppIcon className="w-5 h-5" />WhatsApp Us
             </a>
           </div>
           <div className="hidden h-9 items-center justify-between gap-4 text-[13px] font-medium sm:flex">
-            <div className="flex min-w-0 items-center gap-3">
+            <div className="flex min-w-0 items-center gap-6">
               <a href={`tel:${PHONE_PRIMARY}`} className="flex items-center gap-1.5 whitespace-nowrap hover:text-accent">
                 <Phone className="w-3.5 h-3.5" />{PHONE_PRIMARY_LABEL}
               </a>
-              <span className="opacity-50">·</span>
               <a href={`tel:${PHONE_SECONDARY}`} className="flex items-center gap-1.5 whitespace-nowrap hover:text-accent">
                 <Phone className="w-3.5 h-3.5" />{PHONE_SECONDARY_LABEL}
               </a>
-              <span className="hidden opacity-50 md:inline">·</span>
               <a href={`mailto:${EMAIL}`} className="hidden min-w-0 items-center gap-1.5 hover:text-accent md:flex">
                 <Mail className="w-3.5 h-3.5 shrink-0" /><span className="truncate">{EMAIL}</span>
               </a>
             </div>
             <a href={WHATSAPP} target="_blank" rel="noreferrer" className="flex shrink-0 items-center gap-1.5 text-[#25D366] hover:text-[#25D366]/80">
-              <WhatsAppIcon className="w-4 h-4" />WhatsApp Us
+              <WhatsAppIcon className="w-5 h-5" />WhatsApp Us
             </a>
           </div>
         </div>
@@ -79,7 +77,7 @@ export default function Header() {
             ? "bg-background/70 border-border/70 shadow-[0_10px_40px_-18px_rgba(0,20,50,0.35)]"
             : "bg-background/35 border-white/50 shadow-[0_1px_0_0_rgba(255,255,255,0.4)_inset]"}`}
       >
-        <div className="mx-auto max-w-[1400px] px-5 lg:px-10 h-16 lg:h-[72px] grid grid-cols-[1fr_auto_1fr] items-center gap-4 lg:gap-6">
+        <div className="mx-auto max-w-[1400px] px-5 lg:px-10 h-16 lg:h-[72px] flex items-center justify-between gap-4 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-6">
           <Link to="/" aria-label="Berille Publishers home" className="shrink-0 justify-self-start">
             <Logo className="h-9 lg:h-11 w-auto transition-transform duration-300 hover:scale-[1.02]" />
           </Link>

@@ -1,4 +1,5 @@
-import { Phone, Mail, Globe, MapPin, MessageCircle, Clock } from "lucide-react";
+import { Phone, Mail, Globe, MapPin, Clock } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import {
   PHONE_PRIMARY, PHONE_SECONDARY, PHONE_PRIMARY_LABEL, PHONE_SECONDARY_LABEL,
   EMAIL, WEBSITE, WEBSITE_LABEL, WHATSAPP, ADDRESS,
@@ -20,7 +21,7 @@ export default function Contact() {
           <h1 className="text-5xl lg:text-7xl font-semibold leading-[0.95]">Talk to Berille</h1>
           <p className="mt-5 max-w-xl text-white/80">Publishing, printing, branding or a manuscript you'd like us to read — reach the team in Nairobi.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-accent text-accent-foreground text-sm font-medium"><MessageCircle className="w-4 h-4" />Chat on WhatsApp</a>
+            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#25D366] text-white text-sm font-medium hover:bg-[#1ebe5b]"><WhatsAppIcon variant="white" className="w-5 h-5" />Chat on WhatsApp</a>
             <a href={`mailto:${EMAIL}`} className="px-7 py-3.5 rounded-full border border-white/60 text-sm font-medium">Email us</a>
           </div>
         </div>

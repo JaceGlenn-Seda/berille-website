@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Facebook, Twitter, Instagram, Phone, Mail, Globe, MapPin } from "lucide-react";
+import { Facebook, Twitter, Instagram, ArrowRight } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Logo from "@/components/Logo";
 import {
   PHONE_PRIMARY, PHONE_SECONDARY, PHONE_PRIMARY_LABEL, PHONE_SECONDARY_LABEL,
-  EMAIL, WEBSITE, WEBSITE_LABEL, WHATSAPP, ADDRESS,
+  EMAIL, WHATSAPP, ADDRESS,
 } from "@/lib/brand";
 import { useToast } from "@/components/ui/use-toast";
 
@@ -15,6 +15,16 @@ const GROUPS = [
   ["Berille", [["Services", "/#services"], ["About", "/#about"], ["Contact", "/contact"]]],
 ];
 
+const SOCIALS = [
+  ["Facebook", "https://facebook.com", <Facebook key="f" className="w-4 h-4" />],
+  ["Instagram", "https://instagram.com", <Instagram key="i" className="w-4 h-4" />],
+  ["X / Twitter", "https://twitter.com", <Twitter key="t" className="w-4 h-4" />],
+  ["WhatsApp", WHATSAPP, <WhatsAppIcon key="w" variant="white" className="w-4 h-4" />],
+];
+
+const heading = "text-[11px] font-medium uppercase tracking-[0.2em] text-accent mb-5";
+const link = "text-white/75 hover:text-white transition-colors";
+
 export default function Footer() {
   const [email, setEmail] = useState("");
   const { toast } = useToast();
@@ -23,59 +33,73 @@ export default function Footer() {
     toast({ title: "Thank you", description: "You're on the list for new releases and publishing tips." });
     setEmail("");
   };
+
   return (
-    <footer className="bg-primary text-primary-foreground mt-0">
-      <div className="mx-auto max-w-[1400px] px-5 lg:px-10 py-20 grid gap-14 lg:grid-cols-[1.2fr_2fr]">
-        <div>
-          <h3 className="font-heading text-3xl lg:text-4xl leading-tight">Get new releases and publishing tips</h3>
-          <form onSubmit={sub} className="mt-6 flex gap-2 max-w-md">
-            <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" className="flex-1 h-12 rounded-full bg-white/10 border border-white/25 px-5 text-sm placeholder:text-white/60 outline-none focus:border-accent" />
-            <button className="h-12 px-6 rounded-full bg-accent text-accent-foreground text-sm font-medium">Subscribe</button>
-          </form>
-          <div className="mt-8 flex gap-3">
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" className="w-10 h-10 rounded-full border border-white/30 grid place-items-center hover:bg-white/10"><Facebook className="w-4 h-4" /></a>
-            <a href="https://twitter.com" target="_blank" rel="noreferrer" aria-label="Twitter" className="w-10 h-10 rounded-full border border-white/30 grid place-items-center hover:bg-white/10"><Twitter className="w-4 h-4" /></a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-full border border-white/30 grid place-items-center hover:bg-white/10"><Instagram className="w-4 h-4" /></a>
-            <a href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="w-10 h-10 rounded-full border border-white/30 grid place-items-center hover:bg-white/10"><WhatsAppIcon variant="white" className="w-5 h-5" /></a>
+    <footer className="bg-background px-3 pb-3 sm:px-5 sm:pb-5">
+      <div className="mx-auto max-w-[1400px] rounded-[28px] bg-primary text-primary-foreground px-6 sm:px-10 lg:px-14 pt-14 pb-8">
+
+        {/* Top: brand + newsletter */}
+        <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="min-w-0 max-w-sm">
+            <Logo tone="light" className="h-11 w-auto" />
+            <p className="mt-5 text-sm leading-relaxed text-white/70">
+              Publishing, printing and bookselling from Nairobi. Bring your manuscript, we'll help you put it in readers' hands.
+            </p>
+          </div>
+          <div className="min-w-0 w-full lg:w-[440px]">
+            <p className="font-heading text-xl mb-4">Get new releases and publishing tips</p>
+            <form onSubmit={sub} className="flex items-center rounded-full border border-white/30 bg-white/5 p-1.5 focus-within:border-accent transition-colors">
+              <input
+                required type="email" value={email} onChange={(e) => setEmail(e.target.value)}
+                placeholder="Your email" aria-label="Email address"
+                className="min-w-0 flex-1 bg-transparent px-4 text-sm placeholder:text-white/50 outline-none"
+              />
+              <button className="inline-flex shrink-0 items-center gap-2 h-10 px-4 sm:px-5 rounded-full bg-accent text-accent-foreground text-sm font-medium hover:brightness-105">
+                Subscribe <ArrowRight className="hidden sm:block w-4 h-4" />
+              </button>
+            </form>
           </div>
         </div>
-        <div className="grid sm:grid-cols-3 gap-10">
+
+        <div className="my-12 h-px bg-white/15" />
+
+        {/* Middle: link columns + contact column */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
           {GROUPS.map(([t, links]) => (
             <div key={t}>
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-4">{t}</div>
+              <div className={heading}>{t}</div>
               <ul className="space-y-3 text-sm">
                 {links.map(([l, to]) => (
-                  <li key={l}>{to.includes("#") ? <a href={to} className="opacity-85 hover:opacity-100">{l}</a> : <Link to={to} className="opacity-85 hover:opacity-100">{l}</Link>}</li>
+                  <li key={l}>{to.includes("#") ? <a href={to} className={link}>{l}</a> : <Link to={to} className={link}>{l}</Link>}</li>
                 ))}
               </ul>
             </div>
           ))}
-        </div>
-      </div>
-      <div className="border-t border-white/15">
-        <div className="mx-auto max-w-[1400px] px-5 lg:px-10 py-10 grid gap-10 md:grid-cols-[auto_1fr] items-start">
-          <Logo tone="light" />
-          <div className="md:text-right space-y-2 text-sm">
-            <div className="flex items-start gap-2 md:justify-end">
-              <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-accent" />
-              <span className="opacity-85">{ADDRESS}</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 md:justify-end">
-              <a href={`tel:${PHONE_PRIMARY}`} className="inline-flex items-center gap-2 opacity-85 hover:opacity-100"><Phone className="w-4 h-4 text-accent" />{PHONE_PRIMARY_LABEL}</a>
-              <a href={`tel:${PHONE_SECONDARY}`} className="inline-flex items-center gap-2 opacity-85 hover:opacity-100"><Phone className="w-4 h-4 text-accent" />{PHONE_SECONDARY_LABEL}</a>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 md:justify-end">
-              <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 opacity-85 hover:opacity-100"><Mail className="w-4 h-4 text-accent" />{EMAIL}</a>
-              <a href={WEBSITE} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 opacity-85 hover:opacity-100"><Globe className="w-4 h-4 text-accent" />{WEBSITE_LABEL}</a>
-            </div>
-            <div className="pt-2 md:flex md:justify-end">
-              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] text-white text-xs font-medium hover:bg-[#1ebe5b]">
-                <WhatsAppIcon variant="white" className="w-4 h-4" />Chat on WhatsApp
-              </a>
-            </div>
+          <div className="col-span-2 md:col-span-1">
+            <div className={heading}>Visit or call</div>
+            <ul className="space-y-3 text-sm">
+              <li className="text-white/75 leading-relaxed">{ADDRESS}</li>
+              <li><a href={`tel:${PHONE_PRIMARY}`} className={link}>{PHONE_PRIMARY_LABEL}</a></li>
+              <li><a href={`tel:${PHONE_SECONDARY}`} className={link}>{PHONE_SECONDARY_LABEL}</a></li>
+              <li><a href={`mailto:${EMAIL}`} className={`${link} break-all`}>{EMAIL}</a></li>
+            </ul>
           </div>
         </div>
-        <div className="text-center text-xs opacity-60 pb-8">© {new Date().getFullYear()} Berille Publishers. All prices in KES.</div>
+
+        <div className="mt-14 mb-6 h-px bg-white/15" />
+
+        {/* Bottom: copyright + socials */}
+        <div className="flex flex-col-reverse gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-white/55">© {new Date().getFullYear()} Berille Publishers Ltd · All prices in KES</p>
+          <div className="flex gap-2">
+            {SOCIALS.map(([label, href, icon]) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}
+                className="w-9 h-9 rounded-full border border-white/25 grid place-items-center text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+                {icon}
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     </footer>
   );

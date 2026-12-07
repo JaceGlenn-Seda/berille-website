@@ -1,0 +1,24 @@
+{
+  "name": "QuoteRequest",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "email": { "type": "string" },
+    "phone": { "type": "string" },
+    "service": { "type": "string" },
+    "material": { "type": "string" },
+    "sides": { "type": "string" },
+    "quantity": { "type": "number" },
+    "lamination": { "type": "string" },
+    "foil": { "type": "string" },
+    "total_kes": { "type": "number" },
+    "status": { "type": "string", "enum": ["new", "contacted", "quoted", "closed"], "default": "new", "enumColors": ["blue", "yellow", "purple", "gray"] }
+  },
+  "required": ["name", "email", "total_kes"],
+  "rls": {
+    "create": {},
+    "read": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

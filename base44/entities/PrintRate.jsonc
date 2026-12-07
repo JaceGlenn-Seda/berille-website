@@ -1,0 +1,23 @@
+{
+  "name": "PrintRate",
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "description": "Paper printing, Stickers, Banners, Lamination or Foil",
+      "enum": ["Paper printing", "Stickers", "Banners", "Lamination", "Foil"],
+      "enumColors": ["blue", "purple", "pink", "green", "yellow"]
+    },
+    "item": { "type": "string", "description": "Material, e.g. Bond 70gsm, Frost, PVC 1.07, Matte, Gold" },
+    "option": { "type": "string", "description": "Single-sided / Double-sided for paper, Per piece for stickers and banners, Add-on for lamination and foil" },
+    "price_kes": { "type": "number", "description": "Price per unit in KES. Leave empty when the price is on request." },
+    "sort_order": { "type": "number", "description": "Controls the order rows appear in the price list" }
+  },
+  "required": ["category", "item"],
+  "rls": {
+    "read": {},
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

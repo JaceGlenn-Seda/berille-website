@@ -1,0 +1,20 @@
+{
+  "name": "IsbnRequest",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "email": { "type": "string" },
+    "phone": { "type": "string" },
+    "book_title": { "type": "string" },
+    "pages": { "type": "number" },
+    "description": { "type": "string" },
+    "status": { "type": "string", "enum": ["new", "in_progress", "done"], "default": "new", "enumColors": ["blue", "yellow", "green"] }
+  },
+  "required": ["name", "email", "book_title"],
+  "rls": {
+    "create": {},
+    "read": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

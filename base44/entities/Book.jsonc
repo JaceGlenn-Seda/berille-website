@@ -1,0 +1,35 @@
+{
+  "name": "Book",
+  "type": "object",
+  "properties": {
+    "title": { "type": "string" },
+    "slug": { "type": "string" },
+    "author": { "type": "string" },
+    "category": { "type": "string" },
+    "blurb": { "type": "string" },
+    "author_bio": { "type": "string" },
+    "quote": { "type": "string", "description": "Short author quote shown in the editorial bookstore" },
+    "cover_image": { "type": "string" },
+    "cover_colour": { "type": "string" },
+    "pages": { "type": "number" },
+    "trim_size": { "type": "string" },
+    "binding": { "type": "string" },
+    "isbn": { "type": "string" },
+    "price_paperback": { "type": "number" },
+    "price_hardcover": { "type": "number" },
+    "readable_online": { "type": "boolean" },
+    "rating": { "type": "number" },
+    "review_count": { "type": "number" },
+    "featured": { "type": "boolean" },
+    "demo": { "type": "boolean", "description": "Marks a sample catalogue title so the admin can replace it later" },
+    "is_sample": { "type": "boolean" },
+    "status": { "type": "string", "enum": ["draft", "in_review", "live"] }
+  },
+  "required": ["title", "slug", "author"],
+  "rls": {
+    "read": {},
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

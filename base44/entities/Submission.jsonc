@@ -1,0 +1,28 @@
+{
+  "name": "Submission",
+  "type": "object",
+  "properties": {
+    "reference": { "type": "string" },
+    "title": { "type": "string" },
+    "subtitle": { "type": "string" },
+    "author_name": { "type": "string" },
+    "category": { "type": "string" },
+    "description": { "type": "string" },
+    "isbn_requested": { "type": "boolean" },
+    "product_type": { "type": "string" },
+    "specs": { "type": "object", "description": "size, pages, ink, paper, binding, finish, qty" },
+    "manuscript_file": { "type": "string" },
+    "cover_file": { "type": "string" },
+    "cover_help": { "type": "boolean" },
+    "retail_price": { "type": "number" },
+    "channels": { "type": "array", "items": { "type": "string" } },
+    "status": { "type": "string", "enum": ["submitted", "in_review", "approved", "live"] }
+  },
+  "required": ["title"],
+  "rls": {
+    "create": { "$or": [ { "user_condition": { "role": "user" } }, { "user_condition": { "role": "admin" } } ] },
+    "read": { "$or": [ { "created_by_id": "{{user.id}}" }, { "user_condition": { "role": "admin" } } ] },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

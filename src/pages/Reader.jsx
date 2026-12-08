@@ -18,8 +18,8 @@ const dims = () => {
   const mobile = vw < 860;
   const availH = Math.max(380, vh - 180);
   const availW = vw - 56;
-  let h = Math.min(availH, 820);
-  let w = Math.round(h * 0.66);
+  let h = Math.min(availH, 860);
+  let w = Math.round(h * 0.7);
   if (mobile) {
     w = Math.min(vw - 28, 440);
     h = Math.round(w / 0.66);
@@ -191,9 +191,7 @@ export default function Reader() {
   ];
   const flip = () => flipRef.current?.pageFlip();
   const pct = Math.round((page / Math.max(1, total - 1)) * 100);
-  const indicator = d.mobile || page === 0
-    ? `Page ${page + 1} of ${total} · ${pct}%`
-    : `Pages ${page + 1}–${Math.min(page + 2, total)} of ${total} · ${pct}%`;
+  const indicator = `Page ${page + 1} of ${total} · ${pct}%`;
 
   return (
     <div

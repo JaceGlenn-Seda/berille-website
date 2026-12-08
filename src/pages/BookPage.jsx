@@ -10,7 +10,6 @@ import { useCart } from "@/lib/cart";
 import { kes, READ_PASS } from "@/lib/brand";
 import { useToast } from "@/components/ui/use-toast";
 
-
 const REVIEWS = [["Njeri K.", "Beautifully written and printed. I finished it in a weekend."], ["Samuel O.", "Proudly Kenyan. The paper quality is excellent."], ["Lilian A.", "The online edition is so smooth, like turning real pages."]];
 
 export default function BookPage() {
@@ -49,7 +48,7 @@ export default function BookPage() {
           <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">{book.category}</div>
           <h1 className="mt-2 text-5xl lg:text-6xl text-primary font-semibold leading-[1.02]">{book.title}</h1>
           <div className="mt-2 text-lg">by {book.author}</div>
-          {book.review_count > 0 && book.rating && (<div className="mt-3 flex items-center gap-1 text-accent"><Star className="w-4 h-4 fill-current" /><span className="text-foreground text-sm ml-1">{book.rating} · {book.review_count} reviews</span></div>)}
+          <div className="mt-3 flex items-center gap-1 text-accent"><Star className="w-4 h-4 fill-current" /><span className="text-foreground text-sm ml-1">{book.rating} · {book.review_count} reviews</span></div>
           <p className="mt-6 text-muted-foreground leading-relaxed">{book.blurb}</p>
 
           <div className="mt-8 grid sm:grid-cols-2 gap-3">

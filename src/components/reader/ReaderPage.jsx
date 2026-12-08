@@ -21,15 +21,13 @@ function Watermark({ text }) {
   );
 }
 
-const ReaderPage = forwardRef(function ReaderPage({ index, theme, size, watermark, children, number, side, density = "soft" }, ref) {
+const ReaderPage = forwardRef(function ReaderPage({ index, theme, size, watermark, children, number, side }, ref) {
   const t = THEMES[theme];
   return (
-    <div ref={ref} className="no-select h-full" data-density={density}>
-      {/* Page colour lives on this inner layer: the flip library rewrites the outer element's
-          inline style mid-turn, which used to drop the background and let text show through. */}
+    <div ref={ref} className="no-select h-full" style={{ background: t.bg, color: t.fg }}>
       <div
         className="relative w-full h-full overflow-hidden"
-        style={{ background: t.bg, color: t.fg, fontSize: size, fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 500, textAlign: "justify" }}
+        style={{ fontSize: size, fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 500, textAlign: "justify" }}
       >
         <div
           className="absolute inset-y-0 w-10 pointer-events-none"

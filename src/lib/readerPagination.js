@@ -3,7 +3,7 @@
 export function pageBudget({ w, h, size }) {
   const charsPerLine = (w * 0.74) / (size * 0.44);
   const lines = (h * 0.72) / (size * 1.62);
-  return Math.max(140, Math.floor(charsPerLine * lines * 0.92));
+  return Math.max(140, Math.floor(charsPerLine * lines * 0.78));
 }
 
 export function paginate(blocks, capacity) {

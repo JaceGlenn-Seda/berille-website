@@ -10,7 +10,6 @@ import { useCart } from "@/lib/cart";
 import { kes, READ_PASS } from "@/lib/brand";
 import { useToast } from "@/components/ui/use-toast";
 
-const REVIEWS = [["Njeri K.", "Beautifully written and printed. I finished it in a weekend."], ["Samuel O.", "Proudly Kenyan. The paper quality is excellent."], ["Lilian A.", "The online edition is so smooth, like turning real pages."]];
 
 export default function BookPage() {
   const { slug } = useParams();
@@ -48,7 +47,7 @@ export default function BookPage() {
           <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">{book.category}</div>
           <h1 className="mt-2 text-5xl lg:text-6xl text-primary font-semibold leading-[1.02]">{book.title}</h1>
           <div className="mt-2 text-lg">by {book.author}</div>
-          <div className="mt-3 flex items-center gap-1 text-accent"><Star className="w-4 h-4 fill-current" /><span className="text-foreground text-sm ml-1">{book.rating} · {book.review_count} reviews</span></div>
+          {book.review_count > 0 && book.rating && (<div className="mt-3 flex items-center gap-1 text-accent"><Star className="w-4 h-4 fill-current" /><span className="text-foreground text-sm ml-1">{book.rating} · {book.review_count} reviews</span></div>)}
           <p className="mt-6 text-muted-foreground leading-relaxed">{book.blurb}</p>
 
           <div className="mt-8 grid sm:grid-cols-2 gap-3">
@@ -80,10 +79,6 @@ export default function BookPage() {
         </div>
       </div>
 
-      <section className="mt-20">
-        <h2 className="text-3xl text-primary font-semibold mb-6">Reviews <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground ml-2">sample</span></h2>
-        <div className="grid md:grid-cols-3 gap-6">{REVIEWS.map(([n, t]) => <div key={n} className="p-6 rounded-2xl bg-card border border-border"><p className="font-heading italic text-xl">“{t}”</p><div className="mt-3 text-sm text-muted-foreground">{n}</div></div>)}</div>
-      </section>
       {related.length > 0 && (
         <section className="mt-20">
           <h2 className="text-3xl text-primary font-semibold mb-6">You may also like</h2>

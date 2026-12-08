@@ -15,8 +15,8 @@ function BookView({ flipRef, d, pages, theme, size, wm, locked, book, start, tot
       showCover
       usePortrait={d.mobile}
       mobileScrollSupport={false}
-      flippingTime={850}
-      maxShadowOpacity={0.45}
+      flippingTime={600}
+      maxShadowOpacity={0.25}
       drawShadow
       startPage={Math.min(start, total - 1)}
       onFlip={onFlip}

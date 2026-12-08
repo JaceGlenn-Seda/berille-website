@@ -18,6 +18,7 @@ export default function Testimonials() {
       <div className="mt-8 flex justify-center gap-2">
         {T.map((_, n) => <button key={n} onClick={() => setI(n)} aria-label={`Testimonial ${n + 1}`} className={`h-1.5 rounded-full transition-all ${n === i ? "w-8 bg-primary" : "w-4 bg-primary/25"}`} />)}
       </div>
+      <p className="mt-6 text-[10px] font-mono uppercase tracking-widest text-muted-foreground">Sample testimonials · real stories from Berille authors coming soon</p>
     </section>
   );
 }

@@ -11,6 +11,8 @@ import { kes, READ_PASS } from "@/lib/brand";
 import { useToast } from "@/components/ui/use-toast";
 
 
+const REVIEWS = [["Njeri K.", "Beautifully written and printed. I finished it in a weekend."], ["Samuel O.", "Proudly Kenyan. The paper quality is excellent."], ["Lilian A.", "The online edition is so smooth, like turning real pages."]];
+
 export default function BookPage() {
   const { slug } = useParams();
   const nav = useNavigate();
@@ -79,6 +81,10 @@ export default function BookPage() {
         </div>
       </div>
 
+      <section className="mt-20">
+        <h2 className="text-3xl text-primary font-semibold mb-6">Reviews <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground ml-2">sample</span></h2>
+        <div className="grid md:grid-cols-3 gap-6">{REVIEWS.map(([n, t]) => <div key={n} className="p-6 rounded-2xl bg-card border border-border"><p className="font-heading italic text-xl">“{t}”</p><div className="mt-3 text-sm text-muted-foreground">{n}</div></div>)}</div>
+      </section>
       {related.length > 0 && (
         <section className="mt-20">
           <h2 className="text-3xl text-primary font-semibold mb-6">You may also like</h2>

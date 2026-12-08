@@ -15,15 +15,15 @@ function BookView({ flipRef, d, pages, theme, size, wm, locked, book, start, tot
       showCover
       usePortrait={d.mobile}
       mobileScrollSupport={false}
-      flippingTime={850}
-      maxShadowOpacity={0.45}
+      flippingTime={700}
+      maxShadowOpacity={0.25}
       drawShadow
       startPage={Math.min(start, total - 1)}
       onFlip={onFlip}
       className="shadow-2xl"
       style={{}}
     >
-      <ReaderPage {...common} watermark="" side="right">
+      <ReaderPage {...common} watermark="" side="right" density="hard">
         <div className="text-center">
           <div className="w-10 h-px bg-[#C5A059] mx-auto mb-7" />
           <h1 className="font-semibold leading-tight" style={{ fontSize: "2em" }}>{book.title}</h1>
@@ -63,8 +63,8 @@ function BookView({ flipRef, d, pages, theme, size, wm, locked, book, start, tot
         )}
       </ReaderPage>
 
-      <ReaderPage {...common} watermark="" side="right">
-        <div className="text-center opacity-60" style={{ fontSize: "0.85em" }}>Berille Publishers<br />Where Ideas Become Icons</div>
+      <ReaderPage {...common} watermark="" side="right" density="hard">
+        <div className="text-center opacity-60" style={{ fontSize: "0.85em" }}>Berille Publishers<br />Discipleship Through Literature</div>
       </ReaderPage>
     </HTMLFlipBook>
   );

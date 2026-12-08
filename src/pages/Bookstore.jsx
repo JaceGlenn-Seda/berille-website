@@ -32,7 +32,6 @@ export default function Bookstore() {
     });
     if (sort === "low") l = [...l].sort((a, b) => a.price_paperback - b.price_paperback);
     if (sort === "high") l = [...l].sort((a, b) => b.price_paperback - a.price_paperback);
-    if (sort === "rating") l = [...l].sort((a, b) => b.rating - a.rating);
     return l;
   }, [books, q, cat, format, price, sort]);
 
@@ -92,7 +91,7 @@ export default function Bookstore() {
           <h2 className="text-4xl text-primary font-semibold mr-auto">All Books <span className="text-base font-body text-muted-foreground">({list.length})</span></h2>
           <select value={format} onChange={(e) => setFormat(e.target.value)} className={sel}><option value="any">Any format</option><option value="hardcover">Hardcover available</option><option value="online">Read online</option></select>
           <select value={price} onChange={(e) => setPrice(e.target.value)} className={sel}><option value="any">Any price</option><option value="u1000">Under KES 1,000</option><option value="1000-1500">KES 1,000–1,500</option><option value="o1500">Over KES 1,500</option></select>
-          <select value={sort} onChange={(e) => setSort(e.target.value)} className={sel}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select>
+          <select value={sort} onChange={(e) => setSort(e.target.value)} className={sel}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
         </div>
         <div className="flex flex-wrap gap-2 mb-10">
           {["All", ...CATEGORIES].map((c) => <button key={c} onClick={() => setCat(c)} className={`px-4 py-1.5 rounded-full text-sm border ${cat === c ? "bg-primary text-primary-foreground border-primary" : "border-border hover:border-primary"}`}>{c}</button>)}

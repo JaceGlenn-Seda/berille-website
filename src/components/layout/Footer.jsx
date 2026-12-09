@@ -36,7 +36,18 @@ export default function Footer() {
 
   return (
     <footer className="bg-background px-3 pb-3 sm:px-5 sm:pb-5">
-      <div className="mx-auto max-w-[1400px] rounded-[28px] bg-primary text-primary-foreground px-6 sm:px-10 lg:px-14 pt-14 pb-8">
+      <div className="mx-auto max-w-[1400px] lg:grid lg:grid-cols-[300px_1fr] xl:grid-cols-[360px_1fr] rounded-[28px] bg-primary text-primary-foreground overflow-hidden">
+        {/* Photo: Janko Ferlič on Unsplash (Unsplash License) */}
+        <div className="relative hidden lg:block">
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=70&auto=format&fit=crop"
+            alt="A warmly lit library" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-primary/80" />
+          <div className="absolute bottom-8 left-8 right-8">
+            <div className="font-heading text-2xl leading-tight text-white">Discipleship<br />Through Literature</div>
+            <div className="mt-3 h-px w-12 bg-accent" />
+          </div>
+        </div>
+        <div className="px-6 sm:px-10 lg:px-12 pt-14 pb-8">
 
         {/* Top: brand + newsletter */}
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -99,6 +110,7 @@ export default function Footer() {
               </a>
             ))}
           </div>
+        </div>
         </div>
       </div>
     </footer>

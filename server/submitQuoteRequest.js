@@ -1,4 +1,5 @@
-import { json, esc, clean, isEmail, settings, db, sendMail, signature } from "./common.js";
+import { json, clean, isEmail, settings, db, sendMail } from "./common.js";
+import { quoteCustomerEmail, quoteOfficeEmail } from "./emails.js";
 
 const SERVICES = ["Paper printing", "Stickers", "Banners"];
 
@@ -36,22 +37,13 @@ export async function onRequestPost({ request, env }) {
       body: JSON.stringify({ name, email, phone, service, material, sides, quantity, lamination, foil, total_kes: total, status: "new" }),
     });
 
-    const summary = [service, material, service === "Paper printing" ? sides : "Per piece", `${quantity} units`,
-      lamination && `${lamination} lamination`, foil && `${foil} foil`].filter(Boolean).map(esc).join(" · ");
-    const money = "KES " + total.toLocaleString("en-KE");
-
+    const q = {
+      name, email, phone, service, material, sides, quantity, lamination, foil,
+      base: base.price_kes, lamAdd: addon("Lamination", lamination), foilAdd: addon("Foil", foil), unit, total,
+    };
     await Promise.all([
-      sendMail(cfg, {
-        to: email,
-        subject: "Your Berille print quote",
-        html: `<p>Hello ${esc(name)},</p><p>Thank you for your print request. Your estimate is <strong>${money}</strong> for:</p><p>${summary}</p><p>Our team will confirm the final quote shortly.</p>${signature}`,
-      }),
-      sendMail(cfg, {
-        to: cfg.office,
-        replyTo: email,
-        subject: `New quote request: ${name}`,
-        html: `<p><strong>${esc(name)}</strong> requested a print quote.</p><p>${summary}</p><p>Estimate: <strong>${money}</strong></p><p>Email: ${esc(email)}<br/>Phone: ${esc(phone)}</p>`,
-      }),
+      sendMail(cfg, { to: email, subject: `Your Berille print quote · KES ${total.toLocaleString("en-KE")}`, html: quoteCustomerEmail(q) }),
+      sendMail(cfg, { to: cfg.office, replyTo: email, subject: `New quote request: ${name} · KES ${total.toLocaleString("en-KE")}`, html: quoteOfficeEmail(q) }),
     ]);
 
     return json({ ok: true, total_kes: total });

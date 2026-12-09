@@ -6,7 +6,7 @@ import { kes } from "@/lib/brand";
 // Sends a choice to the estimate builder further down the page and scrolls to it.
 const quote = (detail) => {
   window.dispatchEvent(new CustomEvent("berille:quote", { detail }));
-  document.getElementById("calculator")?.scrollIntoView({ behavior: "smooth" });
+  document.getElementById("studio")?.scrollIntoView({ behavior: "smooth" });
 };
 
 const priceOf = (r) => (r && typeof r.price_kes === "number" ? r.price_kes : null);
@@ -22,7 +22,7 @@ const TABS = [
 ];
 
 // Visual swatches so each option is recognisable at a glance.
-const STICKER_SWATCH = {
+export const STICKER_SWATCH = {
   Frost: "bg-[linear-gradient(135deg,#f6f7f8,#dfe3e6)] backdrop-blur",
   Gloss: "bg-[linear-gradient(135deg,#ffffff_0%,#e9eef5_40%,#ffffff_55%,#d6dde8_100%)]",
   Matte: "bg-[#e8e4dc]",
@@ -30,7 +30,7 @@ const STICKER_SWATCH = {
   "Reflective gloss": "bg-[linear-gradient(120deg,#c9ccd1,#ffffff_45%,#9aa0a8_70%,#e6e8eb)]",
   "Reflective honeycomb": "bg-[radial-gradient(circle_at_50%_50%,#ffffff_0_30%,transparent_31%),linear-gradient(120deg,#b8bcc4,#f2f3f5)] bg-[length:10px_10px,100%_100%]",
 };
-const FOIL_SWATCH = (name) => {
+export const FOIL_SWATCH = (name) => {
   const n = name.toLowerCase();
   if (n.includes("laser") || n.includes("wavy") || n.includes("quicksand"))
     return "bg-[linear-gradient(120deg,#ffd6e8,#c9f0ff,#fff5b8,#d9c9ff,#c9ffd8)]";
@@ -42,7 +42,7 @@ const FOIL_SWATCH = (name) => {
   if (n.includes("silver")) return "bg-[linear-gradient(120deg,#a9adb5,#f1f2f4,#8d929b)]";
   return "bg-[linear-gradient(120deg,#b8892f,#f3d98b,#9c7224)]"; // gold
 };
-const FILM_SWATCH = {
+export const FILM_SWATCH = {
   Matte: "bg-[#ebe7df]",
   Gloss: "bg-[linear-gradient(135deg,#ffffff,#e7ecf3_45%,#ffffff_60%,#dfe5ee)]",
   Frost: "bg-[linear-gradient(135deg,#f3f4f5,#dde1e4)]",
@@ -122,7 +122,7 @@ function SwatchCard({ title, value, unit, swatch, subtitle, onQuote }) {
   );
 }
 
-export default function PriceTables({ rows }) {
+export default function PriceTables({ rows, compact = false }) {
   const [tab, setTab] = useState("paper");
   const [sides, setSides] = useState("Single-sided");
 
@@ -139,7 +139,7 @@ export default function PriceTables({ rows }) {
   return (
     <div>
       {/* Category switcher */}
-      <div className="sticky top-16 z-20 -mx-5 px-5 py-3 bg-background/90 backdrop-blur border-b border-border/60 lg:mx-0 lg:px-0 lg:rounded-full lg:border lg:p-1.5 lg:bg-card/90 lg:w-fit">
+      <div className={`${compact ? "" : "sticky top-16 z-20"} -mx-5 px-5 py-3 bg-background/90 backdrop-blur border-b border-border/60 lg:mx-0 lg:px-0 lg:rounded-full lg:border lg:p-1.5 lg:bg-card/90 lg:w-fit`}>
         <div className="flex gap-1 overflow-x-auto">
           {TABS.map(({ key, label, icon: Icon }) => (
             <button

@@ -1,4 +1,5 @@
-import { json, esc, clean, isEmail, settings, db, sendMail, signature } from "./common.js";
+import { json, clean, isEmail, settings, db, sendMail } from "./common.js";
+import { isbnCustomerEmail, isbnOfficeEmail } from "./emails.js";
 
 export async function onRequestPost({ request, env }) {
   const cfg = settings(env);
@@ -20,18 +21,10 @@ export async function onRequestPost({ request, env }) {
       body: JSON.stringify({ name, email, phone, book_title, pages, description, status: "new" }),
     });
 
+    const r = { name, email, phone, book_title, pages, description };
     await Promise.all([
-      sendMail(cfg, {
-        to: cfg.office,
-        replyTo: email,
-        subject: `ISBN help request: ${book_title}`,
-        html: `<p><strong>${esc(name)}</strong> asked for ISBN registration help.</p><p>Book: ${esc(book_title)}<br/>Pages: ${pages || "not given"}</p><p>${esc(description).replace(/\n/g, "<br/>")}</p><p>Email: ${esc(email)}<br/>Phone: ${esc(phone) || "not given"}</p>`,
-      }),
-      sendMail(cfg, {
-        to: email,
-        subject: "We have your ISBN request · Berille Publishers",
-        html: `<p>Hello ${esc(name)},</p><p>Thank you for your ISBN request for <em>${esc(book_title)}</em>. A member of our team will contact you with the cost and next steps.</p>${signature}`,
-      }),
+      sendMail(cfg, { to: cfg.office, replyTo: email, subject: `New ISBN request: ${book_title}`, html: isbnOfficeEmail(r) }),
+      sendMail(cfg, { to: email, subject: "We have your ISBN request · Berille Publishers", html: isbnCustomerEmail(r) }),
     ]);
 
     return json({ ok: true });

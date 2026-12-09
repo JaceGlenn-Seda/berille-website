@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CheckCircle2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
@@ -25,7 +25,25 @@ export default function PrintCalculator() {
   const [error, setError] = useState("");
 
   const items = useMemo(() => itemsOf(rows, service), [rows, service]);
-  useEffect(() => { setItem(items[0] || ""); }, [items]);
+  // Choices made on the rate card above ("Get a quote") arrive here.
+  const pendingItem = useRef(null);
+  useEffect(() => {
+    const want = pendingItem.current;
+    pendingItem.current = null;
+    setItem(want && items.includes(want) ? want : items[0] || "");
+  }, [items]);
+  useEffect(() => {
+    const onQuote = (e) => {
+      const d = e.detail || {};
+      if (d.sides) setSides(d.sides);
+      if (d.lamination !== undefined) setLamination(d.lamination);
+      if (d.foil !== undefined) setFoil(d.foil);
+      if (d.service && d.service !== service) { pendingItem.current = d.item; setService(d.service); }
+      else if (d.item) setItem(d.item);
+    };
+    window.addEventListener("berille:quote", onQuote);
+    return () => window.removeEventListener("berille:quote", onQuote);
+  }, [service]);
 
   const laminationOptions = byCategory(rows, "Lamination");
   const foilOptions = byCategory(rows, "Foil");

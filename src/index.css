@@ -118,3 +118,7 @@
   animation: wordmark-sweep 7s ease-in-out infinite; }
 @keyframes wordmark-sweep { 0%, 15% { background-position: 100% 0; } 55%, 100% { background-position: 0% 0; } }
 @media (prefers-reduced-motion: reduce) { .wordmark-live, .wordmark-mirror { animation: none; } }
+
+/* Footer subscribe: the whole bar turns into a green "subscribed" pill */
+.subscribe-done { animation: sub-pop .45s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes sub-pop { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }

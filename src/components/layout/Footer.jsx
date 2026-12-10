@@ -55,7 +55,13 @@ export default function Footer() {
           </div>
           <div className="min-w-0 w-full lg:w-[440px]">
             <p className="font-heading text-xl mb-4">Get new releases and publishing tips</p>
-            <form onSubmit={sub} className={`flex items-center rounded-full border p-1.5 transition-colors duration-500 ${state === "done" ? "border-[#3BB54A]/70 bg-[#3BB54A]/10" : "border-white/30 bg-white/5 focus-within:border-accent"}`}>
+            {state === "done" ? (
+              <div role="status" className="subscribe-done flex items-center justify-center gap-3 h-[52px] rounded-full bg-[#3BB54A] text-white font-medium">
+                <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" className="tick-draw" /></svg>
+                You're subscribed
+              </div>
+            ) : (
+              <form onSubmit={sub} className={`flex items-center rounded-full border p-1.5 transition-colors duration-500 ${state === "done" ? "border-[#3BB54A]/70 bg-[#3BB54A]/10" : "border-white/30 bg-white/5 focus-within:border-accent"}`}>
               <input
                 required type="email" value={email} onChange={(e) => { setEmail(e.target.value); if (state === "error") setState("idle"); }}
                 placeholder="Your email" aria-label="Email address" readOnly={state === "done"}
@@ -77,8 +83,9 @@ export default function Footer() {
                 )}
               </button>
             </form>
+            )}
             <p className={`mt-3 text-xs transition-opacity duration-500 ${state === "done" || state === "error" ? "opacity-100" : "opacity-0"} ${state === "error" ? "text-red-300" : "text-white/70"}`}>
-              {state === "error" ? "That didn't go through. Please check your email and try again." : "You're on the list. Check your inbox for a welcome email."}
+              {state === "error" ? "That didn't go through. Please check your email and try again." : "Thank you! Check your inbox for a welcome email."}
             </p>
           </div>
         </div>

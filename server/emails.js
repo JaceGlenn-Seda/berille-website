@@ -119,3 +119,36 @@ export function isbnOfficeEmail(r) {
     ${r.description ? `<p style="margin:18px 0 0;color:${MUTED};">${esc(r.description).replace(/\n/g, "<br>")}</p>` : ""}`;
   return layout({ preheader: `${r.name} needs help with an ISBN`, title: "New ISBN request", body });
 }
+
+const fmtSpecs = (s = {}) =>
+  [s.product, s.size && String(s.size).toUpperCase(), s.binding, s.pages && `${s.pages} pages`, s.ink, s.paper, s.finish && `${s.finish} film`]
+    .filter(Boolean).map(esc).join(" · ");
+
+export function submissionOfficeEmail(s, links) {
+  const body = `
+    ${heading("New manuscript submission", esc(s.title))}
+    ${rows([
+      ["Reference", `<strong>${esc(s.reference)}</strong>`],
+      ["Author", esc(s.author_name)],
+      ["Account email", `<a href="mailto:${esc(s.email)}" style="color:${NAVY};">${esc(s.email)}</a>`],
+      ["Category", esc(s.category)],
+      ["Format", fmtSpecs(s.specs) || "Not given"],
+      ["Cover", s.cover_help ? "Wants Berille to design it" : s.cover_file ? "Uploaded" : "Not given"],
+      ["ISBN help", s.isbn_requested ? "Yes" : "No"],
+      ["Retail price", s.retail_price ? money(s.retail_price) : "Not set"],
+    ])}
+    ${s.description ? `<p style="margin:18px 0 0;color:${MUTED};">${esc(s.description).replace(/\n/g, "<br>")}</p>` : ""}
+    <p style="margin:22px 0 10px;">Download the files (links work for 7 days; the files stay safe in storage after that):</p>
+    ${links.manuscript ? button(links.manuscript, "Download manuscript") : ""}${links.cover ? button(links.cover, "Download cover", false) : ""}
+    <p style="margin:16px 0 0;font-size:12px;color:${MUTED};">Files are kept privately in Supabase Storage → bucket <em>manuscripts</em>, in the author's folder.</p>`;
+  return layout({ preheader: `${s.author_name} submitted ${s.title}`, title: "New manuscript", body });
+}
+
+export function submissionAuthorEmail(s) {
+  const body = `
+    ${heading("Manuscript received", `Thank you, ${esc(String(s.author_name).split(" ")[0])}`)}
+    <p style="margin:0 0 16px;">We have received <em style="color:${NAVY};">${esc(s.title)}</em>. Your reference is <strong>${esc(s.reference)}</strong>.</p>
+    <p style="margin:0 0 22px;">Our editorial team will review your manuscript and get back to you with next steps and a printing quote for your chosen format.</p>
+    ${button(WA, "Chat on WhatsApp")}`;
+  return layout({ preheader: "We have your manuscript", title: "Manuscript received", body });
+}

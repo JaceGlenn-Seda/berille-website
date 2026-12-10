@@ -46,6 +46,7 @@ export default function PublishWizard() {
   const submit = async () => {
     if (!(await base44.auth.isAuthenticated())) { base44.auth.redirectToLogin(window.location.href); return; }
     setBusy(true);
+    try {
     const m = await base44.integrations.Core.UploadPrivateFile({ file: files.manuscript });
     const cv = files.cover ? await base44.integrations.Core.UploadPrivateFile({ file: files.cover }) : null;
     const reference = "BER-" + Math.random().toString(36).slice(2, 8).toUpperCase();
@@ -54,9 +55,19 @@ export default function PublishWizard() {
       isbn_requested: d.isbn, product_type: f.product, specs: { ...f, pages }, manuscript_file: m.file_uri, cover_file: cv?.file_uri || "",
       cover_help: files.coverHelp, retail_price: Number(p.retail), channels: ["bookstore", "online", "copies"].filter((k) => p[k]), status: "submitted",
     });
+    // Tell the Berille office (with download links) and confirm to the author. Never blocks the submission.
+    try {
+      const sign = (uri) => base44.integrations.Core.CreateFileSignedUrl({ file_uri: uri }).then((r) => r.signed_url).catch(() => null);
+      const [manuscript_url, cover_url] = await Promise.all([sign(m.file_uri), cv ? sign(cv.file_uri) : null]);
+      await base44.functions.invoke("notifySubmission", { reference, manuscript_url, cover_url });
+    } catch { /* the submission is saved either way */ }
     setBusy(false);
     setRef(reference);
     toast({ title: "Submitted", description: `Reference ${reference}` });
+    } catch (e) {
+      setBusy(false);
+      toast({ title: "We couldn't submit your book", description: e?.message || "Please try again, or WhatsApp us.", variant: "destructive" });
+    }
   };
 
   if (ref) {
@@ -107,7 +118,7 @@ export default function PublishWizard() {
         </>)}
         {step === 3 && (<>
           <label className="text-sm block">Retail price (KES)<input type="number" className={`${inp} mt-1`} value={p.retail} onChange={(e) => setP({ ...p, retail: Number(e.target.value) })} /></label>
-          {[["bookstore", "Berille Bookstore (print)"], ["online", "Read online (coming soon)"], ["copies", "Order author copies"]].map(([k, l]) => <label key={k} className="flex items-center gap-3 text-sm"><input type="checkbox" checked={p[k]} onChange={(e) => setP({ ...p, [k]: e.target.checked })} />{l}</label>)}
+          {[["bookstore", "Berille Bookstore (print)"], ["online", "Read online (free sample now, reading passes coming soon)"], ["copies", "Order author copies"]].map(([k, l]) => <label key={k} className="flex items-center gap-3 text-sm"><input type="checkbox" checked={p[k]} onChange={(e) => setP({ ...p, [k]: e.target.checked })} />{l}</label>)}
           <div className="rounded-xl bg-secondary p-4 text-sm">Your earnings per sale depend on your printing quote. Our team will walk you through them before your book goes on sale.</div>
         </>)}
         {step === 4 && (

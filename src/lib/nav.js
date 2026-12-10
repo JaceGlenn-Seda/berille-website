@@ -12,7 +12,7 @@ export const NAV = [
         items: [
           { label: "All books", to: "/bookstore" },
           { label: "Featured & best sellers", to: "/bookstore" },
-          { label: "Read online (coming soon)", to: "/read-online" },
+          { label: "Read online", to: "/read/salt-and-sunrise" },
         ],
       },
       { title: "Categories", items: catItems.slice(0, 6) },
@@ -65,6 +65,8 @@ export const NAV = [
         items: [
           { label: "About us", to: "/#about" },
           { label: "Services", to: "/#services" },
+          { label: "Testimonials", to: "/#testimonials" },
+          { label: "FAQ", to: "/#faq" },
           { label: "Contact", to: "/contact" },
           { label: "Author dashboard (coming soon)", to: "/account" },
         ],
@@ -73,4 +75,5 @@ export const NAV = [
   },
 ];
 
-export const READ_LINK = { label: "Read Online", to: "/read-online", soon: true };
+export const READ_LINK = { label: "Read Online", to: "/read/salt-and-sunrise" };
+export const MERCH_LINK = { label: "Merch", to: "/merch" };

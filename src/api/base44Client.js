@@ -181,6 +181,13 @@ const integrations = {
       if (error) throw error;
       return { file_uri: `manuscripts/${path}` };
     },
+    // A time-limited download link for a private file (the owner and admins may create one).
+    async CreateFileSignedUrl({ file_uri, expires_in = 60 * 60 * 24 * 7 }) {
+      if (!supabase || !file_uri) return { signed_url: null };
+      const path = file_uri.replace(/^manuscripts\//, "");
+      const { data, error } = await supabase.storage.from("manuscripts").createSignedUrl(path, expires_in);
+      return { signed_url: error ? null : data.signedUrl };
+    },
   },
 };
 

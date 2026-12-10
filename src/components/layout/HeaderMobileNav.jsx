@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { NAV, READ_LINK } from "@/lib/nav";
+import { NAV, READ_LINK, MERCH_LINK } from "@/lib/nav";
 
 export default function HeaderMobileNav({ onClose }) {
   const [active, setActive] = useState(null);
   return (
-    <div className="xl:hidden border-t border-border/60 bg-background/90 backdrop-blur-2xl px-5 py-4 max-h-[75vh] overflow-y-auto">
+    <div className="xl:hidden bg-background text-foreground px-5 py-4 max-h-[75vh] overflow-y-auto shadow-xl lg:mt-2 lg:rounded-2xl lg:max-w-[1400px] lg:mx-auto">
       {NAV.map((m) => (
         <div key={m.label} className="border-b border-border/60">
           <button
@@ -29,7 +29,8 @@ export default function HeaderMobileNav({ onClose }) {
           )}
         </div>
       ))}
-      <a href={READ_LINK.to} onClick={onClose} className="block py-3 font-body text-[15px] font-medium text-primary">{READ_LINK.label}{READ_LINK.soon && " · coming soon"}</a>
+      <a href={READ_LINK.to} onClick={onClose} className="block py-3 font-body text-[15px] font-medium text-primary">{READ_LINK.label}</a>
+      <a href={MERCH_LINK.to} onClick={onClose} className="block py-3 font-body text-[15px] font-medium text-primary">{MERCH_LINK.label}</a>
       <a href="/#contact" onClick={onClose} className="block py-3 font-body text-[15px] font-medium text-primary">Contact</a>
     </div>
   );

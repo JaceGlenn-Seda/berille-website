@@ -11,7 +11,7 @@ const PROCESS = ["Initiating", "Planning", "Executing", "Monitoring", "Delivery"
 export default function ServicesAbout() {
   return (
     <>
-      <section id="about" className="mx-auto max-w-[1400px] px-5 lg:px-10 py-24 lg:py-32 grid lg:grid-cols-2 gap-14 items-center scroll-mt-24">
+      <section id="about" className="mx-auto max-w-[1400px] px-5 lg:px-10 py-24 lg:py-32 grid lg:grid-cols-2 gap-14 items-center scroll-mt-28">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-4">About Berille</div>
           <h2 className="text-4xl lg:text-6xl text-primary font-semibold uppercase leading-[1.02]">We transform bold ideas into beautiful results</h2>
@@ -24,7 +24,7 @@ export default function ServicesAbout() {
           <img src={IMG.brands} alt="Berille branded goods" className="w-full h-full object-cover rounded-full" />
         </div>
       </section>
-      <section id="services" className="bg-secondary py-24 scroll-mt-24">
+      <section id="services" className="bg-secondary py-24 scroll-mt-28">
         <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
           <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">Discover our services</div>
           <h2 className="text-4xl lg:text-6xl text-primary font-semibold">Our Services</h2>

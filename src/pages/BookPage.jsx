@@ -57,6 +57,12 @@ export default function BookPage() {
                 <div className="font-heading text-2xl text-primary">{kes(f.price)}</div>
               </button>
             ))}
+            {book.readable_online && (
+              <div aria-disabled="true" title="Reading passes are coming soon" className="text-left p-4 rounded-xl border border-dashed border-border opacity-70 cursor-not-allowed">
+                <div className="text-sm font-medium">Read Online pass</div>
+                <div className="mt-1 inline-block rounded-full bg-accent/20 text-primary text-[10px] font-mono uppercase tracking-wider px-2 py-1">Coming soon</div>
+              </div>
+            )}
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
@@ -68,7 +74,7 @@ export default function BookPage() {
             ) : (
               <button onClick={buyNow} className="px-8 py-3.5 rounded-full bg-accent text-accent-foreground font-medium">Buy & Read Now</button>
             )}
-            <span aria-disabled="true" title="Reading samples are coming soon" className="px-8 py-3.5 rounded-full border border-dashed border-primary/40 text-primary/60 font-medium cursor-not-allowed inline-flex items-center gap-2">Read a Sample <span className="rounded-full bg-accent/20 text-primary text-[10px] font-mono uppercase tracking-wider px-2 py-0.5">Coming soon</span></span>
+            {book.readable_online && <Link to={`/read/${book.slug}`} className="px-8 py-3.5 rounded-full border border-primary text-primary font-medium">Read a Free Sample</Link>}
           </div>
 
           <dl className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 border-y border-border py-6 text-sm">

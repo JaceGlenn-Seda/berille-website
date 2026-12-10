@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, ChevronDown } from "lucide-react";
 
-// Shared building blocks for the Lulu-style calculator (books and print jobs).
+// Shared building blocks for the print pricing calculator.
 export function Tile({ active, onClick, title, sub, children }) {
   return (
     <button type="button" onClick={onClick}

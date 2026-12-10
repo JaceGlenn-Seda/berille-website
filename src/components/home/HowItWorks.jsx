@@ -5,7 +5,7 @@ import { IMG } from "@/lib/brand";
 const STEPS = [
   { i: Upload, t: "Upload", d: "Send us your manuscript and cover, or let Berille design the cover for you.", img: IMG.desk },
   { i: Printer, t: "We Print & Publish", d: "Quality printing in Nairobi, on demand, with an optional ISBN and online edition.", img: IMG.print },
-  { i: TrendingUp, t: "You Sell & Earn", d: "Sell in our bookstore and read online. Keep 80% of every sale, paid to M-Pesa.", img: IMG.shop },
+  { i: TrendingUp, t: "You Sell & Earn", d: "Sell in our bookstore and read online. Earn on every copy sold, paid to M-Pesa.", img: IMG.shop },
 ];
 
 export default function HowItWorks() {

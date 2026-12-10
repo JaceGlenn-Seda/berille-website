@@ -2,9 +2,9 @@ import { Link } from "react-router-dom";
 import { IMG } from "@/lib/brand";
 
 const ROWS = [
-  { k: "For authors", t: "Publish or Print a Book", d: "From a single proof copy to a thousand, choose your size, paper and binding and see the exact price instantly.", img: IMG.print, to: "/pricing", cta: "Estimate your print cost" },
-  { k: "For authors", t: "Sell Books Directly", d: "Your book goes on the Berille bookstore the day it is approved. You set the price and keep 80% of the profit.", img: IMG.bookstore, to: "/bookstore", cta: "Visit the bookstore" },
-  { k: "For readers", t: "Read Online. No Downloads.", d: "Open a book in your browser and turn the pages like the real thing. Pay KES 250 for 30 days or KES 650 for life.", img: IMG.read, to: "/read/salt-and-sunrise", cta: "Read a free sample" },
+  { k: "For authors", t: "Publish or Print a Book", d: "From a single proof copy to a thousand, tell us your size, paper and binding and our team sends you a printing quote.", img: IMG.print, to: "/publish", cta: "Start your book" },
+  { k: "For authors", t: "Sell Books Directly", d: "Your book goes on the Berille bookstore the day it is approved. You set the price and earn on every copy sold.", img: IMG.bookstore, to: "/bookstore", cta: "Visit the bookstore" },
+  { k: "For readers", t: "Read Online. Coming Soon.", d: "Soon you will open Berille books in your browser and turn the pages like the real thing.", img: IMG.read, to: "/read-online", cta: "Coming soon" },
   { k: "For brands", t: "Branding & Brand Experience", d: "We transform bold ideas into beautiful results: identity systems, printed collateral and real-world activations.", img: IMG.brands, to: "/#services", cta: "See our services" },
 ];
 

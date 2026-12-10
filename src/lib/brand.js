@@ -34,6 +34,5 @@ export const CATEGORIES = ["Fiction", "Business", "Children's", "Poetry", "Memoi
 export const READ_PASS = { thirty: 300, lifetime: 600 };
 export const DELIVERY = [
   { id: "collect", label: "Collect free at Kirinyaga Rd", price: 0 },
-  { id: "nairobi", label: "Nairobi courier", price: 300 },
-  { id: "country", label: "Countrywide courier", price: 450 },
+  { id: "deliver", label: "Delivery (fee confirmed by our team)", price: 0, quote: true },
 ];

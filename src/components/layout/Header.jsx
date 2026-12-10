@@ -73,7 +73,7 @@ export default function Header() {
                 <span className="absolute top-0.5 right-0.5 bg-primary text-primary-foreground text-[10px] rounded-full w-4 h-4 grid place-items-center">{count}</span>
               )}
             </Link>
-            <Link to="/dashboard" className={iconBtn} aria-label="Account"><User className="w-5 h-5" /></Link>
+            <Link to="/account" className={`${iconBtn} relative`} aria-label="Account (coming soon)" title="Accounts coming soon"><User className="w-5 h-5" /><span className="absolute -top-1 -right-2 rounded-full bg-accent text-primary text-[8px] font-mono uppercase px-1 leading-[14px]">Soon</span></Link>
             <button onClick={() => setOpen(!open)} className={`xl:hidden ${iconBtn}`} aria-label="Menu">
               {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>

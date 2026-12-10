@@ -90,14 +90,14 @@ export default function Cart() {
             <div className="p-5 rounded-2xl bg-card border border-border">
               <h3 className="font-heading text-2xl mb-3">Delivery</h3>
               {DELIVERY.map((d) => (
-                <label key={d.id} className="flex items-center justify-between py-2 cursor-pointer"><span className="flex items-center gap-3"><input type="radio" checked={delivery === d.id} onChange={() => setDelivery(d.id)} />{d.label}</span><span>{d.price ? kes(d.price) : "Free"}</span></label>
+                <label key={d.id} className="flex items-center justify-between py-2 cursor-pointer"><span className="flex items-center gap-3"><input type="radio" checked={delivery === d.id} onChange={() => setDelivery(d.id)} />{d.label}</span><span>{d.quote ? "We'll call you" : d.price ? kes(d.price) : "Free"}</span></label>
               ))}
             </div>
           )}
         </div>
         <aside className="p-6 rounded-2xl bg-card border border-border h-fit space-y-4">
           <div className="flex justify-between text-sm"><span>Subtotal</span><span>{kes(subtotal)}</span></div>
-          <div className="flex justify-between text-sm"><span>Delivery</span><span>{fee ? kes(fee) : "Free"}</span></div>
+          <div className="flex justify-between text-sm"><span>Delivery</span><span>{delivery === "deliver" && hasPrint ? "Confirmed on call" : fee ? kes(fee) : "Free"}</span></div>
           <div className="flex justify-between font-heading text-3xl text-primary border-t pt-4"><span>Total</span><span>{kes(total)}</span></div>
           <div className="flex rounded-full bg-secondary p-1">
             {[["mpesa", "M-Pesa"], ["card", "Card"]].map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`flex-1 py-2 rounded-full text-sm ${tab === k ? "bg-primary text-primary-foreground" : ""}`}>{l}</button>)}

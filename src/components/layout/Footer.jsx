@@ -10,8 +10,8 @@ import {
 import { useToast } from "@/components/ui/use-toast";
 
 const GROUPS = [
-  ["Publish", [["Make a book", "/publish"], ["Pricing calculator", "/pricing"], ["Print price list", "/print-prices"], ["ISBN registration", "/isbn-registration"], ["Author dashboard", "/dashboard"]]],
-  ["Read & Shop", [["Bookstore", "/bookstore"], ["Read online", "/read/salt-and-sunrise"], ["Cart", "/cart"]]],
+  ["Publish", [["Make a book", "/publish"], ["Print pricing calculator", "/pricing"], ["Print price list", "/print-prices"], ["ISBN registration", "/isbn-registration"], ["Author dashboard (coming soon)", "/account"]]],
+  ["Read & Shop", [["Bookstore", "/bookstore"], ["Read online (coming soon)", "/read-online"], ["Cart", "/cart"]]],
   ["Berille", [["Services", "/#services"], ["About", "/#about"], ["Contact", "/contact"]]],
 ];
 

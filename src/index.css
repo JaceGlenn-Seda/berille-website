@@ -106,3 +106,7 @@
 .loadbar-dot { display: inline-block; animation: loaddot 1.2s ease-in-out infinite; }
 @keyframes loaddot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .loadbar-fill, .loadbar-dot { animation: none; } }
+
+/* Merch wordmark: a flipped copy that fades out, like a reflection on a glossy floor */
+.wordmark-mirror { transform: scaleY(-1); transform-origin: center; margin-top: -0.2em; opacity: 0.22;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 95%); mask-image: linear-gradient(to bottom, transparent 30%, #000 95%); }

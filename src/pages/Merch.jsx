@@ -1,30 +1,25 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { MERCH } from "@/lib/merch";
+import { MERCH, MERCH_CATEGORIES } from "@/lib/merch";
 import { kes, PHONE_PRIMARY } from "@/lib/brand";
 
 // Minimal, editorial shop layout: full-bleed hero, clean product grid, category tiles, big wordmark.
 const order = (name) =>
   `https://wa.me/${PHONE_PRIMARY.replace(/\D/g, "")}?text=${encodeURIComponent(`Hello Berille, I'd like to order the Berille ${name}. Please share the price and availability.`)}`;
 
-const CATEGORIES = [
-  { kind: "Apparel", label: "Apparel", img: "/merch/polo-1.webp" },
-  { kind: "Accessories", label: "Accessories", img: "/merch/backpack-1.webp" },
-  { kind: "Bags", label: "Bags", img: "/merch/tote-2.webp" },
-  { kind: "Reading", label: "Reading", img: "/merch/bookmark-2.webp" },
-];
+const CATEGORIES = MERCH_CATEGORIES.map((c) => ({ ...c, label: c.kind }));
 
 const Kicker = ({ children }) => <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-foreground/60">{children}</div>;
 
 function Product({ item }) {
   const second = item.images[1];
   return (
-    <a href={order(item.name)} target="_blank" rel="noreferrer" className="group block">
+    <Link to={`/merch/${item.id}`} className="group block">
       <div className="relative aspect-[3/4] bg-[#eeece8] overflow-hidden">
         <img src={item.images[0]} alt={`Berille ${item.name}`} loading="lazy" className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${second ? "group-hover:opacity-0" : ""}`} />
         {second && <img src={second} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500" />}
-        <span className="absolute inset-x-3 bottom-3 h-10 bg-white text-primary text-[11px] font-medium uppercase tracking-[0.18em] grid place-items-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">Order on WhatsApp</span>
+        <span className="absolute inset-x-3 bottom-3 h-10 bg-white text-primary text-[11px] font-medium uppercase tracking-[0.18em] grid place-items-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">View product</span>
       </div>
       <div className="mt-3 flex items-start justify-between gap-3 text-[13px]">
         <div>
@@ -33,7 +28,7 @@ function Product({ item }) {
         </div>
         <div className="text-foreground/70 whitespace-nowrap">{item.price ? kes(item.price) : "Ask for price"}</div>
       </div>
-    </a>
+    </Link>
   );
 }
 
@@ -55,7 +50,7 @@ export default function Merch() {
         <div className="relative h-full flex flex-col items-center justify-center text-center text-white px-5">
           <div className="text-[11px] uppercase tracking-[0.35em] text-white/80">The Berille Collection</div>
           <h1 className="mt-5 font-body font-light text-5xl sm:text-7xl lg:text-[104px] leading-[0.95] tracking-tight">Carry the story<br />everywhere</h1>
-          <p className="mt-6 max-w-lg text-sm sm:text-base text-white/85">Hoodies, polos, umbrellas, bags and bookmarks marked with the Berille crest. Made for readers, writers and the whole Berille family.</p>
+          <p className="mt-6 max-w-lg text-sm sm:text-base text-white/85">Hoodies, bags, bottles, notebooks and pens marked with the Berille crest. Made for readers, writers and the whole Berille family.</p>
           <a href="#shop" className="mt-8 h-12 px-9 bg-white text-primary text-[12px] font-medium uppercase tracking-[0.2em] inline-flex items-center hover:bg-accent transition-colors">Shop now</a>
         </div>
       </section>

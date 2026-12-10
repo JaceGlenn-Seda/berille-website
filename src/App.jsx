@@ -9,6 +9,7 @@ import ScrollToTop from './components/ScrollToTop';
 import SmoothScroll from './components/SmoothScroll';
 import ComingSoon from '@/pages/ComingSoon';
 import Merch from '@/pages/Merch';
+import MerchProduct from '@/pages/MerchProduct';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import Layout from '@/components/layout/Layout';
 import Home from '@/pages/Home';
@@ -62,6 +63,7 @@ const AuthenticatedApp = () => {
         <Route path="/isbn-registration" element={<IsbnRegistration />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/merch" element={<Merch />} />
+        <Route path="/merch/:id" element={<MerchProduct />} />
         <Route path="/account" element={<ComingSoon title="Your Berille account" text="Reader and author accounts, with your orders, reading passes and book sales in one place, are coming soon." />} />
         <Route path="/read-online" element={<Navigate to="/read/salt-and-sunrise" replace />} />
         <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>

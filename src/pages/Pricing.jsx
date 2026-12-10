@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
-import { Check, ChevronDown, Download, FileText, BookOpenCheck, Store } from "lucide-react";
+import { Download, FileText, BookOpenCheck, Store } from "lucide-react";
+import { Tile, Group, Accordion } from "@/components/pricing/CalcUI";
+import PrintBuilder, { PRINT_TYPES } from "@/components/pricing/PrintBuilder";
 import { DEFAULT_RATES, OPTIONS, PRODUCTS, BINDING_LIMITS, calcCost, authorEarns } from "@/lib/pricing";
 import { useRates } from "@/lib/useBooks";
 import { kes, WHATSAPP, DELIVERY } from "@/lib/brand";
@@ -24,70 +26,33 @@ const BINDING_GROUPS = [
 const BINDING_LABEL = { paperback: "Perfect Bound", coil: "Coil Bound", saddle: "Saddle Stitch", hardcover: "Case Wrap" };
 const label = (group, id) => (OPTIONS[group].find((o) => o[0] === id) || [])[1] || id;
 
-function Tile({ active, onClick, title, sub, children }) {
-  return (
-    <button type="button" onClick={onClick}
-      className={`group w-[132px] sm:w-[148px] text-left rounded-xl bg-card transition ${active ? "ring-2 ring-primary" : "ring-1 ring-border hover:ring-primary/40"}`}>
-      <div className="relative h-[96px] sm:h-[104px] m-1.5 rounded-lg overflow-hidden">
-        {children}
-        {active && <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-primary text-primary-foreground grid place-items-center"><Check className="w-3 h-3" /></span>}
-      </div>
-      <div className="px-3 pb-3 pt-1">
-        <div className={`text-[13px] leading-tight ${active ? "text-primary font-medium" : "text-foreground"}`}>{title}</div>
-        {sub && <div className="text-[11px] text-muted-foreground mt-0.5 leading-tight">{sub}</div>}
-      </div>
-    </button>
-  );
-}
-
-function Group({ title, more, children }) {
-  return (
-    <section className="py-7">
-      <div className="flex items-baseline justify-between mb-4">
-        <h3 className="text-[17px] font-semibold text-foreground">{title}</h3>
-        {more && <Link to={more[1]} className="text-xs text-primary underline underline-offset-2">{more[0]}</Link>}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-function Accordion({ title, children }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="border-t border-border">
-      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between py-5 text-left text-[17px] font-semibold text-foreground/80">
-        {title}<ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
-      </button>
-      {open && <div className="pb-8">{children}</div>}
-    </div>
-  );
-}
-
 export default function Pricing() {
   const nav = useNavigate();
   const { data } = useRates();
   const rates = { ...DEFAULT_RATES, ...(data || {}) };
   const [params] = useSearchParams();
   const initial = PRODUCTS.find((p) => p.id === params.get("product")) || PRODUCTS[0];
-  const [product, setProduct] = useState(initial.id);
+  const [product, setProduct] = useState(PRINT_TYPES.some((t) => t.id === params.get("product")) ? params.get("product") : initial.id);
   const [s, setS] = useState({ ...initial.preset, finish: "matte", qty: 1 });
   const [retail, setRetail] = useState(1500);
   const [delivery, setDelivery] = useState("collect");
   const set = (k, v) => setS((x) => ({ ...x, [k]: v }));
 
   useEffect(() => {
-    const p = PRODUCTS.find((x) => x.id === params.get("product"));
+    const id = params.get("product");
+    const p = PRODUCTS.find((x) => x.id === id);
     if (p && p.id !== product) { setProduct(p.id); setS((x) => ({ ...x, ...p.preset })); }
+    else if (PRINT_TYPES.some((t) => t.id === id) && id !== product) setProduct(id);
   }, [params]);
 
-  const pick = (p) => { setProduct(p.id); setS((x) => ({ ...x, ...p.preset })); };
+  const pick = (p) => { setProduct(p.id); if (p.preset) setS((x) => ({ ...x, ...p.preset })); };
+  const printType = PRINT_TYPES.find((t) => t.id === product);
   const [min, max] = BINDING_LIMITS[s.binding];
   const pages = Math.min(max, Math.max(min, Number(s.pages) || min));
   const spec = { ...s, pages };
   const c = calcCost(rates, spec);
   const earn = authorEarns(c.single, retail);
-  const productLabel = PRODUCTS.find((p) => p.id === product).label;
+  const productLabel = (PRODUCTS.find((p) => p.id === product) || { label: "" }).label;
   const ship = DELIVERY.find((d) => d.id === delivery) || DELIVERY[0];
 
   const changeBinding = (v) => {
@@ -131,7 +96,7 @@ export default function Pricing() {
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
           <div className="max-w-2xl">
             <h1 className="text-5xl lg:text-[64px] font-semibold text-foreground leading-[1]">Pricing Calculator</h1>
-            <p className="mt-5 text-[17px] text-foreground/80">Calculate your book's printing cost, see what you could earn on the Berille Bookstore, and download free templates with our book cost calculator.</p>
+            <p className="mt-5 text-[17px] text-foreground/80">{printType ? "Price paper printing, stickers and banners per unit, add a film finish or foil, and we'll email you the full quote." : "Calculate your book's printing cost, see what you could earn on the Berille Bookstore, and download free templates with our book cost calculator."}</p>
           </div>
           <div className="flex items-center gap-4 rounded-2xl bg-secondary px-5 py-4 max-w-sm">
             <BookOpenCheck className="w-11 h-11 text-primary shrink-0" />
@@ -143,14 +108,14 @@ export default function Pricing() {
         </div>
 
         {/* Product type */}
-        <div className="mt-12 flex flex-col lg:flex-row lg:items-center gap-4">
-          <div className="text-sm font-medium lg:w-24 shrink-0">Choose a product type</div>
-          <div className="flex gap-2.5 overflow-x-auto pb-2 -mx-5 px-5 lg:mx-0 lg:px-0">
-            {PRODUCTS.map((p) => (
+        <div className="mt-12 flex flex-col gap-4">
+          <div className="text-sm font-medium">Choose a product type</div>
+          <div className="flex gap-2.5 overflow-x-auto pb-2 -mx-5 px-5 lg:mx-0 lg:px-0 lg:flex-wrap lg:overflow-visible">
+            {[...PRODUCTS, ...PRINT_TYPES].map((p) => (
               <button key={p.id} onClick={() => pick(p)}
-                className={`shrink-0 w-[140px] rounded-xl p-1.5 pb-2.5 text-center transition ${product === p.id ? "bg-primary/[0.06] ring-2 ring-primary" : "bg-secondary/60 hover:bg-secondary"}`}>
-                <div className="h-[86px] rounded-lg overflow-hidden bg-secondary">
-                  <img src={PHOTOS[p.id]} alt={p.label} loading="lazy" className="w-full h-full object-cover" />
+                className={`shrink-0 w-[140px] lg:w-[117px] rounded-xl p-1.5 pb-2.5 text-center transition ${product === p.id ? "bg-primary/[0.06] ring-2 ring-primary" : "bg-secondary/60 hover:bg-secondary"}`}>
+                <div className="relative h-[86px] rounded-lg overflow-hidden bg-secondary">
+                  {p.Art ? <p.Art /> : <img src={p.photo || PHOTOS[p.id]} alt={p.label} loading="lazy" className="w-full h-full object-cover" />}
                 </div>
                 <div className="mt-2 text-[13px] font-medium">{p.label}</div>
               </button>
@@ -159,6 +124,10 @@ export default function Pricing() {
         </div>
       </section>
 
+      {printType ? (
+        <PrintBuilder type={printType} />
+      ) : (
+      <>
       {/* Builder */}
       <section className="mx-auto max-w-[1240px] px-5 lg:px-10 mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_420px] items-start">
         <div>
@@ -284,6 +253,8 @@ export default function Pricing() {
           <button onClick={create} className="mt-5 w-full sm:w-auto px-7 h-12 rounded-full bg-primary text-primary-foreground text-sm font-medium">Create Your {productLabel}</button>
         </aside>
       </section>
+      </>
+      )}
     </div>
   );
 }

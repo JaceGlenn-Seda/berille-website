@@ -72,8 +72,8 @@ export default function Merch() {
           {list.map((m) => <Product key={m.id} item={m} />)}
           {kind === "All" && (
             <a href={order("merchandise (bulk or gift order)")} target="_blank" rel="noreferrer" className="group relative aspect-[3/4] bg-primary text-white p-6 flex flex-col justify-between overflow-hidden">
-              <img src="/merch/mosaic.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-110 blur-[3px] opacity-45 transition-transform duration-700 group-hover:scale-[1.15]" />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-primary/40" />
+              <img src="/merch/mosaic.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-105 blur-[1px] opacity-70 transition-transform duration-700 group-hover:scale-[1.15]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/70 to-primary/20" />
               <div className="relative text-[11px] font-medium uppercase tracking-[0.22em] text-accent">Bulk & gifts</div>
               <div className="relative">
                 <div className="font-body font-light text-2xl lg:text-3xl leading-tight">Kitting out a church, team or event?</div>
@@ -118,8 +118,8 @@ export default function Merch() {
 
       {/* Wordmark with a mirror reflection on a soft "glossy floor" */}
       <section className="overflow-hidden pt-20 lg:pt-28 select-none" style={{ fontSize: "clamp(96px, 26vw, 400px)" }}>
-        <div className="text-center font-heading font-medium leading-[0.85] tracking-[-0.02em] text-primary">Berille</div>
-        <div className="relative bg-[#f1f3f7] h-[0.42em] -mt-[0.1em] overflow-hidden" aria-hidden="true">
+        <div className="wordmark-live text-center font-heading font-medium leading-[0.85] tracking-[-0.02em]">Berille</div>
+        <div className="relative h-[0.42em] -mt-[0.1em] overflow-hidden bg-gradient-to-b from-white to-[#eef1f6]" aria-hidden="true">
           <div className="wordmark-mirror text-center font-heading font-medium leading-[0.85] tracking-[-0.02em] text-primary">Berille</div>
         </div>
       </section>

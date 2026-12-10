@@ -11,13 +11,13 @@ export default function ContactBand() {
         <div>
           <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">Our contact</div>
           <h2 className="text-4xl lg:text-6xl text-primary font-semibold leading-[1.02]">Let's Build Something Timeless</h2>
-          <p className="mt-5 text-muted-foreground max-w-md">Whether you have a manuscript, a brand or just a spark, describe your ambitions and we're ready to bring them to life.</p>
+          <p className="mt-5 text-muted-foreground max-w-md">Whether you have a manuscript, a print job or just a spark, describe your ambitions and we're ready to bring them to life.</p>
           <div className="mt-8 font-heading text-2xl text-primary">Nairobi, Kenya<br />{ADDRESS}</div>
           <div className="mt-4 text-sm space-y-1.5">
             <div>
               Call: <a className="underline text-primary" href={`tel:${PHONE_PRIMARY}`}>{PHONE_PRIMARY_LABEL}</a>
               {" · "}
-              <a className="underline text-primary" href={`tel:${PHONE_SECONDARY}`}>{PHONE_SECONDARY_LABEL}</a>
+              <a className="underline text-primary" href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>
             </div>
             <div>Email: <a className="underline text-primary" href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
             <div>Web: <a className="underline text-primary" href={WEBSITE} target="_blank" rel="noreferrer">{WEBSITE_LABEL}</a></div>

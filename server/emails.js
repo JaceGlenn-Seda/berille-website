@@ -170,3 +170,19 @@ export function submissionAuthorEmail(s) {
     ${button(WA, "Chat on WhatsApp")}`;
   return layout({ preheader: "We have your manuscript", title: "Manuscript received", body });
 }
+
+export function subscriberEmail() {
+  const body = `
+    ${heading("You're on the list", "Welcome to Berille")}
+    <p style="margin:0 0 16px;">Thank you for signing up. We'll send you new releases from the Berille Bookstore, publishing tips and news from our Nairobi shop.</p>
+    <p style="margin:0 0 22px;color:${MUTED};">Have a manuscript ready? You can start your book on our website any time.</p>
+    ${button(`${SITE}/bookstore`, "Browse the bookstore")}${button(`${SITE}/publish`, "Publish your book", false)}`;
+  return layout({ preheader: "You're on the Berille list", title: "Welcome to Berille", body });
+}
+
+export function subscriberOfficeEmail(email) {
+  const body = `
+    ${heading("New newsletter subscriber", esc(email))}
+    <p style="margin:0;">Someone signed up from the website footer. Add them to the newsletter list.</p>`;
+  return layout({ preheader: `New subscriber: ${email}`, title: "New subscriber", body });
+}

@@ -3,8 +3,8 @@ import { IMG } from "@/lib/brand";
 const SERVICES = [
   ["Publishing", "From manuscript to marketplace: editing, design, ISBN and distribution for lasting impact."],
   ["Printing", "Premium offset and digital printing of books, magazines, journals and corporate stationery."],
-  ["Branding", "A brand is ideology made visible. We distil essence into systems that command attention."],
-  ["Brand Experience", "Bringing strategy to life through campaigns, digital journeys and real-world activations."],
+  ["Bookstore", "A home for Kenyan books: we list your title, sell it to readers and take payment by M-Pesa."],
+  ["Merchandise", "Hoodies, bags, bottles, notebooks and pens marked with the Berille crest, for readers, churches and events."],
 ];
 const PROCESS = ["Initiating", "Planning", "Executing", "Monitoring", "Delivery"];
 
@@ -15,13 +15,13 @@ export default function ServicesAbout() {
         <div>
           <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-4">About Berille</div>
           <h2 className="text-4xl lg:text-6xl text-primary font-semibold uppercase leading-[1.02]">We transform bold ideas into beautiful results</h2>
-          <p className="mt-6 text-lg text-muted-foreground max-w-xl">Our purpose is to help companies enhance their visibility to audiences through collaborative branding, printing and publishing solutions. Our greatest emphasis is on quality and affordability. At Berille, you really are in control of your own project and we are your partner. We help you achieve your goal just how you dream it.</p>
+          <p className="mt-6 text-lg text-muted-foreground max-w-xl">Our purpose is to help authors, churches and organisations reach their audiences through quality printing, publishing and merchandise. Our greatest emphasis is on quality and affordability. At Berille, you really are in control of your own project and we are your partner. We help you achieve your goal just how you dream it.</p>
           <ol className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
             {PROCESS.map((p, i) => <li key={p} className="font-heading italic text-2xl text-primary"><span className="font-mono not-italic text-xs text-accent-foreground/60 mr-1">{i + 1}</span>{p}</li>)}
           </ol>
         </div>
         <div className="relative mx-auto w-full max-w-[520px] aspect-square rounded-full overflow-hidden border border-primary/40 p-2">
-          <img src={IMG.brands} alt="Berille branded goods" className="w-full h-full object-cover rounded-full" />
+          <img src="/merch/notebook-1.webp" alt="Berille notebooks with the engraved crest" className="w-full h-full object-cover rounded-full" />
         </div>
       </section>
       <section id="services" className="bg-secondary py-24 scroll-mt-28">

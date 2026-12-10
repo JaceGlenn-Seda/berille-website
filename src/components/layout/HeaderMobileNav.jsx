@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { NAV, READ_LINK, MERCH_LINK } from "@/lib/nav";
+import { NAV, READ_LINK } from "@/lib/nav";
 
 export default function HeaderMobileNav({ onClose }) {
   const [active, setActive] = useState(null);
@@ -30,7 +30,6 @@ export default function HeaderMobileNav({ onClose }) {
         </div>
       ))}
       <a href={READ_LINK.to} onClick={onClose} className="block py-3 font-body text-[15px] font-medium text-primary">{READ_LINK.label}</a>
-      <a href={MERCH_LINK.to} onClick={onClose} className="block py-3 font-body text-[15px] font-medium text-primary">{MERCH_LINK.label}</a>
       <a href="/#contact" onClick={onClose} className="block py-3 font-body text-[15px] font-medium text-primary">Contact</a>
     </div>
   );

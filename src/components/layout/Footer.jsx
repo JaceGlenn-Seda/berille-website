@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { base44 } from "@/api/base44Client";
 import { Facebook, Twitter, Instagram, ArrowRight } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Logo from "@/components/Logo";
@@ -27,11 +28,17 @@ const link = "text-white/75 hover:text-white transition-colors";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
-  const { toast } = useToast();
-  const sub = (e) => {
+  const [state, setState] = useState("idle"); // idle | busy | done | error
+  const sub = async (e) => {
     e.preventDefault();
-    toast({ title: "Thank you", description: "You're on the list for new releases and publishing tips." });
-    setEmail("");
+    if (state === "busy" || state === "done") return;
+    setState("busy");
+    try {
+      await base44.functions.invoke("subscribe", { email });
+      setState("done");
+    } catch {
+      setState("error");
+    }
   };
 
   return (
@@ -48,16 +55,31 @@ export default function Footer() {
           </div>
           <div className="min-w-0 w-full lg:w-[440px]">
             <p className="font-heading text-xl mb-4">Get new releases and publishing tips</p>
-            <form onSubmit={sub} className="flex items-center rounded-full border border-white/30 bg-white/5 p-1.5 focus-within:border-accent transition-colors">
+            <form onSubmit={sub} className={`flex items-center rounded-full border p-1.5 transition-colors duration-500 ${state === "done" ? "border-[#3BB54A]/70 bg-[#3BB54A]/10" : "border-white/30 bg-white/5 focus-within:border-accent"}`}>
               <input
-                required type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your email" aria-label="Email address"
+                required type="email" value={email} onChange={(e) => { setEmail(e.target.value); if (state === "error") setState("idle"); }}
+                placeholder="Your email" aria-label="Email address" readOnly={state === "done"}
                 className="min-w-0 flex-1 bg-transparent px-4 text-sm placeholder:text-white/50 outline-none"
               />
-              <button className="inline-flex shrink-0 items-center gap-2 h-10 px-4 sm:px-5 rounded-full bg-accent text-accent-foreground text-sm font-medium hover:brightness-105">
-                Subscribe <ArrowRight className="hidden sm:block w-4 h-4" />
+              <button disabled={state === "busy"} aria-live="polite"
+                className={`relative inline-flex shrink-0 items-center justify-center gap-2 h-10 rounded-full text-sm font-medium overflow-hidden transition-all duration-500 ${state === "done" ? "w-10 sm:w-[132px] bg-[#3BB54A] text-white" : "px-4 sm:px-5 bg-accent text-accent-foreground hover:brightness-105"}`}>
+                {state === "done" ? (
+                  <>
+                    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12.5l4.5 4.5L19 7.5" className="tick-draw" />
+                    </svg>
+                    <span className="hidden sm:inline">Subscribed</span>
+                  </>
+                ) : state === "busy" ? (
+                  <span className="w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin" aria-label="Subscribing" />
+                ) : (
+                  <>Subscribe <ArrowRight className="hidden sm:block w-4 h-4" /></>
+                )}
               </button>
             </form>
+            <p className={`mt-3 text-xs transition-opacity duration-500 ${state === "done" || state === "error" ? "opacity-100" : "opacity-0"} ${state === "error" ? "text-red-300" : "text-white/70"}`}>
+              {state === "error" ? "That didn't go through. Please check your email and try again." : "You're on the list. Check your inbox for a welcome email."}
+            </p>
           </div>
         </div>
 
@@ -80,7 +102,6 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               <li className="text-white/75 leading-relaxed">{ADDRESS}</li>
               <li><a href={`tel:${PHONE_PRIMARY}`} className={link}>{PHONE_PRIMARY_LABEL}</a></li>
-              <li><a href={`tel:${PHONE_SECONDARY}`} className={link}>{PHONE_SECONDARY_LABEL}</a></li>
               <li><a href={`mailto:${EMAIL}`} className={`${link} break-all`}>{EMAIL}</a></li>
             </ul>
           </div>

@@ -5,7 +5,7 @@ import { IMG } from "@/lib/brand";
 const CARDS = [
   { t: "Authors & Creators", d: "Publish and print your book, sell it directly and track every royalty.", img: IMG.authors, to: "/publish" },
   { t: "Readers", d: "Browse Kenyan voices. Buy in print or read online with no downloads.", img: IMG.readers, to: "/bookstore" },
-  { t: "Businesses & Brands", d: "Brand identity, printed collateral and experiences that make you felt.", img: IMG.brands, to: "/#services" },
+  { t: "Merchandise", d: "Hoodies, bags, bottles, notebooks and pens, all carrying the Berille crest.", img: "/merch/tote-1.webp", to: "/merch" },
 ];
 
 export default function AudiencePanel() {

@@ -1,85 +1,103 @@
 // Branded HTML emails. Tables + inline styles so they render well in Gmail, Outlook and phones.
 import { esc } from "./common.js";
+import { quoteLines } from "./quotePdf.js";
 
-const NAVY = "#003366", GOLD = "#C5A059", INK = "#1c2433", MUTED = "#6b7280", CREAM = "#FAF7F2", LINE = "#ece6da";
+const NAVY = "#003366", GOLD = "#C5A059", INK = "#1c2433", MUTED = "#6b7280", CREAM = "#F6F2EA", LINE = "#ece6da";
 const SITE = "https://berillepublishers.com";
 const WA = "https://wa.me/254119444111";
 const money = (n) => "KES " + Number(n).toLocaleString("en-KE");
 
 function layout({ preheader, title, body }) {
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head>
-<body style="margin:0;padding:0;background:${CREAM};">
+<body style="margin:0;padding:0;background:#f1efea;">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${CREAM};padding:28px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1efea;padding:32px 12px;">
 <tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid ${LINE};">
-  <tr><td style="background:${NAVY};padding:28px 32px;">
-    <img src="${SITE}/berille-logo-white.png" alt="Berille Publishers" height="34" style="display:block;height:34px;border:0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;">
+  <tr><td style="background:${NAVY};padding:22px 36px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td><img src="${SITE}/berille-logo-white-sm.png" alt="Berille Publishers" height="30" style="display:block;height:30px;border:0;"></td>
+      <td align="right" style="font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:${GOLD};">Discipleship Through Literature</td>
+    </tr></table>
   </td></tr>
   <tr><td style="height:3px;background:${GOLD};line-height:3px;font-size:0;">&nbsp;</td></tr>
-  <tr><td style="padding:34px 32px 8px;font-family:Arial,Helvetica,sans-serif;color:${INK};font-size:15px;line-height:1.6;">${body}</td></tr>
-  <tr><td style="padding:24px 32px 30px;font-family:Arial,Helvetica,sans-serif;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${LINE};"><tr><td style="padding-top:18px;font-size:12px;line-height:1.7;color:${MUTED};">
-      <strong style="color:${NAVY};font-family:Georgia,serif;font-size:14px;">Berille Publishers</strong> &middot; Discipleship Through Literature<br>
-      Speed Printers Building, 10 Kirinyaga Road, Nairobi<br>
-      +254 119 444 111 &middot; +254 118 444 111 &middot; <a href="${SITE}" style="color:${NAVY};">berillepublishers.com</a>
-    </td></tr></table>
+  <tr><td style="padding:44px 36px 12px;font-family:Arial,Helvetica,sans-serif;color:${INK};font-size:15px;line-height:1.65;">${body}</td></tr>
+  <tr><td style="padding:28px 36px 36px;font-family:Arial,Helvetica,sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${LINE};"><tr>
+      <td style="padding-top:22px;font-size:12px;line-height:1.8;color:${MUTED};">
+        <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;color:${NAVY};line-height:1;margin-bottom:8px;">Berille</div>
+        Speed Printers Building, 10 Kirinyaga Road, Nairobi<br>
+        +254 119 444 111 &middot; +254 118 444 111<br>
+        <a href="${SITE}" style="color:${NAVY};text-decoration:none;">berillepublishers.com</a>
+      </td>
+    </tr></table>
   </td></tr>
 </table>
+<div style="max-width:620px;margin:14px auto 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#9a9a9a;text-align:center;">You received this email because you used a form on berillepublishers.com.</div>
 </td></tr></table></body></html>`;
 }
 
 const button = (href, label, primary = true) =>
-  `<a href="${href}" style="display:inline-block;padding:13px 22px;margin:4px 6px 4px 0;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;text-decoration:none;${
+  `<a href="${href}" style="display:inline-block;padding:15px 26px;margin:4px 8px 4px 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;text-decoration:none;${
     primary ? `background:${NAVY};color:#ffffff;` : `background:#ffffff;color:${NAVY};border:1px solid ${NAVY};`
   }">${label}</a>`;
 
 const heading = (kicker, text) =>
-  `<div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${GOLD};font-weight:bold;">${kicker}</div>
-   <h1 style="margin:8px 0 18px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:30px;line-height:1.2;color:${NAVY};">${text}</h1>`;
+  `<div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:${GOLD};font-weight:bold;">${kicker}</div>
+   <h1 style="margin:12px 0 18px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:34px;line-height:1.15;color:${NAVY};">${text}</h1>`;
 
 function rows(lines) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 4px;font-size:14px;">${lines
     .map(([k, v, strong]) => `<tr>
-      <td style="padding:10px 0;border-bottom:1px solid ${LINE};color:${MUTED};">${k}</td>
-      <td align="right" style="padding:10px 0;border-bottom:1px solid ${LINE};color:${INK};${strong ? "font-weight:bold;" : ""}">${v}</td></tr>`)
+      <td style="padding:11px 0;border-bottom:1px solid ${LINE};color:${MUTED};">${k}</td>
+      <td align="right" style="padding:11px 0;border-bottom:1px solid ${LINE};color:${INK};${strong ? "font-weight:bold;" : ""}">${v}</td></tr>`)
     .join("")}</table>`;
 }
 
+const kicker = (t) => `<div style="margin:34px 0 10px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:${GOLD};font-weight:bold;">${t}</div>`;
+
+// Itemised quote table, same layout as the PDF quotation.
+function itemsTable(q) {
+  const { lines, unitLabel } = quoteLines(q);
+  const th = (t, align = "left") => `<td align="${align}" style="padding:10px 12px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:${NAVY};font-weight:bold;background:${CREAM};">${t}</td>`;
+  const rowsHtml = lines.map((l) => `<tr>
+      <td style="padding:14px 12px;border-bottom:1px solid ${LINE};font-size:14px;color:${INK};">${esc(l.item)}${l.note ? `<div style="font-size:12px;color:${MUTED};margin-top:2px;">${esc(l.note)}</div>` : ""}</td>
+      <td align="right" style="padding:14px 12px;border-bottom:1px solid ${LINE};font-size:14px;color:${INK};white-space:nowrap;">${l.qty.toLocaleString("en-KE")}</td>
+      <td align="right" style="padding:14px 12px;border-bottom:1px solid ${LINE};font-size:14px;color:${INK};white-space:nowrap;">${money(l.rate)}</td>
+      <td align="right" style="padding:14px 12px;border-bottom:1px solid ${LINE};font-size:14px;color:${INK};white-space:nowrap;">${money(l.amount)}</td></tr>`).join("");
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;">
+    <tr>${th("Description")}${th("Qty", "right")}${th("Rate", "right")}${th("Amount", "right")}</tr>${rowsHtml}
+    <tr><td colspan="3" align="right" style="padding:14px 12px 4px;font-size:13px;color:${MUTED};">Price per unit</td><td align="right" style="padding:14px 12px 4px;font-size:14px;white-space:nowrap;">${money(q.unit)}</td></tr>
+    <tr><td colspan="3" align="right" style="padding:4px 12px 14px;font-size:13px;color:${MUTED};">Quantity (${unitLabel})</td><td align="right" style="padding:4px 12px 14px;font-size:14px;">${q.quantity.toLocaleString("en-KE")}</td></tr>
+  </table>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${NAVY};margin-top:4px;"><tr>
+    <td style="padding:20px 22px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:${GOLD};font-weight:bold;">Estimated total</td>
+    <td align="right" style="padding:20px 22px;font-family:Georgia,'Times New Roman',serif;font-size:30px;color:#ffffff;white-space:nowrap;">${money(q.total)}</td>
+  </tr></table>`;
+}
+
 export function quoteCustomerEmail(q) {
-  const lines = [
-    ["Service", esc(q.service)],
-    ["Material", esc(q.material)],
-    ...(q.service === "Paper printing" ? [["Printing", esc(q.sides)]] : []),
-    ["Quantity", `${q.quantity.toLocaleString("en-KE")} ${q.service === "Paper printing" ? "sheets" : "pieces"}`],
-    ["Price per unit", money(q.base)],
-    ...(q.lamination ? [[`${esc(q.lamination)} film`, `+ ${money(q.lamAdd)} / unit`]] : []),
-    ...(q.foil ? [[`${esc(q.foil)} foil`, `+ ${money(q.foilAdd)} / unit`]] : []),
-  ];
   const body = `
-    ${heading("Your print estimate", `Hello ${esc(q.name.split(" ")[0])}, here is your quote`)}
-    <p style="margin:0 0 22px;">Thank you for choosing Berille. Here is the estimate for the job you built on our website.</p>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${NAVY};border-radius:14px;">
-      <tr><td style="padding:22px 24px;font-family:Arial,Helvetica,sans-serif;">
-        <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${GOLD};font-weight:bold;">Estimated total</div>
-        <div style="margin-top:6px;font-family:Georgia,serif;font-size:36px;color:#ffffff;">${money(q.total)}</div>
-        <div style="margin-top:4px;font-size:13px;color:#c9d3e0;">${money(q.unit)} per unit &times; ${q.quantity.toLocaleString("en-KE")}</div>
-      </td></tr>
+    ${heading(`Quotation &middot; ${esc(q.ref)}`, `Hello ${esc(q.name.split(" ")[0])},<br>here is your print quote.`)}
+    <p style="margin:0 0 6px;color:${MUTED};">Thank you for choosing Berille. Below is the estimate for the job you built on our website. A PDF copy is attached for your records.</p>
+    ${kicker(`Your job &middot; ${esc(q.date)}`)}
+    ${itemsTable(q)}
+    ${kicker("What happens next")}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;">
+      ${[["01", "We confirm your price", "Our team reviews the job and confirms the final price, usually within one working day."],
+         ["02", "Send your artwork", "Reply to this email or send your files on WhatsApp."],
+         ["03", "We print in Nairobi", "Once you approve, we print and let you know when it is ready to collect."]]
+        .map(([n, t, d]) => `<tr><td valign="top" style="padding:8px 16px 8px 0;font-family:Georgia,serif;font-size:22px;color:${GOLD};width:34px;">${n}</td>
+          <td style="padding:8px 0;border-bottom:1px solid ${LINE};"><strong style="color:${NAVY};">${t}</strong><br><span style="color:${MUTED};">${d}</span></td></tr>`).join("")}
     </table>
-    <h3 style="margin:28px 0 4px;font-family:Georgia,serif;font-weight:normal;font-size:19px;color:${NAVY};">Job details</h3>
-    ${rows(lines)}
-    <h3 style="margin:28px 0 8px;font-family:Georgia,serif;font-weight:normal;font-size:19px;color:${NAVY};">What happens next</h3>
-    <p style="margin:0 0 6px;"><strong style="color:${GOLD};">1.</strong> Our team reviews your job and confirms the final price, usually within one working day.</p>
-    <p style="margin:0 0 6px;"><strong style="color:${GOLD};">2.</strong> Send us your artwork or files by replying to this email or on WhatsApp.</p>
-    <p style="margin:0 0 22px;"><strong style="color:${GOLD};">3.</strong> Once you approve, we print in Nairobi and let you know when it is ready.</p>
-    ${button(WA, "Chat on WhatsApp")}${button(`${SITE}/print-prices`, "View price list", false)}
+    <div style="margin:30px 0 4px;">${button(WA, "Chat on WhatsApp")}${button(`${SITE}/pricing`, "Build another quote", false)}</div>
     <p style="margin:22px 0 0;font-size:12px;color:${MUTED};">This is an estimate based on our current rates. The final quote may change with artwork, size or finishing details.</p>`;
-  return layout({ preheader: `Your estimate: ${money(q.total)}`, title: "Your Berille print quote", body });
+  return layout({ preheader: `Quotation ${q.ref}: ${money(q.total)}`, title: `Berille quotation ${q.ref}`, body });
 }
 
 export function quoteOfficeEmail(q) {
   const body = `
-    ${heading("New quote request", `${esc(q.name)} &middot; ${money(q.total)}`)}
+    ${heading(`New quote request &middot; ${esc(q.ref)}`, `${esc(q.name)} &middot; ${money(q.total)}`)}
     ${rows([
       ["Name", esc(q.name)],
       ["Email", `<a href="mailto:${esc(q.email)}" style="color:${NAVY};">${esc(q.email)}</a>`],

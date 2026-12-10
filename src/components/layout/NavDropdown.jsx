@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 
 function Item({ it, onPick }) {
-  const cls = "block rounded-lg px-2 py-1.5 -mx-2 text-sm text-foreground/85 hover:bg-secondary/70 hover:text-primary transition-colors";
+  const cls = "block rounded-lg px-2 py-1.5 -mx-2 text-[15px] text-primary hover:bg-[#efe7d6] transition-colors";
   return (
     <Link to={it.to} className={cls} onClick={onPick}>
       {it.label}
@@ -33,12 +33,12 @@ export default function NavDropdown({ label, groups, wide }) {
       </button>
       <div className={`absolute left-1/2 -translate-x-1/2 top-full pt-4 transition-all duration-200 ${open ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-1"} ${wide ? "w-[560px]" : "w-[300px]"}`}>
         <div
-          className="rounded-2xl border border-border/70 bg-card/80 backdrop-blur-2xl p-5 shadow-[0_28px_70px_-24px_rgba(0,20,50,0.4)] grid gap-5"
+          className="rounded-2xl border border-[#ece6da] border-t-[3px] border-t-accent bg-[#FAF7F2] p-5 shadow-[0_28px_70px_-24px_rgba(0,20,50,0.45)] grid gap-5"
           style={{ gridTemplateColumns: `repeat(${groups.length}, minmax(0, 1fr))` }}
         >
           {groups.map((g) => (
             <div key={g.title}>
-              <div className="font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground mb-2">{g.title}</div>
+              <div className="font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A8833E] mb-2">{g.title}</div>
               <ul className="space-y-0.5">
                 {g.items.map((it) => (
                   <li key={it.label + it.to}><Item it={it} onPick={() => setOpen(false)} /></li>

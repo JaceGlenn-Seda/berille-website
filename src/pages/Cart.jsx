@@ -56,10 +56,14 @@ export default function Cart() {
 
   if (items.length === 0) {
     return (
-      <div className="py-32 text-center px-5">
-        <h1 className="text-5xl lg:text-7xl text-primary font-semibold">Your Cart is Empty</h1>
-        <svg viewBox="0 0 120 90" className="w-40 mx-auto mt-8 text-primary/30" fill="none" stroke="currentColor" strokeWidth="2"><path d="M10 70V20l50 8 50-8v50l-50 8z"/><path d="M60 28v50"/></svg>
-        <Link to="/bookstore" className="inline-block mt-8 px-8 py-3.5 rounded-full bg-primary text-primary-foreground font-medium">Shop Books</Link>
+      <div className="py-20 lg:py-24 text-center px-5">
+        <img src="/cart-empty.webp" alt="An empty shopping cart" width="280" height="280" className="w-56 lg:w-72 h-auto mx-auto" />
+        <h1 className="mt-4 text-5xl lg:text-6xl text-primary font-semibold">Your cart is empty</h1>
+        <p className="mt-3 text-muted-foreground max-w-md mx-auto">Find your next read in the bookstore, or pick up something from the Berille collection.</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link to="/bookstore" className="inline-block px-8 py-3.5 rounded-full bg-primary text-primary-foreground font-medium">Shop Books</Link>
+          <Link to="/merch" className="inline-block px-8 py-3.5 rounded-full border border-primary text-primary font-medium">Browse Merch</Link>
+        </div>
       </div>
     );
   }

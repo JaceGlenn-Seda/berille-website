@@ -38,13 +38,13 @@ export async function db(cfg, path, init = {}) {
 }
 
 // Send one email through Resend. Never throws: a failed email must not lose a saved request.
-export async function sendMail(cfg, { to, subject, html, replyTo }) {
+export async function sendMail(cfg, { to, subject, html, replyTo, attachments }) {
   if (!cfg.resendKey) return { skipped: "RESEND_API_KEY not set" };
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${cfg.resendKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: cfg.from, to: [to], subject, html, reply_to: replyTo || cfg.office }),
+      body: JSON.stringify({ from: cfg.from, to: [to], subject, html, reply_to: replyTo || cfg.office, ...(attachments?.length ? { attachments } : {}) }),
     });
     return res.ok ? { ok: true } : { error: await res.text() };
   } catch (e) {
@@ -53,3 +53,10 @@ export async function sendMail(cfg, { to, subject, html, replyTo }) {
 }
 
 export const signature = `<p style="color:#555">Berille Publishers<br/>+254 119 444 111 · berillepublisherslimited@gmail.com<br/>Speed Printers Building, 10 Kirinyaga Road, Nairobi</p>`;
+
+// Bytes → base64 (for email attachments) without Node's Buffer.
+export function toBase64(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}

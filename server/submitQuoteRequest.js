@@ -1,9 +1,11 @@
-import { json, clean, isEmail, settings, db, sendMail } from "./common.js";
+import { json, clean, isEmail, settings, db, sendMail, toBase64 } from "./common.js";
+import { quotePdf } from "./quotePdf.js";
 import { quoteCustomerEmail, quoteOfficeEmail } from "./emails.js";
 
 const SERVICES = ["Paper printing", "Stickers", "Banners"];
 
 export async function onRequestPost({ request, env }) {
+  const origin = new URL(request.url).origin;
   const cfg = settings(env);
   const body = await request.json().catch(() => ({}));
 
@@ -37,13 +39,29 @@ export async function onRequestPost({ request, env }) {
       body: JSON.stringify({ name, email, phone, service, material, sides, quantity, lamination, foil, total_kes: total, status: "new" }),
     });
 
+    const now = new Date();
+    const ref = "BQ-" + now.toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const date = now.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Nairobi" });
     const q = {
-      name, email, phone, service, material, sides, quantity, lamination, foil,
+      ref, date, name, email, phone, service, material, sides, quantity, lamination, foil,
       base: base.price_kes, lamAdd: addon("Lamination", lamination), foilAdd: addon("Foil", foil), unit, total,
     };
+
+    // PDF quotation (attached to both emails). If it fails, the emails still go out without it.
+    let attachments = [];
+    try {
+      let logo;
+      if (env.ASSETS) {
+        const r = await env.ASSETS.fetch(new Request(`${origin}/berille-logo-white-sm.png`));
+        if (r.ok) logo = new Uint8Array(await r.arrayBuffer());
+      }
+      const bytes = await quotePdf(q, { logo });
+      attachments = [{ filename: `Berille-Quotation-${ref}.pdf`, content: toBase64(bytes) }];
+    } catch { /* send without the PDF */ }
+
     await Promise.all([
-      sendMail(cfg, { to: email, subject: `Your Berille print quote · KES ${total.toLocaleString("en-KE")}`, html: quoteCustomerEmail(q) }),
-      sendMail(cfg, { to: cfg.office, replyTo: email, subject: `New quote request: ${name} · KES ${total.toLocaleString("en-KE")}`, html: quoteOfficeEmail(q) }),
+      sendMail(cfg, { to: email, subject: `Your Berille quotation ${ref} · KES ${total.toLocaleString("en-KE")}`, html: quoteCustomerEmail(q), attachments }),
+      sendMail(cfg, { to: cfg.office, replyTo: email, subject: `New quote ${ref}: ${name} · KES ${total.toLocaleString("en-KE")}`, html: quoteOfficeEmail(q), attachments }),
     ]);
 
     return json({ ok: true, total_kes: total });

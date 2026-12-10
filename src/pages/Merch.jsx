@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { MERCH } from "@/lib/merch";
 import { kes, PHONE_PRIMARY } from "@/lib/brand";
@@ -37,7 +38,11 @@ function Product({ item }) {
 }
 
 export default function Merch() {
-  const [kind, setKind] = useState("All");
+  const [params, setParams] = useSearchParams();
+  const fromUrl = (c) => (CATEGORIES.some((x) => x.kind === c) ? c : "All");
+  const [kind, setKindState] = useState(fromUrl(params.get("cat")));
+  useEffect(() => { setKindState(fromUrl(params.get("cat"))); }, [params]);
+  const setKind = (k) => { setKindState(k); setParams(k === "All" ? {} : { cat: k }, { replace: true, preventScrollReset: true }); };
   const list = kind === "All" ? MERCH : MERCH.filter((m) => m.kind === kind);
   const pick = (k) => { setKind(k); document.getElementById("shop")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
 

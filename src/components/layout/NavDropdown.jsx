@@ -33,7 +33,7 @@ export default function NavDropdown({ label, groups, wide }) {
       </button>
       <div className={`absolute left-1/2 -translate-x-1/2 top-full pt-4 transition-all duration-200 ${open ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-1"} ${wide ? "w-[560px]" : "w-[300px]"}`}>
         <div
-          className="rounded-2xl border border-[#ece6da] border-t-[3px] border-t-accent bg-[#FAF7F2] p-5 shadow-[0_28px_70px_-24px_rgba(0,20,50,0.45)] grid gap-5"
+          className="rounded-2xl border border-[#ece6da] bg-[#FAF7F2] p-5 shadow-[0_28px_70px_-24px_rgba(0,20,50,0.45)] grid gap-5"
           style={{ gridTemplateColumns: `repeat(${groups.length}, minmax(0, 1fr))` }}
         >
           {groups.map((g) => (

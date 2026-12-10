@@ -73,6 +73,21 @@ export const NAV = [
       },
     ],
   },
+  {
+    label: "Merch",
+    groups: [
+      {
+        title: "Shop the collection",
+        items: [
+          { label: "All merch", to: "/merch#shop" },
+          { label: "Apparel", to: "/merch?cat=Apparel#shop", desc: "Hoodies and polo shirts" },
+          { label: "Accessories", to: "/merch?cat=Accessories#shop", desc: "Umbrellas and backpacks" },
+          { label: "Bags", to: "/merch?cat=Bags#shop", desc: "Jute totes and gift bags" },
+          { label: "Reading", to: "/merch?cat=Reading#shop", desc: "Bookmarks" },
+        ],
+      },
+    ],
+  },
 ];
 
 export const READ_LINK = { label: "Read Online", to: "/read/salt-and-sunrise" };

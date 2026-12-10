@@ -99,3 +99,10 @@
 /* Footer subscribe: the tick draws itself in */
 .tick-draw { stroke-dasharray: 24; stroke-dashoffset: 24; animation: tick-draw 0.5s 0.15s ease-out forwards; }
 @keyframes tick-draw { to { stroke-dashoffset: 0; } }
+
+/* Account page: "Coming soon" loading bar */
+.loadbar-fill { width: 52%; animation: loadbar 2.8s ease-in-out infinite alternate; }
+@keyframes loadbar { from { width: 46%; } to { width: 58%; } }
+.loadbar-dot { display: inline-block; animation: loaddot 1.2s ease-in-out infinite; }
+@keyframes loaddot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .loadbar-fill, .loadbar-dot { animation: none; } }

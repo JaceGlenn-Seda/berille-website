@@ -23,8 +23,16 @@ export default function AccountSoon() {
         <img src="/merch/notebook-2.webp" alt="An open Berille notebook" className="absolute inset-0 w-full h-full object-cover object-[70%_center] opacity-70" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#001a33] via-[#001a33]/85 to-[#001a33]/10" />
         <div className="relative mx-auto max-w-[1200px] px-5 lg:px-10 min-h-[62vh] py-20 flex flex-col justify-center">
-          <div className="inline-flex items-center gap-3 self-start rounded-full border border-white/25 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.3em] text-accent">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" /> Coming soon
+          {/* Loading-bar "Coming soon" in Berille gold */}
+          <div className="self-start mb-2" role="status" aria-label="Coming soon">
+            <div className="relative flex items-center h-14 sm:h-16 w-[300px] sm:w-[380px] rounded-full border-[3px] border-accent p-[5px]">
+              <div className="loadbar-fill h-full rounded-full bg-accent flex items-center justify-center overflow-hidden">
+                <span className="font-body font-semibold uppercase tracking-[0.08em] text-primary text-lg sm:text-xl whitespace-nowrap px-4">Coming</span>
+              </div>
+              <span className="ml-3 font-body font-semibold uppercase tracking-[0.08em] text-accent text-lg sm:text-xl whitespace-nowrap">
+                Soon<span className="loadbar-dot">.</span><span className="loadbar-dot [animation-delay:0.2s]">.</span><span className="loadbar-dot [animation-delay:0.4s]">.</span>
+              </span>
+            </div>
           </div>
           <h1 className="mt-6 font-heading text-5xl lg:text-7xl font-semibold leading-[1] max-w-2xl">A new chapter is being written.</h1>
           <p className="mt-6 text-lg text-white/75 leading-relaxed max-w-xl">Berille accounts are on their way: your books, your orders and your book sales, all in one place.</p>

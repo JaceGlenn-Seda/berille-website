@@ -116,7 +116,7 @@ export default function Merch() {
 
       {/* Wordmark */}
       <section className="overflow-hidden pt-20 lg:pt-28 pb-6">
-        <div className="text-center font-body font-semibold uppercase leading-[0.8] tracking-[-0.04em] text-primary select-none" style={{ fontSize: "clamp(80px, 21vw, 330px)" }}>Berille</div>
+        <div className="text-center font-heading font-medium leading-[0.85] tracking-[-0.02em] text-primary select-none" style={{ fontSize: "clamp(96px, 26vw, 400px)" }}>Berille</div>
       </section>
     </div>
   );

@@ -7,7 +7,7 @@ import {
 
 export default function Contact() {
   const cards = [
-    { icon: Phone, title: "Call us", lines: [{ text: PHONE_PRIMARY_LABEL, href: `tel:${PHONE_PRIMARY}` }, { text: PHONE_SECONDARY_LABEL, href: `tel:${PHONE_SECONDARY}` }] },
+    { icon: Phone, title: "Call us", lines: [{ text: PHONE_PRIMARY_LABEL, href: `tel:${PHONE_PRIMARY}` }] },
     { icon: Mail, title: "Email", lines: [{ text: EMAIL, href: `mailto:${EMAIL}` }] },
     { icon: Globe, title: "Website", lines: [{ text: WEBSITE_LABEL, href: WEBSITE }] },
     { icon: MapPin, title: "Visit", lines: [{ text: ADDRESS }] },

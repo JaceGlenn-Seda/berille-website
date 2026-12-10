@@ -5,7 +5,7 @@ const ROWS = [
   { k: "For authors", t: "Publish or Print a Book", d: "From a single proof copy to a thousand, tell us your size, paper and binding and our team sends you a printing quote.", img: IMG.print, to: "/publish", cta: "Start your book" },
   { k: "For authors", t: "Sell Books Directly", d: "Your book goes on the Berille bookstore the day it is approved. You set the price and earn on every copy sold.", img: IMG.bookstore, to: "/bookstore", cta: "Visit the bookstore" },
   { k: "For readers", t: "Read Online. No Downloads.", d: "Open a book in your browser and turn the pages like the real thing. Full reading passes are coming soon.", img: IMG.read, to: "/read/salt-and-sunrise", cta: "Read a free sample" },
-  { k: "For brands", t: "Branding & Brand Experience", d: "We transform bold ideas into beautiful results: identity systems, printed collateral and real-world activations.", img: IMG.brands, to: "/#services", cta: "See our services" },
+  { k: "For everyone", t: "The Berille Collection", d: "Hoodies, backpacks, bottles, notebooks and pens marked with the Berille crest. Order on WhatsApp, collect in Nairobi.", img: "/merch/bottle-1.webp", to: "/merch", cta: "Shop the collection" },
 ];
 
 export default function SplitSections() {

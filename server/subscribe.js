@@ -1,0 +1,15 @@
+import { json, clean, isEmail, settings, sendMail } from "./common.js";
+import { subscriberEmail, subscriberOfficeEmail } from "./emails.js";
+
+// Newsletter sign-up from the footer: tells the office and welcomes the subscriber.
+export async function onRequestPost({ request, env }) {
+  const cfg = settings(env);
+  const body = await request.json().catch(() => ({}));
+  const email = clean(body.email, 160);
+  if (!isEmail(email)) return json({ error: "Please enter a valid email" }, 400);
+  await Promise.all([
+    sendMail(cfg, { to: cfg.office, replyTo: email, subject: `New newsletter subscriber: ${email}`, html: subscriberOfficeEmail(email) }),
+    sendMail(cfg, { to: email, subject: "Welcome to Berille Publishers", html: subscriberEmail() }),
+  ]);
+  return json({ ok: true });
+}

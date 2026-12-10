@@ -32,9 +32,9 @@ export default function Header() {
 
   return (
     <>
-      {/* Always visible. On laptops it floats as a rounded navy bar; on phones it spans the top. */}
-      <header className="sticky top-0 lg:top-3 z-40 lg:px-5">
-        <div className={`mx-auto max-w-[1400px] bg-primary text-primary-foreground lg:rounded-[22px] transition-shadow duration-300
+      {/* Always visible: a full-width solid navy bar fixed to the top while scrolling. */}
+      <header className="sticky top-0 z-40">
+        <div className={`bg-primary text-primary-foreground transition-shadow duration-300
           ${lifted ? "shadow-[0_18px_44px_-16px_rgba(0,20,50,0.55)]" : "shadow-[0_8px_24px_-14px_rgba(0,20,50,0.45)]"}`}>
         <div className="mx-auto max-w-[1400px] px-5 lg:px-7 h-16 lg:h-[68px] flex items-center justify-between gap-4 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-6">
           <Link to="/" aria-label="Berille Publishers home" className="shrink-0 justify-self-start">

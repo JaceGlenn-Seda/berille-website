@@ -5,7 +5,7 @@ import { NAV, READ_LINK, MERCH_LINK } from "@/lib/nav";
 export default function HeaderMobileNav({ onClose }) {
   const [active, setActive] = useState(null);
   return (
-    <div className="xl:hidden bg-background text-foreground px-5 py-4 max-h-[75vh] overflow-y-auto shadow-xl lg:mt-2 lg:rounded-2xl lg:max-w-[1400px] lg:mx-auto">
+    <div className="xl:hidden bg-background text-foreground px-5 py-4 max-h-[75vh] overflow-y-auto shadow-xl">
       {NAV.map((m) => (
         <div key={m.label} className="border-b border-border/60">
           <button

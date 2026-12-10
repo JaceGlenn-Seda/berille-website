@@ -1,112 +1,122 @@
 import { useState } from "react";
-import { MessageCircle, Truck, Store, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { MERCH } from "@/lib/merch";
 import { kes, PHONE_PRIMARY } from "@/lib/brand";
 
-const order = (item) =>
-  `https://wa.me/${PHONE_PRIMARY.replace(/\D/g, "")}?text=${encodeURIComponent(`Hello Berille, I'd like to order the Berille ${item.name}. Please share the price and availability.`)}`;
+// Minimal, editorial shop layout: full-bleed hero, clean product grid, category tiles, big wordmark.
+const order = (name) =>
+  `https://wa.me/${PHONE_PRIMARY.replace(/\D/g, "")}?text=${encodeURIComponent(`Hello Berille, I'd like to order the Berille ${name}. Please share the price and availability.`)}`;
 
-const KINDS = ["All", ...new Set(MERCH.map((m) => m.kind))];
+const CATEGORIES = [
+  { kind: "Apparel", label: "Apparel", img: "/merch/polo-1.webp" },
+  { kind: "Accessories", label: "Accessories", img: "/merch/backpack-1.webp" },
+  { kind: "Bags", label: "Bags", img: "/merch/tote-2.webp" },
+  { kind: "Reading", label: "Reading", img: "/merch/bookmark-2.webp" },
+];
 
-function Product({ item, featured }) {
-  const [i, setI] = useState(0);
+const Kicker = ({ children }) => <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-foreground/60">{children}</div>;
+
+function Product({ item }) {
+  const second = item.images[1];
   return (
-    <article className={`group rounded-[28px] bg-card ring-1 ring-border overflow-hidden flex flex-col ${featured ? "sm:col-span-2" : ""}`}>
-      <div className={`relative bg-secondary overflow-hidden ${featured ? "aspect-[4/5] sm:aspect-[8/5]" : "aspect-[4/5]"}`}>
-        <img src={item.images[i]} alt={`Berille ${item.name}`} loading="lazy" className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]`} />
-        <span className="absolute top-4 left-4 rounded-full bg-white/90 backdrop-blur px-3 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-primary">{item.kind}</span>
+    <a href={order(item.name)} target="_blank" rel="noreferrer" className="group block">
+      <div className="relative aspect-[3/4] bg-[#eeece8] overflow-hidden">
+        <img src={item.images[0]} alt={`Berille ${item.name}`} loading="lazy" className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${second ? "group-hover:opacity-0" : ""}`} />
+        {second && <img src={second} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500" />}
+        <span className="absolute inset-x-3 bottom-3 h-10 bg-white text-primary text-[11px] font-medium uppercase tracking-[0.18em] grid place-items-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">Order on WhatsApp</span>
       </div>
-      {item.images.length > 1 && (
-        <div className="flex gap-2 px-4 pt-4">
-          {item.images.map((src, k) => (
-            <button key={src} onClick={() => setI(k)} aria-label={`Photo ${k + 1}`}
-              className={`w-12 h-12 rounded-xl overflow-hidden ring-2 transition ${k === i ? "ring-primary" : "ring-transparent opacity-70 hover:opacity-100"}`}>
-              <img src={src} alt="" loading="lazy" className="w-full h-full object-cover" />
-            </button>
-          ))}
+      <div className="mt-3 flex items-start justify-between gap-3 text-[13px]">
+        <div>
+          <div className="font-medium text-foreground">{item.name}</div>
+          <div className="text-foreground/50 text-[12px] mt-0.5">{item.kind}</div>
         </div>
-      )}
-      <div className="p-5 pt-4 flex-1 flex flex-col">
-        <h3 className="text-2xl font-semibold text-primary">Berille {item.name}</h3>
-        <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">{item.blurb}</p>
-        <div className="mt-5 flex flex-col gap-3">
-          <div className="text-sm">{item.price ? <span className="font-heading text-2xl text-primary">{kes(item.price)}</span> : <span className="text-muted-foreground">Ask for price</span>}</div>
-          <a href={order(item)} target="_blank" rel="noreferrer" className="h-11 px-5 rounded-full bg-primary text-primary-foreground text-sm font-medium inline-flex items-center justify-center gap-2 hover:bg-primary/90">
-            <MessageCircle className="w-4 h-4" /> Order on WhatsApp
-          </a>
-        </div>
+        <div className="text-foreground/70 whitespace-nowrap">{item.price ? kes(item.price) : "Ask for price"}</div>
       </div>
-    </article>
+    </a>
   );
 }
 
 export default function Merch() {
   const [kind, setKind] = useState("All");
   const list = kind === "All" ? MERCH : MERCH.filter((m) => m.kind === kind);
-  return (
-    <div className="pb-24">
-      {/* Hero */}
-      <section className="mx-auto max-w-[1300px] px-5 lg:px-10 pt-10 lg:pt-14">
-        <div className="grid lg:grid-cols-[1.05fr_1fr] gap-6 items-stretch">
-          <div className="rounded-[32px] bg-primary text-primary-foreground p-8 lg:p-12 flex flex-col justify-between relative overflow-hidden">
-            <div className="absolute -right-24 -bottom-24 w-80 h-80 rounded-full border border-white/10" />
-            <div className="absolute -right-10 -bottom-10 w-52 h-52 rounded-full border border-accent/30" />
-            <div className="relative">
-              <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">The Berille Collection</div>
-              <h1 className="mt-4 text-5xl lg:text-7xl font-semibold leading-[0.98]">Carry the story with you.</h1>
-              <p className="mt-5 max-w-md text-white/80">Hoodies, polos, umbrellas, bags and bookmarks, each marked with the Berille crest. Made for readers, writers and everyone in the Berille family.</p>
-            </div>
-            <div className="relative mt-10 flex flex-wrap gap-3">
-              <a href="#collection" className="h-12 px-7 rounded-full bg-accent text-accent-foreground font-medium inline-flex items-center">Shop the collection</a>
-              <a href={order({ name: "merchandise (bulk / gifts)" })} target="_blank" rel="noreferrer" className="h-12 px-6 rounded-full border border-white/30 font-medium inline-flex items-center gap-2"><MessageCircle className="w-4 h-4" /> Bulk & gift orders</a>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-6">
-            <div className="row-span-2 rounded-[32px] overflow-hidden min-h-[420px]"><img src="/merch/tote-1.webp" alt="Berille jute tote bag" className="w-full h-full object-cover" /></div>
-            <div className="rounded-[32px] overflow-hidden min-h-[200px]"><img src="/merch/umbrella-1.webp" alt="Berille umbrella" className="w-full h-full object-cover" /></div>
-            <div className="rounded-[32px] overflow-hidden min-h-[200px]"><img src="/merch/hoodie-1.webp" alt="Berille hoodie" className="w-full h-full object-cover" /></div>
-          </div>
-        </div>
+  const pick = (k) => { setKind(k); document.getElementById("shop")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
-        <div className="mt-6 grid sm:grid-cols-3 gap-3">
-          {[[Store, "Collect in Nairobi", "Pick up at 10 Kirinyaga Road"], [Truck, "Delivery available", "Fee confirmed when you order"], [Sparkles, "Gifts & bulk orders", "For churches, events and teams"]].map(([I, t, d]) => (
-            <div key={t} className="rounded-2xl bg-secondary/70 px-5 py-4 flex items-center gap-4">
-              <I className="w-6 h-6 text-accent shrink-0" />
-              <div><div className="text-sm font-medium">{t}</div><div className="text-xs text-muted-foreground">{d}</div></div>
-            </div>
-          ))}
+  return (
+    <div className="bg-white font-body">
+      {/* Hero */}
+      <section className="relative h-[78vh] min-h-[520px] overflow-hidden">
+        <img src="/merch/hoodie-2.webp" alt="Berille hoodies with the embroidered crest" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/25 to-black/45" />
+        <div className="relative h-full flex flex-col items-center justify-center text-center text-white px-5">
+          <div className="text-[11px] uppercase tracking-[0.35em] text-white/80">The Berille Collection</div>
+          <h1 className="mt-5 font-body font-light text-5xl sm:text-7xl lg:text-[104px] leading-[0.95] tracking-tight">Carry the story<br />everywhere</h1>
+          <p className="mt-6 max-w-lg text-sm sm:text-base text-white/85">Hoodies, polos, umbrellas, bags and bookmarks marked with the Berille crest. Made for readers, writers and the whole Berille family.</p>
+          <a href="#shop" className="mt-8 h-12 px-9 bg-white text-primary text-[12px] font-medium uppercase tracking-[0.2em] inline-flex items-center hover:bg-accent transition-colors">Shop now</a>
         </div>
       </section>
 
-      {/* Collection */}
-      <section id="collection" className="mx-auto max-w-[1300px] px-5 lg:px-10 mt-16 scroll-mt-28">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+      {/* Product grid */}
+      <section id="shop" className="mx-auto max-w-[1400px] px-5 lg:px-10 pt-16 lg:pt-20 scroll-mt-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-foreground/10 pb-5">
           <div>
-            <h2 className="text-4xl lg:text-5xl font-semibold text-primary">The collection</h2>
-            <p className="mt-2 text-muted-foreground">{MERCH.length} pieces · order any item on WhatsApp</p>
+            <Kicker>Shop</Kicker>
+            <h2 className="mt-2 font-body text-3xl lg:text-4xl font-light uppercase tracking-tight text-foreground">New pieces, new chapters</h2>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {KINDS.map((k) => (
-              <button key={k} onClick={() => setKind(k)} className={`h-10 px-5 rounded-full text-sm transition ${kind === k ? "bg-primary text-primary-foreground" : "bg-card ring-1 ring-border hover:ring-primary/40"}`}>{k}</button>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-[12px] uppercase tracking-[0.18em]">
+            {["All", ...CATEGORIES.map((c) => c.kind)].map((k) => (
+              <button key={k} onClick={() => setKind(k)} className={`pb-1 border-b transition-colors ${kind === k ? "border-foreground text-foreground" : "border-transparent text-foreground/50 hover:text-foreground"}`}>{k}</button>
             ))}
           </div>
         </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {list.map((m, k) => <Product key={m.id} item={m} featured={kind === "All" && k === 0} />)}
+        <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10">
+          {list.map((m) => <Product key={m.id} item={m} />)}
+          {kind === "All" && (
+            <a href={order("merchandise (bulk or gift order)")} target="_blank" rel="noreferrer" className="group relative aspect-[3/4] bg-primary text-white p-6 flex flex-col justify-between">
+              <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-accent">Bulk & gifts</div>
+              <div>
+                <div className="font-body font-light text-2xl lg:text-3xl leading-tight">Kitting out a church, team or event?</div>
+                <div className="mt-4 text-[12px] uppercase tracking-[0.18em] inline-flex items-center gap-2 group-hover:gap-3 transition-all">Ask for a bulk quote <ArrowRight className="w-4 h-4" /></div>
+              </div>
+            </a>
+          )}
         </div>
       </section>
 
-      {/* Lifestyle band */}
-      <section className="mx-auto max-w-[1300px] px-5 lg:px-10 mt-16">
-        <div className="relative rounded-[32px] overflow-hidden min-h-[360px] grid lg:grid-cols-2">
-          <img src="/merch/bookmark-1.webp" alt="Berille bookmark in an open book" className="w-full h-full object-cover min-h-[280px]" />
-          <div className="bg-secondary p-8 lg:p-14 flex flex-col justify-center">
-            <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">Discipleship Through Literature</div>
-            <h2 className="mt-3 text-3xl lg:text-4xl font-semibold text-primary leading-tight">Every piece is a small invitation to read.</h2>
-            <p className="mt-4 text-muted-foreground">Gift a bookmark with a book, kit out your reading group, or bring a stack of totes to your next church event.</p>
-            <a href={order({ name: "merchandise" })} target="_blank" rel="noreferrer" className="mt-6 self-start h-12 px-6 rounded-full bg-primary text-primary-foreground font-medium inline-flex items-center gap-2"><MessageCircle className="w-4 h-4" /> Talk to us</a>
+      {/* Categories */}
+      <section className="mx-auto max-w-[1400px] px-5 lg:px-10 pt-20 lg:pt-28">
+        <div className="grid lg:grid-cols-[300px_1fr] gap-8">
+          <div>
+            <Kicker>Collections</Kicker>
+            <h2 className="mt-2 font-body text-3xl lg:text-4xl font-light uppercase tracking-tight leading-tight">Choose it.<br />Pair it.<br />Gift it.</h2>
+            <p className="mt-4 text-sm text-foreground/60 max-w-xs">From an everyday tote to a full team set of hoodies, every piece carries the Berille crest.</p>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {CATEGORIES.map((c) => (
+              <button key={c.kind} onClick={() => pick(c.kind)} className="group relative aspect-[3/4] overflow-hidden bg-[#eeece8] text-left">
+                <img src={c.img} alt={c.label} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <span className="absolute left-3 bottom-3 bg-white text-primary px-3 py-2 text-[11px] font-medium uppercase tracking-[0.18em]">{c.label}</span>
+              </button>
+            ))}
           </div>
         </div>
+      </section>
+
+      {/* Editorial */}
+      <section className="mx-auto max-w-[1400px] px-5 lg:px-10 pt-20 lg:pt-28">
+        <div className="grid lg:grid-cols-2 gap-4">
+          <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[520px] overflow-hidden"><img src="/merch/umbrella-1.webp" alt="Berille umbrella" loading="lazy" className="absolute inset-0 w-full h-full object-cover" /></div>
+          <div className="bg-[#f4f2ee] p-8 lg:p-16 flex flex-col justify-center">
+            <Kicker>Discipleship Through Literature</Kicker>
+            <h2 className="mt-3 font-body text-3xl lg:text-5xl font-light leading-[1.05] tracking-tight">Every piece is a small invitation to read.</h2>
+            <p className="mt-5 text-sm text-foreground/60 max-w-md">Tuck a bookmark into a gift, carry your books in a jute tote, or stay dry on the way to fellowship. Collect from 10 Kirinyaga Road or ask us to deliver.</p>
+            <a href={order("merchandise")} target="_blank" rel="noreferrer" className="mt-8 self-start h-12 px-8 bg-primary text-white text-[12px] font-medium uppercase tracking-[0.2em] inline-flex items-center hover:bg-primary/90">Order on WhatsApp</a>
+          </div>
+        </div>
+      </section>
+
+      {/* Wordmark */}
+      <section className="overflow-hidden pt-20 lg:pt-28 pb-6">
+        <div className="text-center font-body font-semibold uppercase leading-[0.8] tracking-[-0.04em] text-primary select-none" style={{ fontSize: "clamp(80px, 21vw, 330px)" }}>Berille</div>
       </section>
     </div>
   );

@@ -106,3 +106,15 @@
 .loadbar-dot { display: inline-block; animation: loaddot 1.2s ease-in-out infinite; }
 @keyframes loaddot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .loadbar-fill, .loadbar-dot { animation: none; } }
+
+/* Merch wordmark: a flipped copy that fades out, like a reflection on a glossy floor */
+.wordmark-mirror { transform: scaleY(-1); transform-origin: center; margin-top: -0.2em; opacity: 0.2;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 25%, #000 98%); mask-image: linear-gradient(to bottom, transparent 25%, #000 98%);
+  animation: mirror-breathe 6s ease-in-out infinite; }
+@keyframes mirror-breathe { 0%, 100% { opacity: 0.16; } 50% { opacity: 0.26; } }
+/* A slow light that sweeps across the wordmark */
+.wordmark-live { color: #003366; background: linear-gradient(100deg, #003366 0%, #003366 40%, #3f6a99 48%, #C5A059 50%, #3f6a99 52%, #003366 60%, #003366 100%);
+  background-size: 250% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: wordmark-sweep 7s ease-in-out infinite; }
+@keyframes wordmark-sweep { 0%, 15% { background-position: 100% 0; } 55%, 100% { background-position: 0% 0; } }
+@media (prefers-reduced-motion: reduce) { .wordmark-live, .wordmark-mirror { animation: none; } }

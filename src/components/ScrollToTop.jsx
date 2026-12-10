@@ -20,9 +20,14 @@ export default function ScrollToTop() {
 
     if (hash) {
       const id = getHashId(hash);
-      const timer = window.setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      }, 50);
+      // The section may not be on screen yet (coming from another page), so retry briefly.
+      let tries = 0, timer;
+      const go = () => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        else if (tries++ < 30) timer = window.setTimeout(go, 100);
+      };
+      timer = window.setTimeout(go, 50);
       return () => window.clearTimeout(timer);
     }
 

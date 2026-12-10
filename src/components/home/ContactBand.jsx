@@ -6,7 +6,7 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 export default function ContactBand() {
   return (
-    <section id="contact" className="bg-secondary py-24 scroll-mt-24">
+    <section id="contact" className="bg-secondary py-24 scroll-mt-28">
       <div className="mx-auto max-w-[1400px] px-5 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">Our contact</div>

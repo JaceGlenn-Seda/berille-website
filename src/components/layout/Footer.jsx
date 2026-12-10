@@ -10,9 +10,9 @@ import {
 import { useToast } from "@/components/ui/use-toast";
 
 const GROUPS = [
-  ["Publish", [["Make a book", "/publish"], ["Pricing calculator", "/pricing"], ["Print price list", "/print-prices"], ["ISBN registration", "/isbn-registration"], ["Author dashboard", "/dashboard"]]],
-  ["Read & Shop", [["Bookstore", "/bookstore"], ["Read online", "/read/salt-and-sunrise"], ["Cart", "/cart"]]],
-  ["Berille", [["Services", "/#services"], ["About", "/#about"], ["Contact", "/contact"]]],
+  ["Publish", [["Make a book", "/publish"], ["Print pricing calculator", "/pricing"], ["Print price list", "/print-prices"], ["ISBN registration", "/isbn-registration"], ["Author dashboard (coming soon)", "/account"]]],
+  ["Read & Shop", [["Bookstore", "/bookstore"], ["Read online", "/read/salt-and-sunrise"], ["Merchandise", "/merch"], ["Cart", "/cart"]]],
+  ["Berille", [["About", "/#about"], ["Services", "/#services"], ["Testimonials", "/#testimonials"], ["FAQ", "/#faq"], ["Contact", "/contact"]]],
 ];
 
 const SOCIALS = [
@@ -70,7 +70,7 @@ export default function Footer() {
               <div className={heading}>{t}</div>
               <ul className="space-y-3 text-sm">
                 {links.map(([l, to]) => (
-                  <li key={l}>{to.includes("#") ? <a href={to} className={link}>{l}</a> : <Link to={to} className={link}>{l}</Link>}</li>
+                  <li key={l}><Link to={to} className={link}>{l}</Link></li>
                 ))}
               </ul>
             </div>

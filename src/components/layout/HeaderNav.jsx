@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import NavDropdown from "./NavDropdown";
-import { NAV, READ_LINK } from "@/lib/nav";
+import { NAV, READ_LINK, MERCH_LINK } from "@/lib/nav";
 
 export default function HeaderNav() {
   return (
@@ -8,9 +8,9 @@ export default function HeaderNav() {
       {NAV.map((m) => (
         <NavDropdown key={m.label} label={m.label} groups={m.groups} wide={m.wide} />
       ))}
-      <Link to={READ_LINK.to} className="font-body text-[15px] font-medium leading-none text-primary hover:text-accent transition-colors">
-        {READ_LINK.label}
-      </Link>
+      {[READ_LINK, MERCH_LINK].map((l) => (
+        <Link key={l.to} to={l.to} className="font-body text-[15px] font-medium leading-none text-white hover:text-accent transition-colors">{l.label}</Link>
+      ))}
     </nav>
   );
 }

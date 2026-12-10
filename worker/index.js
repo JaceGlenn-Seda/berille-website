@@ -1,9 +1,10 @@
 // Cloudflare Worker entry: /api/* runs our server code, everything else is the built site.
 import { onRequestPost as submitQuoteRequest } from "../server/submitQuoteRequest.js";
 import { onRequestPost as submitIsbnRequest } from "../server/submitIsbnRequest.js";
+import { onRequestPost as notifySubmission } from "../server/notifySubmission.js";
 import { json } from "../server/common.js";
 
-const routes = { submitQuoteRequest, submitIsbnRequest };
+const routes = { submitQuoteRequest, submitIsbnRequest, notifySubmission };
 
 export default {
   async fetch(request, env, ctx) {

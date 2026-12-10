@@ -1,5 +1,4 @@
 import { CATEGORIES } from "@/lib/brand";
-import { PRODUCTS } from "@/lib/pricing";
 
 const catItems = CATEGORIES.map((c) => ({ label: c, to: `/bookstore?cat=${encodeURIComponent(c)}` }));
 
@@ -45,8 +44,12 @@ export const NAV = [
     label: "Pricing",
     groups: [
       {
-        title: "By category",
-        items: PRODUCTS.map((p) => ({ label: p.label, to: `/pricing?product=${p.id}` })),
+        title: "Pricing calculator",
+        items: [
+          { label: "Paper printing", to: "/pricing?product=paper" },
+          { label: "Stickers", to: "/pricing?product=stickers" },
+          { label: "Banners", to: "/pricing?product=banners" },
+        ],
       },
       {
         title: "Print services",
@@ -62,8 +65,10 @@ export const NAV = [
         items: [
           { label: "About us", to: "/#about" },
           { label: "Services", to: "/#services" },
+          { label: "Testimonials", to: "/#testimonials" },
+          { label: "FAQ", to: "/#faq" },
           { label: "Contact", to: "/contact" },
-          { label: "Author dashboard", to: "/dashboard" },
+          { label: "Author dashboard (coming soon)", to: "/account" },
         ],
       },
     ],
@@ -71,3 +76,4 @@ export const NAV = [
 ];
 
 export const READ_LINK = { label: "Read Online", to: "/read/salt-and-sunrise" };
+export const MERCH_LINK = { label: "Merch", to: "/merch" };

@@ -50,9 +50,10 @@ function BookView({ flipRef, d, pages, theme, size, wm, locked, book, start, tot
             <h2 className="font-semibold leading-snug" style={{ fontSize: "1.4em" }}>Continue reading with a Berille reading pass</h2>
             <p className="mt-3 opacity-80" style={{ fontSize: "0.8em" }}>You have reached the end of the free sample of {book.title}.</p>
             <div className="mt-6 flex flex-col gap-2">
-              <button onClick={() => onPass("30_day")} className="py-2.5 rounded-full bg-[#003366] text-white font-body" style={{ fontSize: "0.72em" }}>30 days · {kes(READ_PASS.thirty)}</button>
-              <button onClick={() => onPass("lifetime")} className="py-2.5 rounded-full bg-[#C5A059] text-black font-body" style={{ fontSize: "0.72em" }}>Lifetime · {kes(READ_PASS.lifetime)}</button>
+              <button type="button" disabled aria-disabled="true" className="py-2.5 rounded-full bg-[#003366] text-white font-body opacity-60 cursor-not-allowed" style={{ fontSize: "0.72em" }}>30-day pass · Coming soon</button>
+              <button type="button" disabled aria-disabled="true" className="py-2.5 rounded-full bg-[#C5A059] text-black font-body opacity-60 cursor-not-allowed" style={{ fontSize: "0.72em" }}>Lifetime pass · Coming soon</button>
             </div>
+            <p className="mt-3 opacity-60" style={{ fontSize: "0.68em" }}>Reading passes are coming soon.</p>
           </div>
         ) : (
           <div className="text-center">

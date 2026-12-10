@@ -3,9 +3,18 @@ import { Link } from "react-router-dom";
 import { Check, CheckCircle2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { CATEGORIES, kes } from "@/lib/brand";
-import { DEFAULT_RATES, OPTIONS, PRODUCTS, BINDING_LIMITS, calcCost, authorEarns } from "@/lib/pricing";
-import { useRates } from "@/lib/useBooks";
 import { useToast } from "@/components/ui/use-toast";
+
+// Format choices use Berille's own paper and film names (from the shop price sheet). No prices are shown:
+// book printing is quoted by the Berille team.
+const FORMAT = {
+  product: [["book", "Book"], ["childrens", "Children's book"], ["notebook", "Notebook / journal"], ["magazine", "Magazine"], ["other", "Something else"]],
+  size: [["a5", "A5"], ["a4", "A4"], ["a6", "A6"], ["other", "Other size (tell us later)"]],
+  binding: [["paperback", "Paperback"], ["hardcover", "Hardcover"], ["coil", "Coil bound"], ["saddle", "Saddle stitch"], ["unsure", "Not sure, advise me"]],
+  ink: [["bw", "Black & white"], ["colour", "Full colour"], ["mixed", "Mixed"]],
+  paper: [["Bond 70gsm", "Bond 70gsm"], ["Bond 80gsm", "Bond 80gsm"], ["Bond 100gsm", "Bond 100gsm"], ["Art Paper 130gsm", "Art Paper 130gsm"], ["Art Paper 150gsm", "Art Paper 150gsm"], ["unsure", "Not sure, advise me"]],
+  finish: [["Matte", "Matte"], ["Gloss", "Gloss"], ["Frost", "Frost"], ["Soft touch", "Soft touch"], ["none", "No film"]],
+};
 
 const STEPS = ["Details", "Format", "Upload Files", "Price & Channels", "Review & Submit"];
 const inp = "w-full h-12 rounded-xl border border-border bg-card px-4 outline-none focus:border-primary";
@@ -21,27 +30,23 @@ function Sel({ label, value, onChange, options }) {
 
 export default function PublishWizard() {
   const spec = load();
-  const { data } = useRates();
-  const rates = { ...DEFAULT_RATES, ...(data || {}) };
   const { toast } = useToast();
   const [step, setStep] = useState(0);
   const [d, setD] = useState({ title: "", subtitle: "", author_name: "", category: "Fiction", description: "", isbn: false });
-  const [f, setF] = useState({ product: spec?.product || "print", size: spec?.size || "a5", pages: spec?.pages || 200, ink: spec?.ink || "std_bw", paper: spec?.paper || "cream80", binding: spec?.binding || "paperback", finish: spec?.finish || "matte", qty: spec?.qty || 1 });
+  const [f, setF] = useState({ product: "book", size: "a5", pages: 200, ink: "bw", paper: "Bond 80gsm", binding: "paperback", finish: "Matte", qty: 1 });
   const [files, setFiles] = useState({ manuscript: null, cover: null, coverHelp: false });
   const [p, setP] = useState({ retail: spec?.retail || 1500, bookstore: true, online: true, copies: false });
   const [busy, setBusy] = useState(false);
   const [ref, setRef] = useState(null);
 
-  const [min, max] = BINDING_LIMITS[f.binding];
-  const pages = Math.min(max, Math.max(min, Number(f.pages) || min));
-  const c = calcCost(rates, { ...f, pages, qty: 1 });
-  const earn = authorEarns(c.single, p.retail);
+  const pages = Math.max(1, Number(f.pages) || 1);
 
   const canNext = [d.title && d.author_name, true, files.manuscript && (files.cover || files.coverHelp), p.retail > 0, true][step];
 
   const submit = async () => {
     if (!(await base44.auth.isAuthenticated())) { base44.auth.redirectToLogin(window.location.href); return; }
     setBusy(true);
+    try {
     const m = await base44.integrations.Core.UploadPrivateFile({ file: files.manuscript });
     const cv = files.cover ? await base44.integrations.Core.UploadPrivateFile({ file: files.cover }) : null;
     const reference = "BER-" + Math.random().toString(36).slice(2, 8).toUpperCase();
@@ -50,9 +55,19 @@ export default function PublishWizard() {
       isbn_requested: d.isbn, product_type: f.product, specs: { ...f, pages }, manuscript_file: m.file_uri, cover_file: cv?.file_uri || "",
       cover_help: files.coverHelp, retail_price: Number(p.retail), channels: ["bookstore", "online", "copies"].filter((k) => p[k]), status: "submitted",
     });
+    // Tell the Berille office (with download links) and confirm to the author. Never blocks the submission.
+    try {
+      const sign = (uri) => base44.integrations.Core.CreateFileSignedUrl({ file_uri: uri }).then((r) => r.signed_url).catch(() => null);
+      const [manuscript_url, cover_url] = await Promise.all([sign(m.file_uri), cv ? sign(cv.file_uri) : null]);
+      await base44.functions.invoke("notifySubmission", { reference, manuscript_url, cover_url });
+    } catch { /* the submission is saved either way */ }
     setBusy(false);
     setRef(reference);
     toast({ title: "Submitted", description: `Reference ${reference}` });
+    } catch (e) {
+      setBusy(false);
+      toast({ title: "We couldn't submit your book", description: e?.message || "Please try again, or WhatsApp us.", variant: "destructive" });
+    }
   };
 
   if (ref) {
@@ -86,14 +101,14 @@ export default function PublishWizard() {
           <p className="text-xs text-muted-foreground -mt-2">Add-on: we register ISBNs with the national agency. <Link to="/isbn-registration" className="underline text-primary">Request ISBN help</Link></p>
         </>)}
         {step === 1 && (<div className="grid sm:grid-cols-2 gap-4">
-          <Sel label="Product" value={f.product} onChange={(v) => setF({ ...f, product: v })} options={PRODUCTS.map((x) => [x.id, x.label])} />
-          <Sel label="Size" value={f.size} onChange={(v) => setF({ ...f, size: v })} options={OPTIONS.size.map((x) => [x[0], `${x[1]} (${x[2]})`])} />
-          <Sel label="Binding" value={f.binding} onChange={(v) => setF({ ...f, binding: v })} options={OPTIONS.binding} />
-          <label className="text-sm block">Pages ({min}–{max})<input type="number" className={`${inp} mt-1`} value={f.pages} onChange={(e) => setF({ ...f, pages: e.target.value })} /></label>
-          <Sel label="Interior" value={f.ink} onChange={(v) => setF({ ...f, ink: v })} options={OPTIONS.ink} />
-          <Sel label="Paper" value={f.paper} onChange={(v) => setF({ ...f, paper: v })} options={OPTIONS.paper.map((x) => [x[0], x[1]])} />
-          <Sel label="Cover finish" value={f.finish} onChange={(v) => setF({ ...f, finish: v })} options={OPTIONS.finish} />
-          <div className="rounded-xl bg-secondary p-4 text-sm self-end">Print cost per copy: <b>{kes(c.single)}</b></div>
+          <Sel label="Product" value={f.product} onChange={(v) => setF({ ...f, product: v })} options={FORMAT.product} />
+          <Sel label="Size" value={f.size} onChange={(v) => setF({ ...f, size: v })} options={FORMAT.size} />
+          <Sel label="Binding" value={f.binding} onChange={(v) => setF({ ...f, binding: v })} options={FORMAT.binding} />
+          <label className="text-sm block">Approximate page count<input type="number" className={`${inp} mt-1`} value={f.pages} onChange={(e) => setF({ ...f, pages: e.target.value })} /></label>
+          <Sel label="Interior" value={f.ink} onChange={(v) => setF({ ...f, ink: v })} options={FORMAT.ink} />
+          <Sel label="Paper" value={f.paper} onChange={(v) => setF({ ...f, paper: v })} options={FORMAT.paper} />
+          <Sel label="Cover finish" value={f.finish} onChange={(v) => setF({ ...f, finish: v })} options={FORMAT.finish} />
+          <div className="rounded-xl bg-secondary p-4 text-sm self-end sm:col-span-2">Book printing is quoted by our team. After you submit, we'll send you the printing cost for your exact format.</div>
         </div>)}
         {step === 2 && (<>
           <label className="text-sm block">Manuscript (PDF or Word) *<input type="file" accept=".pdf,.doc,.docx" className={`${inp} mt-1 pt-3`} onChange={(e) => setFiles({ ...files, manuscript: e.target.files[0] })} /></label>
@@ -103,12 +118,12 @@ export default function PublishWizard() {
         </>)}
         {step === 3 && (<>
           <label className="text-sm block">Retail price (KES)<input type="number" className={`${inp} mt-1`} value={p.retail} onChange={(e) => setP({ ...p, retail: Number(e.target.value) })} /></label>
-          {[["bookstore", "Berille Bookstore (print)"], ["online", "Read online (reading passes)"], ["copies", "Order author copies"]].map(([k, l]) => <label key={k} className="flex items-center gap-3 text-sm"><input type="checkbox" checked={p[k]} onChange={(e) => setP({ ...p, [k]: e.target.checked })} />{l}</label>)}
-          <div className="rounded-xl bg-primary text-primary-foreground p-5">You earn per print sale: <span className="font-heading text-3xl ml-2">{kes(earn)}</span><div className="text-xs text-white/70 mt-1">(retail − print cost) × 80%</div></div>
+          {[["bookstore", "Berille Bookstore (print)"], ["online", "Read online (free sample now, reading passes coming soon)"], ["copies", "Order author copies"]].map(([k, l]) => <label key={k} className="flex items-center gap-3 text-sm"><input type="checkbox" checked={p[k]} onChange={(e) => setP({ ...p, [k]: e.target.checked })} />{l}</label>)}
+          <div className="rounded-xl bg-secondary p-4 text-sm">Your earnings per sale depend on your printing quote. Our team will walk you through them before your book goes on sale.</div>
         </>)}
         {step === 4 && (
           <dl className="grid sm:grid-cols-2 gap-4 text-sm">
-            {[["Title", d.title], ["Author", d.author_name], ["Category", d.category], ["Format", `${f.product} · ${f.size} · ${f.binding} · ${pages}pp`], ["Manuscript", files.manuscript?.name], ["Cover", files.coverHelp ? "Berille will design" : files.cover?.name], ["Retail price", kes(p.retail)], ["You earn", kes(earn)]].map(([k, v]) => <div key={k} className="border-b border-border pb-2"><dt className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{k}</dt><dd className="mt-1">{v || "—"}</dd></div>)}
+            {[["Title", d.title], ["Author", d.author_name], ["Category", d.category], ["Format", `${f.product} · ${f.size} · ${f.binding} · ${pages}pp`], ["Manuscript", files.manuscript?.name], ["Cover", files.coverHelp ? "Berille will design" : files.cover?.name], ["Retail price", kes(p.retail)], ["Printing", "Quote from our team"]].map(([k, v]) => <div key={k} className="border-b border-border pb-2"><dt className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{k}</dt><dd className="mt-1">{v || "—"}</dd></div>)}
           </dl>
         )}
         <div className="flex justify-between pt-4">

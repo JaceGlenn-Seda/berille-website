@@ -86,7 +86,7 @@ export default function Bookstore() {
         ))}
       </section>
 
-      <section id="grid" className="mx-auto max-w-[1400px] px-5 lg:px-10 pb-24 scroll-mt-24">
+      <section id="grid" className="mx-auto max-w-[1400px] px-5 lg:px-10 pb-24 scroll-mt-28">
         <div className="flex flex-wrap items-center gap-3 border-t border-border pt-10 mb-10">
           <h2 className="text-4xl text-primary font-semibold mr-auto">All Books <span className="text-base font-body text-muted-foreground">({list.length})</span></h2>
           <select value={format} onChange={(e) => setFormat(e.target.value)} className={sel}><option value="any">Any format</option><option value="hardcover">Hardcover available</option><option value="online">Read online</option></select>

@@ -32,8 +32,8 @@ export default function Header() {
 
   return (
     <>
-      {/* Always visible: a full-width solid navy bar fixed to the top while scrolling. */}
-      <header className="sticky top-0 z-40">
+      {/* Solid navy bar at the top of the page. It scrolls away with the page (not fixed). */}
+      <header className="relative z-40">
         <div className={`bg-primary text-primary-foreground transition-shadow duration-300
           ${lifted ? "shadow-[0_18px_44px_-16px_rgba(0,20,50,0.55)]" : "shadow-[0_8px_24px_-14px_rgba(0,20,50,0.45)]"}`}>
         <div className="mx-auto max-w-[1400px] px-5 lg:px-7 h-16 lg:h-[68px] flex items-center justify-between gap-4 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-6">

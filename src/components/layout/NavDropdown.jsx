@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 
 function Item({ it, onPick }) {
-  const cls = "block rounded-lg px-2 py-1.5 -mx-2 text-[15px] text-primary hover:bg-[#efe7d6] transition-colors";
+  const cls = "block rounded-lg px-2 py-1.5 -mx-2 font-heading text-[18px] font-semibold text-primary hover:bg-[#efe7d6] transition-colors";
   return (
     <Link to={it.to} className={cls} onClick={onPick}>
       {it.label}
@@ -26,7 +26,7 @@ export default function NavDropdown({ label, groups, wide }) {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className={`flex items-center gap-1 font-body text-[15px] font-medium leading-none transition-colors ${open ? "text-accent" : "text-white hover:text-accent"}`}
+        className={`flex items-center gap-1 font-heading text-[19px] font-semibold leading-none transition-colors ${open ? "text-accent" : "text-white hover:text-accent"}`}
       >
         {label}
         <ChevronDown className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />

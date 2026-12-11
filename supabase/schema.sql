@@ -257,11 +257,11 @@ create policy "isbn_requests: admin manages" on public.isbn_requests
   for all using (public.is_admin()) with check (public.is_admin());
 
 -- Orders: buyers see their own; admins see all.
--- TODO (payments go live): remove the open insert below — orders will then be
--- created only by the Pesapal server function after a confirmed payment.
+-- Orders are created only by the server after a confirmed payment (or by an admin).
 drop policy if exists "orders: create (demo checkout)" on public.orders;
-create policy "orders: create (demo checkout)" on public.orders
-  for insert with check (true);
+drop policy if exists "orders: admin creates" on public.orders;
+create policy "orders: admin creates" on public.orders
+  for insert with check (public.is_admin());
 drop policy if exists "orders: read own or admin" on public.orders;
 create policy "orders: read own or admin" on public.orders
   for select using (created_by_id = auth.uid() or public.is_admin());
@@ -273,10 +273,11 @@ create policy "orders: admin deletes" on public.orders
   for delete using (public.is_admin());
 
 -- Reading licences: owners read their own; admins manage.
--- TODO (payments go live): restrict creation to the payment function only.
+-- Passes are created only by the server after a confirmed payment (or by an admin).
 drop policy if exists "reading_licences: signed-in create (demo)" on public.reading_licences;
-create policy "reading_licences: signed-in create (demo)" on public.reading_licences
-  for insert to authenticated with check (created_by_id = auth.uid());
+drop policy if exists "reading_licences: admin creates" on public.reading_licences;
+create policy "reading_licences: admin creates" on public.reading_licences
+  for insert with check (public.is_admin());
 drop policy if exists "reading_licences: read own or admin" on public.reading_licences;
 create policy "reading_licences: read own or admin" on public.reading_licences
   for select using (created_by_id = auth.uid() or public.is_admin());

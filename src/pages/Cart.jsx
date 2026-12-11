@@ -1,58 +1,33 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Minus, Plus, Trash2, MessageCircle, Lock } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useCart } from "@/lib/cart";
-import { DELIVERY, kes } from "@/lib/brand";
-import PaymentVeil from "@/components/checkout/PaymentVeil";
-import { useToast } from "@/components/ui/use-toast";
+import { DELIVERY, WHATSAPP, kes } from "@/lib/brand";
 
 export default function Cart() {
-  const { items, setQty, remove, clear, subtotal } = useCart();
-  const { toast } = useToast();
+  const { items, setQty, remove, subtotal } = useCart();
   const [delivery, setDelivery] = useState("collect");
-  const [tab, setTab] = useState("mpesa");
-  const [phone, setPhone] = useState("");
   const [name, setName] = useState("");
-  const [stage, setStage] = useState(null); // null | waiting | done
-  const [receipt, setReceipt] = useState(null);
 
   const hasPrint = items.some((i) => i.kind === "print");
   const hasOnline = items.some((i) => i.kind === "online");
   const fee = hasPrint ? DELIVERY.find((d) => d.id === delivery).price : 0;
   const total = subtotal + fee;
 
-  const pay = async () => {
-    if (!/^(\+?254|0)\d{9}$/.test(phone.replace(/\s/g, ""))) return toast({ title: "Enter a valid M-Pesa number", variant: "destructive" });
-    let user = null;
-    if (hasOnline) {
-      if (!(await base44.auth.isAuthenticated())) { base44.auth.redirectToLogin(window.location.href); return; }
-      user = await base44.auth.me();
-    }
-    setStage("waiting");
-    await new Promise((r) => setTimeout(r, 3000));
-    const code = "DEMO" + Math.random().toString(36).slice(2, 8).toUpperCase();
-    await base44.entities.Order.create({
-      items: items.map((i) => ({ bookId: i.bookId, title: i.title, format: i.format, price: i.price, qty: i.qty })),
-      buyer_name: name || user?.full_name || "Guest", buyer_phone: phone, delivery_method: hasPrint ? delivery : "none",
-      delivery_fee: fee, payment_method: "mpesa-simulated", amount: total, status: "paid (demo)", mpesa_receipt: code,
-    });
-    for (const i of items.filter((x) => x.kind === "online")) {
-      await base44.entities.ReadingLicence.create({
-        book_id: i.bookId, book_slug: i.slug, pass_type: i.passType,
-        expires_at: i.passType === "30_day" ? new Date(Date.now() + 30 * 864e5).toISOString() : "",
-        licence_id: "BL-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
-        reader_name: user.full_name || user.email, reader_phone: phone,
-      });
-    }
-    setReceipt({ code, readSlug: items.find((i) => i.kind === "online")?.slug });
-    clear();
-    setStage("done");
+  // Online checkout (Paystack) arrives in Phase 3. Until then, orders go to the team on WhatsApp,
+  // and nothing is recorded as paid on the website.
+  const orderOnWhatsApp = () => {
+    const lines = items.map((i) => `• ${i.qty} × ${i.title} (${i.format}): ${kes(i.price * i.qty)}`);
+    const msg = [
+      "Hello Berille, I'd like to order:",
+      ...lines,
+      `Total: ${kes(total)}`,
+      hasPrint ? `Delivery: ${delivery === "deliver" ? "please deliver (confirm the fee)" : "I'll collect at Kirinyaga Rd"}` : null,
+      name ? `Name: ${name}` : null,
+    ].filter(Boolean).join("\n");
+    window.open(`${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   };
-
-  if (stage === "done" || (stage === "waiting")) {
-    return <PaymentVeil stage={stage} amount={total} receipt={receipt} onClose={() => setStage(null)} />;
-  }
 
   if (items.length === 0) {
     return (
@@ -103,17 +78,9 @@ export default function Cart() {
           <div className="flex justify-between text-sm"><span>Subtotal</span><span>{kes(subtotal)}</span></div>
           <div className="flex justify-between text-sm"><span>Delivery</span><span>{delivery === "deliver" && hasPrint ? "Confirmed on call" : fee ? kes(fee) : "Free"}</span></div>
           <div className="flex justify-between font-heading text-3xl text-primary border-t pt-4"><span>Total</span><span>{kes(total)}</span></div>
-          <div className="flex rounded-full bg-secondary p-1">
-            {[["mpesa", "M-Pesa"], ["card", "Card"]].map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`flex-1 py-2 rounded-full text-sm ${tab === k ? "bg-primary text-primary-foreground" : ""}`}>{l}</button>)}
-          </div>
-          {tab === "mpesa" ? (
-            <>
-              <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" className="w-full h-12 rounded-xl border border-border px-4" />
-              <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="M-Pesa number e.g. 0712 345 678" className="w-full h-12 rounded-xl border border-border px-4" />
-              <button onClick={pay} className="w-full py-3.5 rounded-full bg-accent text-accent-foreground font-medium">Pay {kes(total)} with M-Pesa</button>
-              <p className="text-xs text-muted-foreground">Demo: the M-Pesa prompt is simulated. Real STK push comes in the build phase.{hasOnline && " Reading passes need you to sign in."}</p>
-            </>
-          ) : <p className="text-sm text-muted-foreground py-4">Card payments are not connected yet. Please use M-Pesa for this prototype.</p>}
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name (optional)" className="w-full h-12 rounded-xl border border-border px-4" />
+          <button onClick={orderOnWhatsApp} className="w-full py-3.5 rounded-full bg-accent text-accent-foreground font-medium inline-flex items-center justify-center gap-2"><MessageCircle className="w-4 h-4" />Order on WhatsApp</button>
+          <p className="text-xs text-muted-foreground flex gap-2"><Lock className="w-3.5 h-3.5 shrink-0 mt-0.5" />Secure online payment by M-Pesa and card is coming soon. For now, send your order to our team on WhatsApp and we'll confirm payment and collection with you.</p>
         </aside>
       </div>
     </div>

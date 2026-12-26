@@ -5,7 +5,6 @@ const U = "https://images.unsplash.com/photo-";
 const p = (file, ixid, id, by, user, alt, pos = "center") => ({ src: `${U}${file}?ixid=${ixid}&ixlib=rb-4.1.0`, id, by, user, alt, pos });
 
 export const PHOTOS = {
-  homeHero: p("1473492201326-7c01dd2e596b", "M3wxMTc2MTYzfDB8MXxzZWFyY2h8Mnx8YWZyaWNhbiUyMG1hbiUyMHJlYWRpbmclMjBib29rfGVufDF8MHx8fDE3OTgzMDQwOTZ8MA", "T3uKisfmABY", "Tamarcus Brown", "tamarcusbrown", "A man smiling as he reads a book outdoors", "50% 25%"),
   reader: p("1525715843408-5c6ec44503b1", "M3wxMTc2MTYzfDB8MXxzZWFyY2h8MXx8YmxhY2slMjB3b21hbiUyMHJlYWRpbmclMjBib29rfGVufDF8MHx8fDE3OTgzMDQwOTZ8MA", "hPKTYwJ4FUo", "Seven Shooter", "sevenshooterimage", "A woman reading on a sofa in front of full bookshelves", "50% 60%"),
   author: p("1661860890799-ae6cac7c71b0", "M3wxMTc2MTYzfDB8MXxzZWFyY2h8M3x8YmxhY2slMjB3b21hbiUyMHdyaXRpbmclMjBub3RlYm9va3xlbnwxfDB8fHwxNzk4MzA0MDk2fDA", "ci-VHpgAAdc", "Sincerely Media", "sincerelymedia", "Hands writing in an open book"),
   print: p("1503694978374-8a2fa686963a", "M3wxMTc2MTYzfDB8MXxzZWFyY2h8MXx8cHJpbnRpbmclMjBwcmVzcyUyMHByaW50aW5nfGVufDF8MHx8fDE3OTgzMDQwOTZ8MA", "Tzm3Oyu_6sk", "Bank Phrom", "bank_phrom", "Printed sheets running through a press"),

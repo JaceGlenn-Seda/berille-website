@@ -5,11 +5,10 @@ import { useAuth } from "@/lib/AuthContext";
 import StockPhoto from "@/components/StockPhoto";
 import { SCENE_PHOTO } from "@/components/account/AuthBackdrop";
 import { isReturning } from "@/lib/returning";
-import { ACCOUNT_TYPES } from "@/lib/profiles";
 
 // "Create your free account" pop-up. Any action that needs an account calls requireAccount():
 // signed-in people carry on, everyone else sees this card and comes straight back afterwards.
-const Ctx = createContext({ requireAccount: () => true, openWelcome: () => {} });
+const Ctx = createContext({ requireAccount: () => true });
 export const useAccountPrompt = () => useContext(Ctx);
 
 const COPY = {
@@ -46,7 +45,6 @@ export function AccountPromptProvider({ children }) {
   const { isAuthenticated } = useAuth();
   const { pathname, search } = useLocation();
   const [prompt, setPrompt] = useState(null);
-  const [welcome, setWelcome] = useState(false);
 
   const requireAccount = useCallback((reason = "default", returnTo) => {
     if (isAuthenticated) return true;
@@ -55,11 +53,10 @@ export function AccountPromptProvider({ children }) {
   }, [isAuthenticated, pathname, search]);
 
   const close = () => setPrompt(null);
-  const closeWelcome = () => { setWelcome(false); try { localStorage.setItem("berille_welcomed", "1"); } catch {} };
   const back = (to) => `?returnTo=${encodeURIComponent(to)}`;
 
   return (
-    <Ctx.Provider value={{ requireAccount, openWelcome: () => setWelcome(true) }}>
+    <Ctx.Provider value={{ requireAccount }}>
       {children}
       {prompt && (
         <Shell onClose={close} scene={prompt.scene} label="Create your free account">
@@ -75,26 +72,6 @@ export function AccountPromptProvider({ children }) {
               </>
             );
           })()}
-        </Shell>
-      )}
-      {welcome && (
-        <Shell onClose={closeWelcome} scene="reader" label="Welcome to Berille">
-          <div className="text-[11px] uppercase tracking-[0.25em] text-accent">Welcome to Berille</div>
-          <h2 className="mt-3 font-heading text-4xl font-semibold leading-[1.05]">What brings you here today?</h2>
-          <div className="mt-6 grid gap-2.5">
-            {ACCOUNT_TYPES.map((a) => (
-              <Link key={a.id} to={`/register?as=${a.id}`} onClick={closeWelcome}
-                className="group flex items-center gap-4 rounded-none border border-white/15 bg-white/5 px-4 py-3.5 hover:bg-white/10 hover:border-accent transition">
-                <span className="w-14 h-14 rounded-full bg-[#FBF5E8] grid place-items-center shrink-0"><img src={a.art} alt="" className="w-11 h-11 object-contain" /></span>
-                <span className="flex-1"><span className="block font-medium">{a.title}</span><span className="block text-[13px] text-white/65">{a.desc}</span></span>
-                <ArrowRight className="w-4 h-4 text-accent opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition" />
-              </Link>
-            ))}
-          </div>
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
-            <span className="text-white/70">Have an account? <Link to="/login" onClick={closeWelcome} className="text-white font-medium underline underline-offset-2">Log in</Link></span>
-            <button onClick={closeWelcome} className="text-white/60 hover:text-white underline underline-offset-2">Just browsing</button>
-          </div>
         </Shell>
       )}
     </Ctx.Provider>

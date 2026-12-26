@@ -4,9 +4,10 @@ import V2OneScreen from "@/components/landing/V2OneScreen";
 import V3Shelf from "@/components/landing/V3Shelf";
 import V4Chapters from "@/components/landing/V4Chapters";
 import V5Account from "@/components/landing/V5Account";
+import V6Mix from "@/components/landing/V6Mix";
 
-// Preview only: five landing pages to compare, at /home/1 … /home/5. Removed once one is chosen.
-const V = [["Classic", V1Classic], ["One screen", V2OneScreen], ["The shelf", V3Shelf], ["Chapters", V4Chapters], ["Your account", V5Account]];
+// Preview only: landing pages to compare, at /home/1 … /home/6. Removed once one is chosen.
+const V = [["Classic", V1Classic], ["One screen", V2OneScreen], ["The shelf", V3Shelf], ["Chapters", V4Chapters], ["Your account", V5Account], ["3 and 4 combined", V6Mix]];
 
 export default function LandingPreview() {
   const n = Number(useParams().n);

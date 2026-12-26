@@ -17,8 +17,6 @@ const GROUPS = [
 ];
 
 // Berille has no social media pages yet: add [label, url, icon] entries here when they do.
-const SOCIALS = [];
-
 const heading = "text-[11px] font-medium uppercase tracking-[0.2em] text-accent mb-5";
 const link = "text-white/75 hover:text-white transition-colors";
 
@@ -118,14 +116,6 @@ export default function Footer() {
         {/* Bottom: copyright + socials */}
         <div className="flex flex-col-reverse gap-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-white/55">© {new Date().getFullYear()} Berille Publishers Ltd · All prices in KES</p>
-          <div className="flex gap-2">
-            {SOCIALS.map(([label, href, icon]) => (
-              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}
-                className="w-9 h-9 rounded-full border border-white/25 grid place-items-center text-white/80 hover:bg-white/10 hover:text-white transition-colors">
-                {icon}
-              </a>
-            ))}
-          </div>
         </div>
       </div>
     </footer>

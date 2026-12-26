@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { User, PackageSearch, BookOpen, Package, PenLine, Printer, Settings, LogOut } from "lucide-react";
+import { User, BookOpen, Package, PenLine, Printer, Settings, LogOut } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { isReturning } from "@/lib/returning";
 
@@ -53,7 +53,6 @@ export default function AccountMenu({ className }) {
                 {isReturning() && <div className="font-heading text-2xl font-semibold text-primary leading-none pb-1">Welcome back</div>}
                 {isReturning() ? [logIn, signUp] : [signUp, logIn]}
               </div>
-              <Link to={`/login?returnTo=${encodeURIComponent("/account?tab=orders")}`} className={`${row} border-t border-[#eee7d9] py-4`}><PackageSearch className="w-5 h-5 text-[#A8833E]" />Track my order</Link>
             </>
           )}
         </div>

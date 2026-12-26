@@ -1,4 +1,4 @@
-import StockPhoto, { PhotoCredit } from "@/components/StockPhoto";
+import StockPhoto from "@/components/StockPhoto";
 import { Ruler, FileText, Palette } from "lucide-react";
 import PublishWizard from "@/components/publish/PublishWizard";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
@@ -13,9 +13,9 @@ export default function Publish() {
   return (
     <div>
       <section className="relative h-[42vh] min-h-[320px] grid place-items-center text-center text-white overflow-hidden bg-primary">
-        <StockPhoto name="publish" eager decorative className="absolute inset-0 w-full h-full object-cover" />
-        <PhotoCredit name="publish" className="absolute z-10 right-4 bottom-3" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#001a33]/70 via-[#003366]/55 to-[#001a33]/80" />
+        <video className="absolute inset-0 w-full h-full object-cover motion-reduce:hidden" src="/video/make-a-book.mp4" poster="/video/make-a-book.jpg" autoPlay muted loop playsInline aria-hidden="true" />
+        <img src="/video/make-a-book.jpg" alt="" className="absolute inset-0 w-full h-full object-cover hidden motion-reduce:block" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#001a33]/55 via-[#003366]/40 to-[#001a33]/75" />
         <h1 className="relative text-6xl lg:text-8xl font-semibold">Make a Book</h1>
       </section>
       <section className="mx-auto max-w-[1100px] px-5 py-20 grid md:grid-cols-3 gap-8">
@@ -29,13 +29,15 @@ export default function Publish() {
           {isAuthenticated ? (
             <div className="bg-card rounded-3xl border border-border p-6 lg:p-10"><PublishWizard /></div>
           ) : (
-            <div className="bg-primary text-white rounded-3xl p-8 lg:p-12 grid md:grid-cols-[1.3fr_1fr] gap-8 items-center">
-              <div>
+            <div className="relative overflow-hidden bg-primary text-white rounded-3xl p-8 lg:p-12 grid md:grid-cols-[1.3fr_1fr] gap-8 items-center">
+              <StockPhoto name="citizen" decorative sizes="1100px" className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/85 to-primary/55" />
+              <div className="relative">
                 <div className="text-[11px] uppercase tracking-[0.25em] text-accent">Free author account</div>
                 <h3 className="mt-3 font-heading text-4xl font-semibold leading-tight">Your book, your dashboard.</h3>
                 <p className="mt-3 text-white/80">Create a free author account to submit your manuscript, follow it from review to print, and see your copies sold.</p>
               </div>
-              <div className="flex flex-col gap-3">
+              <div className="relative flex flex-col gap-3">
                 <Link to="/register?as=author&returnTo=%2Fpublish%23wizard" className="h-12 rounded-full bg-accent text-primary font-medium grid place-items-center">Create free author account</Link>
                 <Link to="/login?returnTo=%2Fpublish%23wizard" className="h-12 rounded-full border border-white/40 font-medium grid place-items-center">I already have an account</Link>
               </div>

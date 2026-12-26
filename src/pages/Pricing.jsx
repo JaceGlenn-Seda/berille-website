@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSearchParams, Link } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { BookOpenCheck, ArrowRight, Check } from "lucide-react";
 import PrintBuilder, { PRINT_TYPES } from "@/components/pricing/PrintBuilder";
 import { WHATSAPP } from "@/lib/brand";
@@ -40,7 +40,7 @@ export default function Pricing() {
           {PRINT_TYPES.map((p) => (
             <button key={p.id} onClick={() => pick(p.id)}
               className={`group relative h-40 lg:h-44 rounded-2xl overflow-hidden text-left transition ${product === p.id ? "ring-[3px] ring-primary ring-offset-2 ring-offset-background" : "hover:-translate-y-0.5"}`}>
-              {p.Art ? <p.Art /> : <img src={p.photo} alt={p.label} loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />}
+              <img src={p.photo} alt={p.label} loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/10 to-transparent" />
               <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
                 <div>

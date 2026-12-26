@@ -17,7 +17,7 @@ function Product({ item }) {
       <div className="relative aspect-[3/4] bg-[#eeece8] overflow-hidden">
         <img src={item.images[0]} alt={`Berille ${item.name}`} loading="lazy" className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${second ? "group-hover:opacity-0" : ""}`} />
         {second && <img src={second} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500" />}
-        <span className="absolute inset-x-3 bottom-3 h-10 bg-white text-primary text-[11px] font-medium uppercase tracking-[0.18em] grid place-items-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">View product</span>
+        <span className="absolute inset-x-3 bottom-3 h-10 bg-white text-primary text-[11px] font-medium uppercase tracking-[0.18em] grid place-items-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">{item.price ? "View product" : "Get the price"}</span>
       </div>
       <div className="mt-3 flex items-start justify-between gap-3 text-[13px]">
         <div>
@@ -99,6 +99,7 @@ export default function Merch() {
             <Kicker>Discipleship Through Literature</Kicker>
             <h2 className="mt-3 font-body text-3xl lg:text-5xl font-light leading-[1.05] tracking-tight">Every piece is a small invitation to read.</h2>
             <p className="mt-5 text-sm text-foreground/60 max-w-md">Tuck a bookmark into a gift, carry your books in a jute tote, or stay dry on the way to fellowship. Order online, then collect from 10 Kirinyaga Road or ask us to deliver.</p>
+            <button onClick={() => pick("All")} className="mt-8 self-start h-12 px-8 bg-primary text-white text-[12px] font-medium uppercase tracking-[0.2em] inline-flex items-center hover:bg-primary/90">See the collection</button>
           </div>
         </div>
       </section>

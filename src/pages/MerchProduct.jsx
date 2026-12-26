@@ -4,6 +4,7 @@ import { ChevronRight, Minus, Plus, ShoppingBag, Store, Truck, ShieldCheck, Chev
 import { useMerch } from "@/lib/useMerch";
 import { useCart } from "@/lib/cart";
 import { kes } from "@/lib/brand";
+import MerchInterest from "@/components/store/MerchInterest";
 
 // Single product page for a merch item, in the same editorial style as /merch.
 const Kicker = ({ children }) => <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-foreground/55">{children}</div>;
@@ -103,9 +104,8 @@ export default function MerchProduct() {
             </div>
           </div>
 
-          <div className="mt-6 grid gap-3 max-w-md">
-            {item.price ? (
-              <>
+          {item.price ? (
+            <div className="mt-6 grid gap-3 max-w-md">
                 <button onClick={() => addToCart(true)} disabled={!canBuy} className="h-14 bg-primary text-white text-[12px] font-medium uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 hover:bg-primary/90 disabled:opacity-40">
                   Buy now
                 </button>
@@ -113,11 +113,10 @@ export default function MerchProduct() {
                   {added ? <><Check className="w-4 h-4" /> Added to cart</> : <><ShoppingBag className="w-4 h-4" /> Add to cart</>}
                 </button>
                 {needsSize && !size && <p className="text-[12px] text-foreground/55">Choose a size to continue.</p>}
-              </>
-            ) : (
-              <div className="h-14 border border-foreground/15 text-foreground/50 text-[12px] font-medium uppercase tracking-[0.2em] grid place-items-center">Price coming soon</div>
-            )}
-          </div>
+            </div>
+          ) : (
+            <MerchInterest key={item.id} item={item} qty={qty} />
+          )}
 
           <div className="mt-8 grid grid-cols-3 gap-3 max-w-md text-center">
             {[[Store, "Collect in Nairobi"], [Truck, "Delivery available"], [ShieldCheck, "Secure M-Pesa or card"]].map(([I, t]) => (

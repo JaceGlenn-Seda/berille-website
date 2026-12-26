@@ -56,7 +56,7 @@ export default function Welcome() {
 
   return (
     <AuthLayout wide title={`Welcome to Berille${f.full_name ? `, ${f.full_name.split(" ")[0]}` : ""}`} subtitle="A few details so we can serve you well. It takes less than a minute."
-      image={t?.image || "/merch/notebook-2.webp"} caption="One account for reading, publishing and printing.">
+      scene={t?.id}>
       {error && <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">{error}</div>}
       <form onSubmit={save} className="space-y-6">
         <div>
@@ -65,7 +65,7 @@ export default function Welcome() {
             {ACCOUNT_TYPES.map((a) => (
               <button type="button" key={a.id} onClick={() => set("account_type", a.id)} aria-pressed={f.account_type === a.id}
                 className={`rounded-xl border bg-white p-3 text-left transition ${f.account_type === a.id ? "border-primary ring-2 ring-primary/20" : "border-[#e2dccf]"}`}>
-                <a.icon className="w-5 h-5 text-primary" />
+                <img src={a.art} alt="" className="w-12 h-12 object-contain" />
                 <span className="block mt-2 text-sm font-medium text-primary">{a.title.replace("I want to ", "")}</span>
               </button>
             ))}

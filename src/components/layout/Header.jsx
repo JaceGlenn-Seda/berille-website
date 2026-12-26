@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Search, ShoppingBag, User, Menu, X } from "lucide-react";
+import { Search, ShoppingBag, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import { useCart } from "@/lib/cart";
-import { useAuth } from "@/lib/AuthContext";
+import AccountMenu from "@/components/account/AccountMenu";
 import HeaderNav from "./HeaderNav";
 import HeaderMobileNav from "./HeaderMobileNav";
 
@@ -13,8 +13,6 @@ export default function Header() {
   const [q, setQ] = useState("");
   const [searching, setSearching] = useState(false);
   const { count } = useCart();
-  const { user, isAuthenticated } = useAuth();
-  const initial = (user?.full_name || user?.email || "?").trim().charAt(0).toUpperCase();
   const nav = useNavigate();
 
   useEffect(() => {
@@ -69,15 +67,7 @@ export default function Header() {
                 <span className="absolute top-0.5 right-0.5 bg-accent text-primary text-[10px] rounded-full w-4 h-4 grid place-items-center">{count}</span>
               )}
             </Link>
-            {isAuthenticated ? (
-              <Link to="/account" className="ml-1 w-9 h-9 rounded-full bg-accent text-primary grid place-items-center font-medium hover:ring-2 hover:ring-white/40 transition" aria-label="My account" title="My account">{initial}</Link>
-            ) : (
-              <>
-                <Link to="/login" className={`sm:hidden ${iconBtn}`} aria-label="Log in"><User className="w-5 h-5" /></Link>
-                <Link to="/login" className="hidden sm:inline-flex h-9 px-4 items-center rounded-full text-[14px] font-medium text-white/90 hover:text-white hover:bg-white/10 transition-colors">Log in</Link>
-                <Link to="/register" className="hidden sm:inline-flex ml-1 h-9 px-4 items-center rounded-full bg-white text-primary text-[14px] font-medium hover:bg-accent transition-colors whitespace-nowrap">Create free account</Link>
-              </>
-            )}
+            <AccountMenu className={iconBtn} />
             <button onClick={() => setOpen(!open)} className={`xl:hidden ${iconBtn}`} aria-label="Menu">
               {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>

@@ -1,4 +1,5 @@
 import React, { createContext, useState, useContext, useEffect, useCallback } from 'react';
+import { markReturning } from "@/lib/returning";
 import { base44 } from '@/api/base44Client';
 import { supabase } from '@/api/supabaseClient';
 
@@ -18,6 +19,7 @@ export const AuthProvider = ({ children }) => {
       if (await base44.auth.isAuthenticated()) {
         setUser(await base44.auth.me());
         setIsAuthenticated(true);
+        markReturning();
       } else {
         setUser(null);
         setIsAuthenticated(false);

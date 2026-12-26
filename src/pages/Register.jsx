@@ -73,7 +73,7 @@ export default function Register() {
 
   if (step === "otp") {
     return (
-      <AuthLayout title="Check your email" subtitle={`We sent a 6-digit code to ${email}`} image={t?.image} caption="Your chapter starts here.">
+      <AuthLayout title="Check your email" subtitle={`We sent a 6-digit code to ${email}`} scene={t?.id}>
         {err}
         <InputOTP maxLength={6} value={otpCode} onChange={setOtpCode} autoFocus autoComplete="one-time-code">
           <InputOTPGroup>{[0, 1, 2, 3, 4, 5].map((i) => <InputOTPSlot key={i} index={i} className="w-12 h-14 text-lg bg-white" />)}</InputOTPGroup>
@@ -88,7 +88,7 @@ export default function Register() {
 
   if (step === "choose") {
     return (
-      <AuthLayout wide title="Create your free account" subtitle="One account for reading, publishing and printing with Berille. Which one are you?"
+      <AuthLayout wide scene={type || "reader"} title="Create your free account" subtitle="One account for reading, publishing and printing with Berille. Which one are you?"
         footer={<>Already have an account? <Link to={loginLink} className="text-primary font-medium underline underline-offset-2">Log in</Link></>}>
         <div className="grid gap-3">
           {ACCOUNT_TYPES.map((a) => {
@@ -96,7 +96,7 @@ export default function Register() {
             return (
               <button key={a.id} type="button" onClick={() => setType(a.id)} aria-pressed={on}
                 className={`text-left flex gap-4 items-start rounded-xl border bg-white p-5 transition ${on ? "border-primary ring-2 ring-primary/20" : "border-[#e2dccf] hover:border-primary/50"}`}>
-                <span className={`w-11 h-11 shrink-0 rounded-full grid place-items-center ${on ? "bg-primary text-white" : "bg-[#EEF2F8] text-primary"}`}><a.icon className="w-5 h-5" /></span>
+                <img src={a.art} alt="" className="w-[76px] h-[76px] shrink-0 self-center object-contain" />
                 <span className="flex-1">
                   <span className="block text-[11px] uppercase tracking-[0.2em] text-[#A8833E]">{a.label}</span>
                   <span className="block mt-0.5 text-lg font-medium text-primary">{a.title}</span>
@@ -114,7 +114,7 @@ export default function Register() {
   }
 
   return (
-    <AuthLayout title="Create your account" image={t?.image} caption={t ? `${t.title}.` : undefined}
+    <AuthLayout title="Create your account" scene={t?.id}
       subtitle={<span>Signing up as <b className="text-primary">{t?.label}</b> · <button type="button" onClick={() => setStep("choose")} className="underline underline-offset-2 inline-flex items-center gap-1"><ArrowLeft className="w-3 h-3" />change</button></span>}
       footer={<>Already have an account? <Link to={loginLink} className="text-primary font-medium underline underline-offset-2">Log in</Link></>}>
       {GOOGLE_LOGIN && (

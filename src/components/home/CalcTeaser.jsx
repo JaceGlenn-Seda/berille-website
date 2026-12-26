@@ -32,7 +32,6 @@ export default function CalcTeaser() {
           <p className="mt-5 text-white/80 max-w-md">Our shop rates in KES for paper printing, stickers and banners. Build your job and we'll email you the quote.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/pricing" className="inline-block px-8 py-3.5 rounded-full bg-accent text-accent-foreground font-medium">Price My Print Job</Link>
-            <Link to="/print-prices" className="inline-block px-7 py-3.5 rounded-full border border-white/30 text-white font-medium">See the price list</Link>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-4">

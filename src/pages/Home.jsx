@@ -4,6 +4,7 @@ import AccountPaths from "@/components/home/AccountPaths";
 import HomeSteps from "@/components/home/HomeSteps";
 import FeaturedBooks from "@/components/home/FeaturedBooks";
 import JoinBand from "@/components/account/JoinBand";
+import { isReturning } from "@/lib/returning";
 import { useAuth } from "@/lib/AuthContext";
 import { useAccountPrompt } from "@/components/account/AccountPrompt";
 
@@ -14,7 +15,7 @@ export default function Home() {
   useEffect(() => {
     if (isLoadingAuth || isAuthenticated) return undefined;
     let seen = false; try { seen = localStorage.getItem("berille_welcomed") === "1"; } catch {}
-    if (seen) return undefined;
+    if (seen || isReturning()) return undefined;
     const t = setTimeout(openWelcome, 1400);
     return () => clearTimeout(t);
   }, [isAuthenticated, isLoadingAuth, openWelcome]);

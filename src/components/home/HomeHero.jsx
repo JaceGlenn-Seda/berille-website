@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { isReturning } from "@/lib/returning";
 import { useAuth } from "@/lib/AuthContext";
 
 // Full-width hero on a real Berille studio photo: who Berille is, and one clear next step.
@@ -17,7 +18,7 @@ export default function HomeHero() {
           {isAuthenticated ? (
             <Link to="/account" className="px-8 py-3.5 rounded-full bg-accent text-primary font-medium inline-flex items-center gap-2 hover:bg-[#d4b36f]">Go to my account <ArrowRight className="w-4 h-4" /></Link>
           ) : (
-            <Link to="/register" className="px-8 py-3.5 rounded-full bg-accent text-primary font-medium inline-flex items-center gap-2 hover:bg-[#d4b36f]">Create your free account <ArrowRight className="w-4 h-4" /></Link>
+            <Link to={isReturning() ? "/login" : "/register"} className="px-8 py-3.5 rounded-full bg-accent text-primary font-medium inline-flex items-center gap-2 hover:bg-[#d4b36f]">{isReturning() ? "Log in to your account" : "Create your free account"} <ArrowRight className="w-4 h-4" /></Link>
           )}
           <Link to="/bookstore" className="px-8 py-3.5 rounded-full border border-white/50 text-white font-medium hover:bg-white/10 transition-colors">Browse the bookstore</Link>
         </div>

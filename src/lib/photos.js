@@ -1,22 +1,17 @@
-// Real photographs from Unsplash (free licence). Unsplash asks that API photos load from their own
-// address and that the photographer is credited, so each one keeps its link and name.
-// Every photo here is listed on /photo-credits, which reads from this file.
-const U = "https://images.unsplash.com/photo-";
-const p = (file, ixid, id, by, user, alt, pos = "center") => ({ src: `${U}${file}?ixid=${ixid}&ixlib=rb-4.1.0`, id, by, user, alt, pos });
+// Real photographs chosen by Jace Studio for the Berille site. Files live in /public/photos,
+// each in two sizes (name.webp up to 2000px, name-800.webp for phones and small slots).
+const p = (file, alt, pos = "center") => ({ file, alt, pos });
 
 export const PHOTOS = {
-  reader: p("1525715843408-5c6ec44503b1", "M3wxMTc2MTYzfDB8MXxzZWFyY2h8MXx8YmxhY2slMjB3b21hbiUyMHJlYWRpbmclMjBib29rfGVufDF8MHx8fDE3OTgzMDQwOTZ8MA", "hPKTYwJ4FUo", "Seven Shooter", "sevenshooterimage", "A woman reading on a sofa in front of full bookshelves", "50% 60%"),
-  author: p("1661860890799-ae6cac7c71b0", "M3wxMTc2MTYzfDB8MXxzZWFyY2h8M3x8YmxhY2slMjB3b21hbiUyMHdyaXRpbmclMjBub3RlYm9va3xlbnwxfDB8fHwxNzk4MzA0MDk2fDA", "ci-VHpgAAdc", "Sincerely Media", "sincerelymedia", "Hands writing in an open book"),
-  print: p("1503694978374-8a2fa686963a", "M3wxMTc2MTYzfDB8MXxzZWFyY2h8MXx8cHJpbnRpbmclMjBwcmVzcyUyMHByaW50aW5nfGVufDF8MHx8fDE3OTgzMDQwOTZ8MA", "Tzm3Oyu_6sk", "Bank Phrom", "bank_phrom", "Printed sheets running through a press"),
-  bookstore: p("1699544084159-19ab53017724", "M3wxMTc2MTYzfDB8MXxzZWFyY2h8Nnx8Ym9va3N0b3JlJTIwc2hlbHZlc3xlbnwxfDB8fHwxNzk4MzA0MDk3fDA", "rEiVsKrcvVE", "Vlad Patana", "vladpatana", "Shelves filled with books"),
-  isbn: p("1730370432060-f49046da66aa", "M3wxMTc2MTYzfDB8MXxzZWFyY2h8OHx8Ym9va2JpbmRpbmclMjBib29rJTIwc3BpbmV8ZW58MXwwfHx8MTc5ODMwNDA5N3ww", "hUCmrZ3IKtE", "Ali Alauda", "ali_alauda", "The bound spine of a book, close up"),
-  about: p("1794390884172-0f5b0951af01", "M3wxMTc2MTYzfDB8MXxzZWFyY2h8M3x8bmFpcm9iaSUyMGNpdHklMjBza3lsaW5lfGVufDF8MHx8fDE3OTgzMDQwOTh8MA", "gi7vWlzNGOc", "Jay Omari", "ohmri_111", "The Nairobi skyline"),
-  events: p("1715960350190-2ed0a812962d", "M3wxMTc2MTYzfDB8MXxzZWFyY2h8NXx8YWZyaWNhbiUyMGF1ZGllbmNlJTIwc3BlYWtlciUyMGV2ZW50fGVufDF8MHx8fDE3OTgzMDQwOTd8MA", "B2wJ5pYxZJw", "Jametlene Reskp", "reskp", "A woman speaking on stage to a full audience", "50% 8%"),
-  faq: p("1533029764620-40021530b1aa", "M3wxMTc2MTYzfDB8MXxzZWFyY2h8M3x8YmxhY2slMjB3b21hbiUyMHJlYWRpbmclMjBib29rfGVufDF8MHx8fDE3OTgzMDQwOTZ8MA", "8PyNdtGL4Bg", "Suad Kamardeen", "suadkamardeen", "A woman choosing a book from a shelf", "50% 35%"),
-  join: p("1612477954469-c6a60de89802", "M3wxMTc2MTYzfDB8MXxzZWFyY2h8Mnx8YmxhY2slMjB3b21hbiUyMHJlYWRpbmclMjBib29rfGVufDF8MHx8fDE3OTgzMDQwOTZ8MA", "wkgv7I2VTzM", "Alexandra Fuller", "alexandrajf", "A woman reading at a small table", "62% 60%"),
-  publish: p("1582137490248-c53207ec5602", "M3wxMTc2MTYzfDB8MXxzZWFyY2h8Mnx8YmxhY2slMjB3b21hbiUyMHdyaXRpbmclMjBub3RlYm9va3xlbnwxfDB8fHwxNzk4MzA0MDk2fDA", "xcvXS6wDCAY", "Kelly Sikkema", "kellysikkema", "A writer starting a blank page"),
+  reader: p("reader", "A young woman reading by candlelight", "50% 30%"),
+  author: p("author", "Hands writing in a notebook", "50% 74%"),
+  print: p("print", "A large banner coming off a wide-format printer", "50% 45%"),
+  join: p("join", "A man reading with a cup of tea in warm morning light", "62% 55%"),
+  publish: p("publish", "A writer at a desk full of books and notes", "50% 45%"),
+  isbn: p("isbn", "The page edges of hardback books, close up", "50% 40%"),
+  about: p("about", "The Nairobi skyline", "50% 55%"),
+  aboutRound: p("aboutRound", "A smiling reader holding an open book", "50% 38%"),
+  services: p("services", "A printer checking freshly printed sheets", "72% 40%"),
+  events: p("events", "Readers gathered in a bookshop for a talk", "50% 40%"),
+  faq: p("faq", "A man reading at a table beside a stack of books", "50% 22%"),
 };
-const REF = "utm_source=jace_studio&utm_medium=referral";
-export const photographerUrl = (x) => `https://unsplash.com/@${x.user}?${REF}`;
-export const photoUrl = (x) => `https://unsplash.com/photos/${x.id}?${REF}`;
-export const UNSPLASH_URL = `https://unsplash.com/?${REF}`;

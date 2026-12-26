@@ -14,7 +14,7 @@ const SERVICES = [
 export default function Services() {
   return (
     <div className="bg-[#FAF7F2]">
-      <PageHeader kicker="Our services" title="Everything your book needs, under one roof." photo="print" />
+      <PageHeader kicker="Our services" title="Everything your book needs, under one roof." photo="services" />
       <section className="mx-auto max-w-[1200px] px-5 lg:px-10 py-20 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {SERVICES.map(([art, t, d, to, cta]) => (
           <div key={t} className="bg-white p-8 flex flex-col border border-[#ece6da]">

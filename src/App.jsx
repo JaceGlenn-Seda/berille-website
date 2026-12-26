@@ -15,7 +15,6 @@ const Admin = lazy(() => import('@/pages/admin/Admin'));
 import About from '@/pages/About';
 import Services from '@/pages/Services';
 import Faq from '@/pages/Faq';
-import PhotoCredits from '@/pages/PhotoCredits';
 import Events from '@/pages/Events';
 import CheckoutComplete from '@/pages/CheckoutComplete';
 import { AccountPromptProvider } from '@/components/account/AccountPrompt';
@@ -81,7 +80,6 @@ const AuthenticatedApp = () => {
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
         <Route path="/faq" element={<Faq />} />
-        <Route path="/photo-credits" element={<PhotoCredits />} />
         <Route path="/events" element={<Events />} />
         <Route path="/read-online" element={<Navigate to="/read/salt-and-sunrise" replace />} />
         <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>

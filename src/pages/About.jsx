@@ -19,7 +19,7 @@ export default function About() {
           <p className="mt-8 text-sm text-foreground/60">Visit us at {ADDRESS}.</p>
         </div>
         <div className="relative mx-auto w-full max-w-[480px] aspect-square rounded-full overflow-hidden border border-primary/30 p-2">
-          <StockPhoto name="reader" sizes="480px" className="w-full h-full object-cover rounded-full" />
+          <StockPhoto name="aboutRound" sizes="480px" className="w-full h-full object-cover rounded-full" />
         </div>
       </section>
       <JoinBand />

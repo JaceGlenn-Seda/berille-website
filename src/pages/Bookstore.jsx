@@ -1,4 +1,3 @@
-import StockPhoto, { PhotoCredit } from "@/components/StockPhoto";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Search } from "lucide-react";
@@ -41,8 +40,7 @@ export default function Bookstore() {
   return (
     <div>
       <section className="relative h-[44vh] min-h-[340px] grid place-items-center text-center text-white overflow-hidden bg-primary">
-        <StockPhoto name="bookstore" eager decorative className="absolute inset-0 w-full h-full object-cover" />
-        <PhotoCredit name="bookstore" className="absolute z-10 right-4 bottom-3" />
+        <Image src={IMG.shop} alt="Berille bookstore shelves under warm afternoon light" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#001a33]/70 via-[#003366]/55 to-[#001a33]/80" />
         <div className="relative px-6">
           <h1 className="text-5xl lg:text-8xl font-semibold leading-[0.95]">The Berille Bookstore</h1>

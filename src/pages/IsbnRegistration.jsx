@@ -14,7 +14,8 @@ export default function IsbnRegistration() {
   return (
     <div className="pb-24">
       <section className="relative overflow-hidden bg-primary text-primary-foreground">
-        <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)", backgroundSize: "28px 28px" }} aria-hidden="true" />
+        <img src="/merch/notebook-3.webp" alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/50" />
         <div className="relative mx-auto max-w-[1100px] px-5 lg:px-10 py-20 lg:py-24">
           <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent mb-4">Services</div>
           <h1 className="text-5xl lg:text-7xl font-semibold leading-[0.95]">ISBN Registration</h1>

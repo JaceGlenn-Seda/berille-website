@@ -40,7 +40,8 @@ export default function Bookstore() {
   return (
     <div>
       <section className="relative h-[44vh] min-h-[340px] grid place-items-center text-center text-white overflow-hidden bg-primary">
-        <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)", backgroundSize: "28px 28px" }} aria-hidden="true" />
+        <img src="/merch/bookmark-2.webp" alt="Berille bookmarks on an open book" className="absolute inset-0 w-full h-full object-cover object-[center] opacity-60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#001a33]/70 via-[#003366]/55 to-[#001a33]/80" />
         <div className="relative px-6">
           <h1 className="text-5xl lg:text-8xl font-semibold leading-[0.95]">The Berille Bookstore</h1>
           <p className="mt-4 text-white/85">Kenyan stories in print and online.</p>

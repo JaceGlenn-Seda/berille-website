@@ -3,11 +3,11 @@ import { BookOpen, PenLine, Printer } from "lucide-react";
 // The three kinds of Berille customer. One account, one sign-up button: people pick the profile that fits.
 export const ACCOUNT_TYPES = [
   { id: "reader", icon: BookOpen, label: "Reader", title: "I want to read", desc: "Buy books, read online and keep your library in one place.",
-    perks: ["Your library on any device", "Reading passes and book orders", "New releases you'll love"], image: "/merch/notebook-2.webp" },
+    perks: ["Your library on any device", "Reading passes and book orders", "New releases you'll love"], image: "/merch/bookmark-2.webp" },
   { id: "author", icon: PenLine, label: "Author", title: "I want to publish", desc: "Submit your manuscript and follow your book from review to print and sales.",
-    perks: ["Submit and track manuscripts", "ISBN, printing and the bookstore", "Copies sold and earnings"], image: "/merch/notebook-1.webp" },
+    perks: ["Submit and track manuscripts", "ISBN, printing and the bookstore", "Copies sold and earnings"], image: "/merch/notebook-3.webp" },
   { id: "print", icon: Printer, label: "Print client", title: "I want to print", desc: "Price print jobs, order merch and get told the moment your order is ready.",
-    perks: ["Instant print quotes", "Track print jobs and merch orders", "Collect in Nairobi or delivery"], image: "/merch/pen-1.webp" },
+    perks: ["Instant print quotes", "Track print jobs and merch orders", "Collect in Nairobi or delivery"], image: "/merch/giftbag-1.webp" },
 ];
 export const accountType = (id) => ACCOUNT_TYPES.find((t) => t.id === id);
 

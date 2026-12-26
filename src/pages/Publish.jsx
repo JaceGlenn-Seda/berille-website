@@ -12,7 +12,8 @@ export default function Publish() {
   return (
     <div>
       <section className="relative h-[42vh] min-h-[320px] grid place-items-center text-center text-white overflow-hidden bg-primary">
-        <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)", backgroundSize: "28px 28px" }} aria-hidden="true" />
+        <img src="/merch/notebook-1.webp" alt="Berille notebooks" className="absolute inset-0 w-full h-full object-cover object-[center] opacity-60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#001a33]/70 via-[#003366]/55 to-[#001a33]/80" />
         <h1 className="relative text-6xl lg:text-8xl font-semibold">Make a Book</h1>
       </section>
       <section className="mx-auto max-w-[1100px] px-5 py-20 grid md:grid-cols-3 gap-8">

@@ -11,8 +11,8 @@ import { ACCOUNT_TYPES, accountType } from "@/lib/profiles";
 
 // Google sign-in shows only once the Google provider is switched on in Supabase (VITE_GOOGLE_LOGIN=true).
 const GOOGLE_LOGIN = import.meta.env.VITE_GOOGLE_LOGIN === "true";
-const field = "w-full h-12 rounded-lg border border-[#e2dccf] bg-white px-4 text-[15px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/15";
-const primaryBtn = "w-full h-12 rounded-full bg-primary text-white font-medium inline-flex items-center justify-center gap-2 hover:bg-primary/90 disabled:opacity-50";
+const field = "w-full h-12 rounded-none border border-[#e2dccf] bg-white px-4 text-[15px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/15";
+const primaryBtn = "w-full h-12 rounded-none bg-primary text-white font-medium inline-flex items-center justify-center gap-2 hover:bg-primary/90 disabled:opacity-50";
 
 // One "Create account" button for everyone: pick a profile (reader, author or print), then sign up.
 export default function Register() {
@@ -69,14 +69,14 @@ export default function Register() {
     base44.auth.loginWithProvider("google", welcome);
   };
 
-  const err = error && <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">{error}</div>;
+  const err = error && <div className="mb-4 p-3 rounded-none bg-destructive/10 text-destructive text-sm">{error}</div>;
 
   if (step === "otp") {
     return (
       <AuthLayout title="Check your email" subtitle={`We sent a 6-digit code to ${email}`} scene={t?.id}>
         {err}
         <InputOTP maxLength={6} value={otpCode} onChange={setOtpCode} autoFocus autoComplete="one-time-code">
-          <InputOTPGroup>{[0, 1, 2, 3, 4, 5].map((i) => <InputOTPSlot key={i} index={i} className="w-12 h-14 text-lg bg-white" />)}</InputOTPGroup>
+          <InputOTPGroup>{[0, 1, 2, 3, 4, 5].map((i) => <InputOTPSlot key={i} index={i} className="!rounded-none w-12 h-14 text-lg bg-white" />)}</InputOTPGroup>
         </InputOTP>
         <button className={`${primaryBtn} mt-6`} onClick={verify} disabled={loading || otpCode.length < 6}>
           {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Verifying…</> : "Verify and continue"}
@@ -95,7 +95,7 @@ export default function Register() {
             const on = type === a.id;
             return (
               <button key={a.id} type="button" onClick={() => setType(a.id)} aria-pressed={on}
-                className={`text-left flex gap-4 items-start rounded-xl border bg-white p-4 transition ${on ? "border-primary ring-2 ring-primary/20" : "border-[#e2dccf] hover:border-primary/50"}`}>
+                className={`text-left flex gap-4 items-start rounded-none border bg-white p-4 transition ${on ? "border-primary ring-2 ring-primary/20" : "border-[#e2dccf] hover:border-primary/50"}`}>
                 <img src={a.art} alt="" className="w-[68px] h-[68px] shrink-0 self-center object-contain" />
                 <span className="flex-1">
                   <span className="block text-[11px] uppercase tracking-[0.2em] text-[#A8833E]">{a.label}</span>
@@ -119,7 +119,7 @@ export default function Register() {
       footer={<>Already have an account? <Link to={loginLink} className="text-primary font-medium underline underline-offset-2">Log in</Link></>}>
       {GOOGLE_LOGIN && (
         <>
-          <button type="button" onClick={google} className="w-full h-12 rounded-full border border-[#d9d2c3] bg-white text-[15px] font-medium inline-flex items-center justify-center gap-2 hover:bg-[#f4f1ea]">
+          <button type="button" onClick={google} className="w-full h-12 rounded-none border border-[#d9d2c3] bg-white text-[15px] font-medium inline-flex items-center justify-center gap-2 hover:bg-[#f4f1ea]">
             <GoogleIcon className="w-5 h-5" /> Continue with Google
           </button>
           <div className="my-6 flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-foreground/45"><span className="h-px flex-1 bg-[#e2dccf]" />or<span className="h-px flex-1 bg-[#e2dccf]" /></div>

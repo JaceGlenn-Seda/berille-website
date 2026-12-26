@@ -7,7 +7,7 @@ import AuthLayout from "@/components/AuthLayout";
 import { safeReturnTo } from "@/lib/authReturnTo";
 import { ACCOUNT_TYPES, accountType, COUNTIES, INTERESTS, HEARD_FROM } from "@/lib/profiles";
 
-const field = "w-full h-12 rounded-lg border border-[#e2dccf] bg-white px-4 text-[15px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/15";
+const field = "w-full h-12 rounded-none border border-[#e2dccf] bg-white px-4 text-[15px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/15";
 const label = "block text-[11px] font-medium uppercase tracking-[0.18em] text-foreground/60 mb-2";
 
 // After sign-up (email or Google): a short "tell us about you" step, so the team knows who its customers are.
@@ -57,14 +57,14 @@ export default function Welcome() {
   return (
     <AuthLayout wide title={`Welcome to Berille${f.full_name ? `, ${f.full_name.split(" ")[0]}` : ""}`} subtitle="A few details so we can serve you well. It takes less than a minute."
       scene={t?.id}>
-      {error && <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">{error}</div>}
+      {error && <div className="mb-4 p-3 rounded-none bg-destructive/10 text-destructive text-sm">{error}</div>}
       <form onSubmit={save} className="space-y-6">
         <div>
           <span className={label}>I'm here to</span>
           <div className="grid grid-cols-3 gap-2">
             {ACCOUNT_TYPES.map((a) => (
               <button type="button" key={a.id} onClick={() => set("account_type", a.id)} aria-pressed={f.account_type === a.id}
-                className={`rounded-xl border bg-white p-3 text-left transition ${f.account_type === a.id ? "border-primary ring-2 ring-primary/20" : "border-[#e2dccf]"}`}>
+                className={`rounded-none border bg-white p-3 text-left transition ${f.account_type === a.id ? "border-primary ring-2 ring-primary/20" : "border-[#e2dccf]"}`}>
                 <img src={a.art} alt="" className="w-12 h-12 object-contain" />
                 <span className="block mt-2 text-sm font-medium text-primary">{a.title.replace("I want to ", "")}</span>
               </button>
@@ -85,7 +85,7 @@ export default function Welcome() {
           <div className="flex flex-wrap gap-2">
             {INTERESTS.map((i) => {
               const on = f.interests.includes(i);
-              return <button type="button" key={i} onClick={() => toggle(i)} aria-pressed={on} className={`h-9 px-3.5 rounded-full border text-sm inline-flex items-center gap-1.5 ${on ? "bg-primary border-primary text-white" : "bg-white border-[#e2dccf] text-foreground/75"}`}>{on && <Check className="w-3.5 h-3.5" />}{i}</button>;
+              return <button type="button" key={i} onClick={() => toggle(i)} aria-pressed={on} className={`h-9 px-3.5 rounded-none border text-sm inline-flex items-center gap-1.5 ${on ? "bg-primary border-primary text-white" : "bg-white border-[#e2dccf] text-foreground/75"}`}>{on && <Check className="w-3.5 h-3.5" />}{i}</button>;
             })}
           </div>
         </div>
@@ -97,7 +97,7 @@ export default function Welcome() {
           <input type="checkbox" className="mt-1 w-4 h-4 accent-[#003366]" checked={f.marketing_ok} onChange={(e) => set("marketing_ok", e.target.checked)} />
           Send me new releases, events and offers from Berille.
         </label>
-        <button type="submit" disabled={saving} className="w-full h-12 rounded-full bg-primary text-white font-medium inline-flex items-center justify-center gap-2 disabled:opacity-50">
+        <button type="submit" disabled={saving} className="w-full h-12 rounded-none bg-primary text-white font-medium inline-flex items-center justify-center gap-2 disabled:opacity-50">
           {saving ? <><Loader2 className="w-4 h-4 animate-spin" /> Saving…</> : "Go to my account"}
         </button>
       </form>

@@ -58,7 +58,7 @@ export default function Login() {
       {GOOGLE_LOGIN && (<>
       <Button
         variant="outline"
-        className="w-full h-12 text-sm font-medium mb-6 rounded-full bg-white"
+        className="w-full h-12 text-sm font-medium mb-6 rounded-none bg-white"
         onClick={handleGoogle}
       >
         <GoogleIcon className="w-5 h-5 mr-2" />
@@ -76,7 +76,7 @@ export default function Login() {
       </>)}
 
       {error && (
-        <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
+        <div className="mb-4 p-3 rounded-none bg-destructive/10 text-destructive text-sm">
           {error}
         </div>
       )}
@@ -94,7 +94,7 @@ export default function Login() {
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="pl-10 h-12 bg-white"
+              className="rounded-none pl-10 h-12 bg-white"
               required
             />
           </div>
@@ -115,12 +115,12 @@ export default function Login() {
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="pl-10 h-12 bg-white"
+              className="rounded-none pl-10 h-12 bg-white"
               required
             />
           </div>
         </div>
-        <Button type="submit" className="w-full h-12 font-medium rounded-full" disabled={loading}>
+        <Button type="submit" className="w-full h-12 font-medium rounded-none" disabled={loading}>
           {loading ? (
             <>
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />

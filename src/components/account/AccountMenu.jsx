@@ -25,8 +25,8 @@ export default function AccountMenu({ className }) {
 
   const name = (user?.full_name || user?.email || "").trim();
   const back = pathname === "/" ? "" : `?returnTo=${encodeURIComponent(pathname + search)}`;
-  const solid = "h-12 rounded-full bg-primary text-white font-medium grid place-items-center hover:bg-primary/90 transition-colors";
-  const soft = "h-12 rounded-full bg-[#EEF2F8] text-primary font-medium grid place-items-center hover:bg-[#e1e9f4] transition-colors";
+  const solid = "h-12 rounded-none bg-primary text-white font-medium grid place-items-center hover:bg-primary/90 transition-colors";
+  const soft = "h-12 rounded-none bg-[#EEF2F8] text-primary font-medium grid place-items-center hover:bg-[#e1e9f4] transition-colors";
   const signUp = <Link key="up" to={`/register${back}`} className={isReturning() ? soft : solid}>Sign up</Link>;
   const logIn = <Link key="in" to={`/login${back}`} className={isReturning() ? solid : soft}>Log in</Link>;
 
@@ -37,7 +37,7 @@ export default function AccountMenu({ className }) {
         {isAuthenticated ? name.charAt(0).toUpperCase() || "B" : <User className="w-5 h-5" />}
       </button>
       {open && (
-        <div className="absolute right-0 top-[calc(100%+14px)] z-50 w-[272px] overflow-hidden rounded-2xl bg-white text-foreground border border-[#e8e1d2] shadow-[0_30px_70px_-24px_rgba(0,20,50,0.5)] animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="absolute right-0 top-[calc(100%+14px)] z-50 w-[272px] overflow-hidden rounded-none bg-white text-foreground border border-[#e8e1d2] shadow-[0_30px_70px_-24px_rgba(0,20,50,0.5)] animate-in fade-in slide-in-from-top-2 duration-150">
           {isAuthenticated ? (
             <>
               <div className="px-5 pt-5 pb-4 border-b border-[#eee7d9]">

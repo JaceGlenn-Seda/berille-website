@@ -1,25 +1,25 @@
 import React, { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { Loader2, Eye, EyeOff, Check, ArrowLeft, ArrowRight } from "lucide-react";
+import { Loader2, Eye, EyeOff, Check } from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
 import { toast } from "@/components/ui/use-toast";
 import { safeReturnTo } from "@/lib/authReturnTo";
-import { ACCOUNT_TYPES, accountType } from "@/lib/profiles";
+import { accountType } from "@/lib/profiles";
 
 // Google sign-in shows only once the Google provider is switched on in Supabase (VITE_GOOGLE_LOGIN=true).
 const GOOGLE_LOGIN = import.meta.env.VITE_GOOGLE_LOGIN === "true";
 const field = "w-full h-12 rounded-none border border-[#e2dccf] bg-white px-4 text-[15px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/15";
 const primaryBtn = "w-full h-12 rounded-none bg-primary text-white font-medium inline-flex items-center justify-center gap-2 hover:bg-primary/90 disabled:opacity-50";
 
-// One "Create account" button for everyone: pick a profile (reader, author or print), then sign up.
+// One simple account for everyone: name, email, password. (?as=reader|author|print only changes the photo.)
 export default function Register() {
   const [params] = useSearchParams();
   const preset = accountType(params.get("as"));
-  const [type, setType] = useState(preset?.id || "");
-  const [step, setStep] = useState(preset ? "details" : "choose");
+  const type = preset?.id || "";
+  const [step, setStep] = useState("details");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -39,8 +39,8 @@ export default function Register() {
     if (!rules.every(([, ok]) => ok)) { setError("Please choose a stronger password"); return; }
     setLoading(true);
     try {
-      await base44.auth.register({ email, password, account_type: type, full_name: name.trim() });
-      try { localStorage.setItem("berille_signup_type", type); } catch {}
+      await base44.auth.register({ email, password, account_type: type || null, full_name: name.trim() });
+      try { if (type) localStorage.setItem("berille_signup_type", type); } catch {}
       setStep("otp");
     } catch (err) {
       setError(err.message || "Registration failed");
@@ -65,7 +65,7 @@ export default function Register() {
   };
 
   const google = () => {
-    try { localStorage.setItem("berille_signup_type", type); } catch {}
+    try { if (type) localStorage.setItem("berille_signup_type", type); } catch {}
     base44.auth.loginWithProvider("google", welcome);
   };
 
@@ -73,7 +73,7 @@ export default function Register() {
 
   if (step === "otp") {
     return (
-      <AuthLayout title="Check your email" subtitle={`We sent a 6-digit code to ${email}`} scene={t?.id}>
+      <AuthLayout title="Check your email" subtitle={`We sent a 6-digit code to ${email}`} scene={t?.id || "reader"}>
         {err}
         <InputOTP maxLength={6} value={otpCode} onChange={setOtpCode} autoFocus autoComplete="one-time-code">
           <InputOTPGroup>{[0, 1, 2, 3, 4, 5].map((i) => <InputOTPSlot key={i} index={i} className="!rounded-none w-12 h-14 text-lg bg-white" />)}</InputOTPGroup>
@@ -86,36 +86,9 @@ export default function Register() {
     );
   }
 
-  if (step === "choose") {
-    return (
-      <AuthLayout wide scene={type || "reader"} title="Create your free account" subtitle="One account for reading, publishing and printing with Berille. Which one are you?"
-        footer={<>Already have an account? <Link to={loginLink} className="text-primary font-medium underline underline-offset-2">Log in</Link></>}>
-        <div className="grid gap-3">
-          {ACCOUNT_TYPES.map((a) => {
-            const on = type === a.id;
-            return (
-              <button key={a.id} type="button" onClick={() => setType(a.id)} aria-pressed={on}
-                className={`text-left flex gap-4 items-start rounded-none border bg-white p-4 transition ${on ? "border-primary ring-2 ring-primary/20" : "border-[#e2dccf] hover:border-primary/50"}`}>
-                <img src={a.art} alt="" className="w-[68px] h-[68px] shrink-0 self-center object-contain" />
-                <span className="flex-1">
-                  <span className="block text-[11px] uppercase tracking-[0.2em] text-[#A8833E]">{a.label}</span>
-                  <span className="block mt-0.5 text-lg font-medium text-primary">{a.title}</span>
-                  <span className="block mt-1 text-sm text-foreground/65">{a.desc}</span>
-                </span>
-                <span className={`w-6 h-6 rounded-full border grid place-items-center shrink-0 ${on ? "bg-primary border-primary text-white" : "border-[#cfc7b6]"}`}>{on && <Check className="w-3.5 h-3.5" />}</span>
-              </button>
-            );
-          })}
-        </div>
-        <button className={`${primaryBtn} mt-6`} disabled={!type} onClick={() => setStep("details")}>Continue <ArrowRight className="w-4 h-4" /></button>
-        <p className="mt-3 text-xs text-foreground/55">You can change this later in your account.</p>
-      </AuthLayout>
-    );
-  }
-
   return (
-    <AuthLayout title="Create your account" scene={t?.id}
-      subtitle={<span>Signing up as <b className="text-primary">{t?.label}</b> · <button type="button" onClick={() => setStep("choose")} className="underline underline-offset-2 inline-flex items-center gap-1"><ArrowLeft className="w-3 h-3" />change</button></span>}
+    <AuthLayout title="Create your free account" scene={t?.id || "reader"}
+      subtitle="One free account to read, publish and print with Berille."
       footer={<>Already have an account? <Link to={loginLink} className="text-primary font-medium underline underline-offset-2">Log in</Link></>}>
       {GOOGLE_LOGIN && (
         <>

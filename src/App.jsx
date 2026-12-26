@@ -15,6 +15,7 @@ const Admin = lazy(() => import('@/pages/admin/Admin'));
 import About from '@/pages/About';
 import Services from '@/pages/Services';
 import Faq from '@/pages/Faq';
+import LandingPreview from '@/pages/LandingPreview';
 import Events from '@/pages/Events';
 import CheckoutComplete from '@/pages/CheckoutComplete';
 import { AccountPromptProvider } from '@/components/account/AccountPrompt';
@@ -65,6 +66,7 @@ const AuthenticatedApp = () => {
       <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
+        <Route path="/home/:n" element={<LandingPreview />} />
         <Route path="/bookstore" element={<Bookstore />} />
         <Route path="/book/:slug" element={<BookPage />} />
         <Route path="/pricing" element={<Pricing />} />

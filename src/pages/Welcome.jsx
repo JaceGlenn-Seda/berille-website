@@ -38,12 +38,11 @@ export default function Welcome() {
   const save = async (e) => {
     e.preventDefault();
     setError("");
-    if (!f.account_type) return setError("Please choose reader, author or print.");
     if (!/^\+?[0-9 ]{9,16}$/.test(f.phone.trim())) return setError("Please add a phone number, e.g. 0712 345 678.");
     if (!f.county) return setError("Please choose your county.");
     setSaving(true);
     try {
-      await base44.auth.updateProfile({ ...f, full_name: f.full_name.trim(), phone: f.phone.trim(), town: f.town.trim(), onboarded_at: new Date().toISOString() });
+      await base44.auth.updateProfile({ ...f, account_type: f.account_type || null, full_name: f.full_name.trim(), phone: f.phone.trim(), town: f.town.trim(), onboarded_at: new Date().toISOString() });
       try { localStorage.removeItem("berille_signup_type"); } catch {}
       await checkUserAuth();
       const back = safeReturnTo();
@@ -60,7 +59,7 @@ export default function Welcome() {
       {error && <div className="mb-4 p-3 rounded-none bg-destructive/10 text-destructive text-sm">{error}</div>}
       <form onSubmit={save} className="space-y-6">
         <div>
-          <span className={label}>I'm here to</span>
+          <span className={label}>What brings you here? <span className="normal-case tracking-normal text-foreground/45">(optional)</span></span>
           <div className="grid grid-cols-3 gap-2">
             {ACCOUNT_TYPES.map((a) => (
               <button type="button" key={a.id} onClick={() => set("account_type", a.id)} aria-pressed={f.account_type === a.id}

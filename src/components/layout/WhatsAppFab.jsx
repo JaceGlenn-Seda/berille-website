@@ -6,7 +6,7 @@ import { WHATSAPP } from "@/lib/brand";
 // Floating WhatsApp button. On the homepage it stays out of the hero and slides in once the visitor scrolls on.
 export default function WhatsAppFab() {
   const { pathname } = useLocation();
-  const home = pathname === "/";
+  const home = pathname === "/" || pathname.startsWith("/home/");
   const [shown, setShown] = useState(!home);
   useEffect(() => {
     if (!home) { setShown(true); return undefined; }

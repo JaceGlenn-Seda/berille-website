@@ -18,6 +18,9 @@ export function settings(env) {
     resendKey: env.RESEND_API_KEY,
     office: env.OFFICE_EMAIL || "berillepublisherslimited@gmail.com",
     from: env.MAIL_FROM || "Berille Publishers <onboarding@resend.dev>",
+    serviceKey: env.SUPABASE_SERVICE_ROLE_KEY,
+    paystackKey: env.PAYSTACK_SECRET_KEY,
+    site: env.SITE_URL || "https://berillepublishers.com",
   };
 }
 
@@ -59,4 +62,38 @@ export function toBase64(bytes) {
   let bin = "";
   for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
   return btoa(bin);
+}
+
+// The signed-in user behind a request (from the Supabase token the website sends), or null.
+export async function getUser(cfg, request) {
+  const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!token || token.split(".").length !== 3) return null;
+  const res = await fetch(`${cfg.supabaseUrl}/auth/v1/user`, { headers: { apikey: cfg.supabaseKey, Authorization: `Bearer ${token}` } });
+  if (!res.ok) return null;
+  const user = await res.json();
+  return user?.id ? { ...user, token } : null;
+}
+
+// Server-only database access with the service key (bypasses row-level security).
+// Used only for writes the public must never make themselves: orders, payments, reading passes.
+export async function adminDb(cfg, path, init = {}) {
+  if (!cfg.serviceKey) throw new Error("SUPABASE_SERVICE_ROLE_KEY is not set");
+  const res = await fetch(`${cfg.supabaseUrl}/rest/v1/${path}`, {
+    ...init,
+    headers: {
+      apikey: cfg.serviceKey,
+      Authorization: `Bearer ${cfg.serviceKey}`,
+      "Content-Type": "application/json",
+      Prefer: "return=representation",
+      ...(init.headers || {}),
+    },
+  });
+  if (!res.ok) throw new Error(`Database error ${res.status}: ${await res.text()}`);
+  return res.status === 204 ? null : res.json().catch(() => null);
+}
+
+export async function isAdmin(cfg, user) {
+  if (!user) return false;
+  const rows = await adminDb(cfg, `profiles?id=eq.${user.id}&select=role`);
+  return rows?.[0]?.role === "admin";
 }

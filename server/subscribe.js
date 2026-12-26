@@ -1,4 +1,4 @@
-import { json, clean, isEmail, settings, sendMail } from "./common.js";
+import { json, clean, isEmail, settings, sendMail, db } from "./common.js";
 import { subscriberEmail, subscriberOfficeEmail } from "./emails.js";
 
 // Newsletter sign-up from the footer: tells the office and welcomes the subscriber.
@@ -7,6 +7,8 @@ export async function onRequestPost({ request, env }) {
   const body = await request.json().catch(() => ({}));
   const email = clean(body.email, 160);
   if (!isEmail(email)) return json({ error: "Please enter a valid email" }, 400);
+  // Keep a list for the dashboard; a repeat sign-up is simply ignored.
+  await db(cfg, "subscribers", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates,return=minimal" }, body: JSON.stringify({ email: email.toLowerCase() }) }).catch(() => null);
   await Promise.all([
     sendMail(cfg, { to: cfg.office, replyTo: email, subject: `New newsletter subscriber: ${email}`, html: subscriberOfficeEmail(email) }),
     sendMail(cfg, { to: email, subject: "Welcome to Berille Publishers", html: subscriberEmail() }),

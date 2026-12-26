@@ -186,3 +186,42 @@ export function subscriberOfficeEmail(email) {
     <p style="margin:0;">Someone signed up from the website footer. Add them to the newsletter list.</p>`;
   return layout({ preheader: `New subscriber: ${email}`, title: "New subscriber", body });
 }
+
+// ---- Orders (Phase 3) ----------------------------------------------------
+const FULFIL = { pending: "Received", processing: "Being prepared", ready: "Ready for collection", collected: "Collected", delivered: "Delivered", cancelled: "Cancelled" };
+function orderTable(o) {
+  const lines = (o.items || []).map((i) => [`${esc(i.title)}<div style="font-size:12px;color:${MUTED};">${esc(i.format || "")} &times; ${i.qty}</div>`, money(i.price * i.qty)]);
+  return rows([...lines, ["Delivery", o.delivery_method === "deliver" ? "Delivery (fee confirmed by our team)" : "Collect at Kirinyaga Road"], ["Total paid", money(o.amount), true]]);
+}
+export function orderCustomerEmail(o) {
+  const hasOnline = (o.items || []).some((i) => i.kind === "online");
+  const hasPhysical = (o.items || []).some((i) => i.kind !== "online");
+  const body = `
+    ${heading("Payment received", `Thank you, ${esc(String(o.buyer_name || "").split(" ")[0] || "reader")}`)}
+    <p style="margin:0 0 16px;">Your order <strong>${esc(o.reference)}</strong> is confirmed and paid.</p>
+    ${orderTable(o)}
+    ${hasOnline ? `<p style="margin:22px 0 0;">Your reading pass is active. Open it any time from <strong>My library</strong>.</p>` : ""}
+    ${hasPhysical ? `<p style="margin:16px 0 0;">We'll email you the moment your order is ready${o.delivery_method === "deliver" ? " to send out" : " to collect"}.</p>` : ""}
+    <div style="margin-top:24px;">${button(`${SITE}/account`, "View my account")}</div>`;
+  return layout({ preheader: `Order ${o.reference} confirmed`, title: "Order confirmed", body });
+}
+export function orderOfficeEmail(o) {
+  const body = `
+    ${heading("New paid order", `${money(o.amount)} &middot; ${esc(o.reference)}`)}
+    ${rows([["Customer", esc(o.buyer_name || "")], ["Email", esc(o.buyer_email || "")], ["Phone", esc(o.buyer_phone || "")], ["Paid with", esc(o.paystack_channel || "Paystack")]])}
+    ${kicker("Items")}${orderTable(o)}
+    ${o.delivery_address ? `<p style="margin:18px 0 0;"><strong>Deliver to:</strong> ${esc(o.delivery_address)}</p>` : ""}
+    <div style="margin-top:24px;">${button(`${SITE}/admin?tab=orders`, "Open the dashboard")}</div>`;
+  return layout({ preheader: `New paid order ${o.reference}`, title: "New paid order", body });
+}
+export function orderStatusEmail(o) {
+  const status = FULFIL[o.fulfilment_status] || o.fulfilment_status;
+  const ready = o.fulfilment_status === "ready";
+  const body = `
+    ${heading("Order update", ready ? "Your order is ready" : esc(status))}
+    <p style="margin:0 0 16px;">Order <strong>${esc(o.reference)}</strong>: ${esc(status)}.</p>
+    ${ready ? `<p style="margin:0 0 16px;">${o.delivery_method === "deliver" ? "Our team will call you to arrange delivery." : "Collect it from Speed Printers Building, 10 Kirinyaga Road, Nairobi. Bring your order reference."}</p>` : ""}
+    ${orderTable(o)}
+    <div style="margin-top:24px;">${button(`${SITE}/account`, "View my account")}</div>`;
+  return layout({ preheader: `Order ${o.reference}: ${status}`, title: "Order update", body });
+}

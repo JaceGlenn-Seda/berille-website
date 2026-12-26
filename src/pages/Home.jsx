@@ -1,27 +1,31 @@
+import { useEffect } from "react";
 import HomeHero from "@/components/home/HomeHero";
-import AudiencePanel from "@/components/home/AudiencePanel";
-import HowItWorks from "@/components/home/HowItWorks";
-import SplitSections from "@/components/home/SplitSections";
+import AccountPaths from "@/components/home/AccountPaths";
+import HomeSteps from "@/components/home/HomeSteps";
 import FeaturedBooks from "@/components/home/FeaturedBooks";
-import CalcTeaser from "@/components/home/CalcTeaser";
-import ServicesAbout from "@/components/home/ServicesAbout";
-import Testimonials from "@/components/home/Testimonials";
-import HomeFaq from "@/components/home/HomeFaq";
-import ContactBand from "@/components/home/ContactBand";
+import JoinBand from "@/components/account/JoinBand";
+import { useAuth } from "@/lib/AuthContext";
+import { useAccountPrompt } from "@/components/account/AccountPrompt";
 
+// Account-first homepage: who we are, the three ways in, how it works, the shelf, and a way to join.
 export default function Home() {
+  const { isAuthenticated, isLoadingAuth } = useAuth();
+  const { openWelcome } = useAccountPrompt();
+  useEffect(() => {
+    if (isLoadingAuth || isAuthenticated) return undefined;
+    let seen = false; try { seen = localStorage.getItem("berille_welcomed") === "1"; } catch {}
+    if (seen) return undefined;
+    const t = setTimeout(openWelcome, 1400);
+    return () => clearTimeout(t);
+  }, [isAuthenticated, isLoadingAuth, openWelcome]);
+
   return (
-    <div>
+    <div className="bg-[#FAF7F2]">
       <HomeHero />
-      <AudiencePanel />
-      <HowItWorks />
-      <SplitSections />
+      <AccountPaths />
+      <HomeSteps />
       <FeaturedBooks />
-      <CalcTeaser />
-      <ServicesAbout />
-      <Testimonials />
-      <HomeFaq />
-      <ContactBand />
+      <JoinBand />
     </div>
   );
 }

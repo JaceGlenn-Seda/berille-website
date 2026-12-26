@@ -171,8 +171,7 @@ export default function PrintBuilder({ type }) {
           </div>
         </div>
 
-        <Group title={service === "Paper printing" ? "Paper" : service === "Stickers" ? "Sticker Finish" : "Banner Material"}
-          more={["See the full price list", "/print-prices"]}>
+        <Group title={service === "Paper printing" ? "Paper" : service === "Stickers" ? "Sticker Finish" : "Banner Material"}>
           <div className="flex flex-wrap gap-3">
             {items.map((it) => {
               const p = priceOf(service === "Paper printing" ? rateFor(rows, service, it, sides) : rateFor(rows, service, it));
@@ -299,7 +298,7 @@ export default function PrintBuilder({ type }) {
             </a>
           </div>
         )}
-        <p className="mt-4 px-1 text-[11px] text-muted-foreground">Prices in KES. Our team confirms the final quote. <Link to="/print-prices" className="underline">Full price list</Link></p>
+        <p className="mt-4 px-1 text-[11px] text-muted-foreground">Prices in KES. Our team confirms the final quote.</p>
       </aside>
     </section>
   );

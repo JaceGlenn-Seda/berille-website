@@ -30,8 +30,7 @@ export default function Pricing() {
           <div className="flex items-center gap-4 rounded-2xl bg-secondary px-5 py-4 max-w-sm">
             <BookOpenCheck className="w-11 h-11 text-primary shrink-0" />
             <div className="text-sm leading-relaxed">
-              <div>Just want the numbers? <Link to="/print-prices" className="text-primary underline underline-offset-2">See our print price list</Link></div>
-              <div className="mt-1.5">Bulk orders or custom sizes? <a href={WHATSAPP} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-2">Contact us</a></div>
+              <div>Bulk orders or custom sizes? <a href={WHATSAPP} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-2">Contact us</a></div>
             </div>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { Facebook, Twitter, Instagram, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Logo from "@/components/Logo";
 import {
@@ -11,17 +11,13 @@ import {
 import { useToast } from "@/components/ui/use-toast";
 
 const GROUPS = [
-  ["Publish", [["Make a book", "/publish"], ["Print pricing calculator", "/pricing"], ["Print price list", "/print-prices"], ["ISBN registration", "/isbn-registration"], ["Author dashboard (coming soon)", "/account"]]],
-  ["Read & Shop", [["Bookstore", "/bookstore"], ["Read online", "/read/salt-and-sunrise"], ["Merchandise", "/merch"], ["Cart", "/cart"]]],
-  ["Berille", [["About", "/#about"], ["Services", "/#services"], ["Testimonials", "/#testimonials"], ["FAQ", "/#faq"], ["Contact", "/contact"]]],
+  ["Publish & print", [["Start a submission", "/publish"], ["Pricing calculator", "/pricing"], ["ISBN registration", "/isbn-registration"], ["My account", "/account"]]],
+  ["Read & shop", [["Bookstore", "/bookstore"], ["Read online", "/read/salt-and-sunrise"], ["Merchandise", "/merch"], ["Cart", "/cart"]]],
+  ["Berille", [["About", "/about"], ["Services", "/services"], ["Events", "/events"], ["FAQ", "/faq"], ["Contact", "/contact"]]],
 ];
 
-const SOCIALS = [
-  ["Facebook", "https://facebook.com", <Facebook key="f" className="w-4 h-4" />],
-  ["Instagram", "https://instagram.com", <Instagram key="i" className="w-4 h-4" />],
-  ["X / Twitter", "https://twitter.com", <Twitter key="t" className="w-4 h-4" />],
-  ["WhatsApp", WHATSAPP, <WhatsAppIcon key="w" variant="white" className="w-4 h-4" />],
-];
+// Berille has no social media pages yet: add [label, url, icon] entries here when they do.
+const SOCIALS = [];
 
 const heading = "text-[11px] font-medium uppercase tracking-[0.2em] text-accent mb-5";
 const link = "text-white/75 hover:text-white transition-colors";

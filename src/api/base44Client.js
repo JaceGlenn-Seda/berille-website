@@ -80,12 +80,15 @@ const auth = {
     if (!supabase) throw notConfigured();
     const { data: { user }, error } = await supabase.auth.getUser();
     if (error || !user) { const e = new Error("Not signed in"); e.status = 401; throw e; }
-    const { data: profile } = await supabase.from("profiles").select("full_name, role").eq("id", user.id).maybeSingle();
+    const { data: profile } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
     return {
+      ...(profile || {}),
       id: user.id,
       email: user.email,
       full_name: profile?.full_name || user.user_metadata?.full_name || user.user_metadata?.name || "",
       role: profile?.role || "user",
+      account_type: profile?.account_type || user.user_metadata?.account_type || null,
+      onboarded: !!profile?.onboarded_at,
     };
   },
 
@@ -94,6 +97,15 @@ const auth = {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
     return data;
+  },
+
+  // Save the signed-in person's own profile (never their role: the database refuses that).
+  async updateProfile(fields) {
+    if (!supabase) throw notConfigured();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) throw new Error("Not signed in");
+    const { error } = await supabase.from("profiles").update(fields).eq("id", user.id);
+    if (error) throw error;
   },
 
   async loginWithProvider(provider, returnTo = "/") {
@@ -106,9 +118,9 @@ const auth = {
   },
 
   // Sign-up sends a 6-digit code by email (see SUPABASE_SETUP.md → email template).
-  async register({ email, password }) {
+  async register({ email, password, account_type, full_name }) {
     if (!supabase) throw notConfigured();
-    const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: origin() + "/" } });
+    const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: origin() + "/welcome", data: { account_type, full_name } } });
     if (error) throw error;
     return data;
   },

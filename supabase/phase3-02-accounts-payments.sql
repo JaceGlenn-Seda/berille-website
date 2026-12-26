@@ -1,0 +1,140 @@
+-- =====================================================================
+-- Phase 3 · 02 · Accounts, payments, merch prices, events, dashboard
+-- Run once in Supabase → SQL Editor (after phase3-01-lockdown.sql). Safe to run again.
+-- =====================================================================
+
+-- 1. Customer profiles --------------------------------------------------
+-- Every visitor who signs up picks a profile (reader, author or print) and tells us
+-- who and where they are, so the Berille team understands its customers.
+alter table public.profiles add column if not exists account_type text;
+alter table public.profiles add column if not exists phone text;
+alter table public.profiles add column if not exists county text;
+alter table public.profiles add column if not exists town text;
+alter table public.profiles add column if not exists interests text[] not null default '{}';
+alter table public.profiles add column if not exists heard_from text;
+alter table public.profiles add column if not exists marketing_ok boolean not null default true;
+alter table public.profiles add column if not exists onboarded_at timestamptz;
+alter table public.profiles add column if not exists last_seen_at timestamptz;
+
+alter table public.profiles drop constraint if exists profiles_account_type_check;
+alter table public.profiles add constraint profiles_account_type_check
+  check (account_type is null or account_type in ('reader', 'author', 'print'));
+
+-- New sign-ups: keep the profile they picked on the sign-up page.
+create or replace function public.handle_new_user() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare t text := new.raw_user_meta_data ->> 'account_type';
+begin
+  insert into public.profiles (id, email, full_name, account_type)
+  values (new.id, new.email,
+          coalesce(new.raw_user_meta_data ->> 'full_name', new.raw_user_meta_data ->> 'name'),
+          case when t in ('reader', 'author', 'print') then t end)
+  on conflict (id) do nothing;
+  return new;
+end $$;
+
+-- People may edit their own profile, but never their role (role changes go through admin_set_role).
+revoke update on public.profiles from anon, authenticated;
+grant update (full_name, phone, account_type, county, town, interests, heard_from, marketing_ok, onboarded_at, last_seen_at)
+  on public.profiles to authenticated;
+drop policy if exists "profiles: update own" on public.profiles;
+create policy "profiles: update own" on public.profiles
+  for update using (id = auth.uid()) with check (id = auth.uid());
+
+-- Admins promote or demote team members from the dashboard.
+create or replace function public.admin_set_role(target uuid, new_role text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Only admins can change roles'; end if;
+  if new_role not in ('user', 'admin') then raise exception 'Unknown role'; end if;
+  if target = auth.uid() and new_role <> 'admin' then raise exception 'You cannot remove your own admin access'; end if;
+  update public.profiles set role = new_role where id = target;
+end $$;
+revoke all on function public.admin_set_role(uuid, text) from public, anon;
+grant execute on function public.admin_set_role(uuid, text) to authenticated;
+
+-- 2. Orders and payments ---------------------------------------------------
+-- Orders are created only by the server (checkoutInit) and marked paid only after
+-- Paystack confirms the payment (webhook or verify). Buyers read their own; admins manage all.
+alter table public.orders add column if not exists reference text;
+alter table public.orders add column if not exists buyer_email text;
+alter table public.orders add column if not exists delivery_address text;
+alter table public.orders add column if not exists paid_at timestamptz;
+alter table public.orders add column if not exists paystack_channel text;
+alter table public.orders add column if not exists fulfilment_status text not null default 'pending';
+alter table public.orders add column if not exists customer_notified_at timestamptz;
+alter table public.orders add column if not exists note text;
+create unique index if not exists orders_reference_key on public.orders (reference);
+alter table public.orders drop constraint if exists orders_fulfilment_check;
+alter table public.orders add constraint orders_fulfilment_check
+  check (fulfilment_status in ('pending', 'processing', 'ready', 'collected', 'delivered', 'cancelled'));
+
+alter table public.reading_licences add column if not exists order_id text;
+
+-- Print quote requests made while signed in are linked to the account.
+alter table public.quote_requests add column if not exists created_by_id uuid default auth.uid();
+drop policy if exists "quote_requests: read own" on public.quote_requests;
+create policy "quote_requests: read own" on public.quote_requests
+  for select using (created_by_id = auth.uid() or public.is_admin());
+
+-- 3. Merch prices (set by the Berille team in the dashboard) ---------------
+create table if not exists public.merch_products (
+  id           text primary key,
+  price        numeric check (price is null or price >= 0),
+  sizes        text[] not null default '{}',
+  active       boolean not null default true,
+  updated_date timestamptz not null default now()
+);
+insert into public.merch_products (id, sizes) values
+  ('hoodie', '{S,M,L,XL,XXL}'), ('polo', '{S,M,L,XL,XXL}'), ('backpack', '{}'), ('tote', '{}'),
+  ('giftbag', '{}'), ('umbrella', '{}'), ('bottle', '{}'), ('notebook', '{}'), ('pen', '{}'), ('bookmark', '{}')
+on conflict (id) do nothing;
+alter table public.merch_products enable row level security;
+drop policy if exists "merch: public reads" on public.merch_products;
+create policy "merch: public reads" on public.merch_products for select using (true);
+drop policy if exists "merch: admin writes" on public.merch_products;
+create policy "merch: admin writes" on public.merch_products for all using (public.is_admin()) with check (public.is_admin());
+drop trigger if exists merch_touch on public.merch_products;
+create trigger merch_touch before update on public.merch_products for each row execute function public.touch_updated_date();
+
+-- 4. Events (added and edited by the team in the dashboard) ---------------
+create table if not exists public.events (
+  id           text primary key default public.new_id(),
+  title        text not null,
+  starts_at    timestamptz not null,
+  venue        text,
+  description  text,
+  link         text,
+  published    boolean not null default true,
+  created_date timestamptz not null default now(),
+  updated_date timestamptz not null default now()
+);
+alter table public.events enable row level security;
+drop policy if exists "events: public reads published" on public.events;
+create policy "events: public reads published" on public.events for select using (published or public.is_admin());
+drop policy if exists "events: admin writes" on public.events;
+create policy "events: admin writes" on public.events for all using (public.is_admin()) with check (public.is_admin());
+drop trigger if exists events_touch on public.events;
+create trigger events_touch before update on public.events for each row execute function public.touch_updated_date();
+
+-- 5. Newsletter subscribers (footer sign-up) -----------------------------
+create table if not exists public.subscribers (
+  email        text primary key,
+  created_date timestamptz not null default now()
+);
+alter table public.subscribers enable row level security;
+drop policy if exists "subscribers: anyone joins" on public.subscribers;
+create policy "subscribers: anyone joins" on public.subscribers for insert with check (true);
+drop policy if exists "subscribers: admin reads" on public.subscribers;
+create policy "subscribers: admin reads" on public.subscribers for select using (public.is_admin());
+
+-- 6. Make yourself the first admin -----------------------------------------
+-- Replace the email with the one you sign in with, then run this line on its own.
+-- update public.profiles set role = 'admin' where email = 'you@example.com';
+
+-- Check: new columns and tables exist.
+select
+  (select count(*) from information_schema.columns where table_schema = 'public' and table_name = 'profiles' and column_name = 'account_type') as profiles_ready,
+  (select count(*) from public.merch_products) as merch_rows,
+  to_regclass('public.events') is not null as events_ready,
+  to_regclass('public.subscribers') is not null as subscribers_ready;

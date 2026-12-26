@@ -1,6 +1,6 @@
 // Berille merchandise. Photos: Berille's own product shoot (public/merch).
-// Prices are not set yet: price stays null until Berille confirms them, and the pages show "Ask for price".
-// "details" only lists what can be seen in the photos; anything else is confirmed by the team on WhatsApp.
+// Prices, sizes and availability come from the dashboard (see useMerch.js); until a price is set the item shows "Price coming soon".
+// "details" only lists what can be seen in the photos.
 const p = (id, nums) => nums.map((n) => `/merch/${id}-${n}.webp`);
 
 export const MERCH_CATEGORIES = [
@@ -11,12 +11,12 @@ export const MERCH_CATEGORIES = [
 ];
 
 export const MERCH = [
-  { id: "hoodie", name: "Zip Hoodie", kind: "Apparel", price: null, images: p("hoodie", [2, 6, 1, 3, 4, 5]),
+  { id: "hoodie", name: "Zip Hoodie", kind: "Apparel", price: null, sizes: ["S", "M", "L", "XL", "XXL"], images: p("hoodie", [2, 6, 1, 3, 4, 5]),
     blurb: "Navy full-zip hoodie with the Berille crest embroidered on the chest. Warm, soft and made for long reading nights.",
-    details: ["Navy, full-length zip with drawstring hood", "Embroidered Berille crest and wordmark", "Sizes and stock confirmed when you order"] },
-  { id: "polo", name: "Polo Shirt", kind: "Apparel", price: null, images: p("polo", [1, 2]),
+    details: ["Navy, full-length zip with drawstring hood", "Embroidered Berille crest and wordmark", "Choose your size at checkout"] },
+  { id: "polo", name: "Polo Shirt", kind: "Apparel", price: null, sizes: ["S", "M", "L", "XL", "XXL"], images: p("polo", [1, 2]),
     blurb: "Classic navy polo with the embroidered Berille mark. Smart enough for church, events and the office.",
-    details: ["Navy, collared, three-button placket", "Embroidered Berille crest and wordmark", "Sizes and stock confirmed when you order"] },
+    details: ["Navy, collared, three-button placket", "Embroidered Berille crest and wordmark", "Choose your size at checkout"] },
   { id: "backpack", name: "Backpack", kind: "Bags", price: null, images: p("backpack", [5, 6, 4, 3, 1, 2]),
     blurb: "Black everyday backpack with padded compartments and a gold-framed Berille badge. Room for books and a laptop.",
     details: ["Black, multiple zip compartments", "Gold-framed enamel Berille badge", "Padded straps and top carry handle"] },

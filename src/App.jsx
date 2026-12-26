@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
@@ -8,7 +9,15 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 import SmoothScroll from './components/SmoothScroll';
 import ComingSoon from '@/pages/ComingSoon';
-import AccountSoon from '@/pages/AccountSoon';
+import Account from '@/pages/Account';
+import Welcome from '@/pages/Welcome';
+const Admin = lazy(() => import('@/pages/admin/Admin'));
+import About from '@/pages/About';
+import Services from '@/pages/Services';
+import Faq from '@/pages/Faq';
+import Events from '@/pages/Events';
+import CheckoutComplete from '@/pages/CheckoutComplete';
+import { AccountPromptProvider } from '@/components/account/AccountPrompt';
 import Merch from '@/pages/Merch';
 import MerchProduct from '@/pages/MerchProduct';
 import ProtectedRoute from '@/components/ProtectedRoute';
@@ -53,6 +62,8 @@ const AuthenticatedApp = () => {
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/read/:slug" element={<Reader />} />
+      <Route path="/welcome" element={<Welcome />} />
+      <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/bookstore" element={<Bookstore />} />
@@ -65,7 +76,12 @@ const AuthenticatedApp = () => {
         <Route path="/contact" element={<Contact />} />
         <Route path="/merch" element={<Merch />} />
         <Route path="/merch/:id" element={<MerchProduct />} />
-        <Route path="/account" element={<AccountSoon />} />
+        <Route path="/account" element={<Account />} />
+        <Route path="/checkout/complete" element={<CheckoutComplete />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/faq" element={<Faq />} />
+        <Route path="/events" element={<Events />} />
         <Route path="/read-online" element={<Navigate to="/read/salt-and-sunrise" replace />} />
         <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
           <Route path="/dashboard" element={<Navigate to="/account" replace />} />
@@ -85,7 +101,9 @@ function App() {
         <Router>
           <ScrollToTop />
           <SmoothScroll />
-          <AuthenticatedApp />
+          <AccountPromptProvider>
+            <AuthenticatedApp />
+          </AccountPromptProvider>
         </Router>
         <Toaster />
       </QueryClientProvider>

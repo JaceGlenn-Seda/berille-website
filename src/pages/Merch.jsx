@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { MERCH, MERCH_CATEGORIES } from "@/lib/merch";
-import { kes, PHONE_PRIMARY } from "@/lib/brand";
+import { MERCH_CATEGORIES } from "@/lib/merch";
+import { useMerch } from "@/lib/useMerch";
+import { kes } from "@/lib/brand";
 
 // Minimal, editorial shop layout: full-bleed hero, clean product grid, category tiles, big wordmark.
-const order = (name) =>
-  `https://wa.me/${PHONE_PRIMARY.replace(/\D/g, "")}?text=${encodeURIComponent(`Hello Berille, I'd like to order the Berille ${name}. Please share the price and availability.`)}`;
-
 const CATEGORIES = MERCH_CATEGORIES.map((c) => ({ ...c, label: c.kind }));
 
 const Kicker = ({ children }) => <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-foreground/60">{children}</div>;
@@ -26,20 +24,21 @@ function Product({ item }) {
           <div className="font-medium text-foreground">{item.name}</div>
           <div className="text-foreground/50 text-[12px] mt-0.5">{item.kind}</div>
         </div>
-        <div className="text-foreground/70 whitespace-nowrap">{item.price ? kes(item.price) : "Ask for price"}</div>
+        <div className="text-foreground/70 whitespace-nowrap">{item.price ? kes(item.price) : "Price coming soon"}</div>
       </div>
     </Link>
   );
 }
 
 export default function Merch() {
+  const { list: MERCH } = useMerch();
   const [params, setParams] = useSearchParams();
   const fromUrl = (c) => (CATEGORIES.some((x) => x.kind === c) ? c : "All");
   const [kind, setKindState] = useState(fromUrl(params.get("cat")));
   useEffect(() => { setKindState(fromUrl(params.get("cat"))); }, [params]);
   const setKind = (k) => { setKindState(k); setParams(k === "All" ? {} : { cat: k }, { replace: true, preventScrollReset: true }); };
   const list = kind === "All" ? MERCH : MERCH.filter((m) => m.kind === kind);
-  const pick = (k) => { setKind(k); document.getElementById("shop")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const pick = (k) => { setKind(k); document.getElementById("shop")?.scrollIntoView({ block: "start" }); };
 
   return (
     <div className="bg-white font-body">
@@ -51,7 +50,7 @@ export default function Merch() {
           <div className="text-[11px] uppercase tracking-[0.35em] text-white/80">The Berille Collection</div>
           <h1 className="mt-5 font-body font-light text-5xl sm:text-7xl lg:text-[104px] leading-[0.95] tracking-tight">Carry the story<br />everywhere</h1>
           <p className="mt-6 max-w-lg text-sm sm:text-base text-white/85">Hoodies, bags, bottles, notebooks and pens marked with the Berille crest. Made for readers, writers and the whole Berille family.</p>
-          <a href="#shop" className="mt-8 h-12 px-9 bg-white text-primary text-[12px] font-medium uppercase tracking-[0.2em] inline-flex items-center hover:bg-accent transition-colors">Shop now</a>
+          <a href="#shop" onClick={(e) => { e.preventDefault(); document.getElementById("shop")?.scrollIntoView({ block: "start" }); }} className="mt-8 h-12 px-9 bg-white text-primary text-[12px] font-medium uppercase tracking-[0.2em] inline-flex items-center hover:bg-accent transition-colors">Shop now</a>
         </div>
       </section>
 
@@ -70,17 +69,6 @@ export default function Merch() {
         </div>
         <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10">
           {list.map((m) => <Product key={m.id} item={m} />)}
-          {kind === "All" && (
-            <a href={order("merchandise (bulk or gift order)")} target="_blank" rel="noreferrer" className="group relative aspect-[3/4] bg-primary text-white p-6 flex flex-col justify-between overflow-hidden">
-              <img src="/merch/mosaic.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-105 blur-[1px] opacity-70 transition-transform duration-700 group-hover:scale-[1.15]" />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/70 to-primary/20" />
-              <div className="relative text-[11px] font-medium uppercase tracking-[0.22em] text-accent">Bulk & gifts</div>
-              <div className="relative">
-                <div className="font-body font-light text-2xl lg:text-3xl leading-tight">Kitting out a church, team or event?</div>
-                <div className="mt-4 text-[12px] uppercase tracking-[0.18em] inline-flex items-center gap-2 group-hover:gap-3 transition-all">Ask for a bulk quote <ArrowRight className="w-4 h-4" /></div>
-              </div>
-            </a>
-          )}
         </div>
       </section>
 
@@ -110,8 +98,7 @@ export default function Merch() {
           <div className="bg-[#f4f2ee] p-8 lg:p-16 flex flex-col justify-center">
             <Kicker>Discipleship Through Literature</Kicker>
             <h2 className="mt-3 font-body text-3xl lg:text-5xl font-light leading-[1.05] tracking-tight">Every piece is a small invitation to read.</h2>
-            <p className="mt-5 text-sm text-foreground/60 max-w-md">Tuck a bookmark into a gift, carry your books in a jute tote, or stay dry on the way to fellowship. Collect from 10 Kirinyaga Road or ask us to deliver.</p>
-            <a href={order("merchandise")} target="_blank" rel="noreferrer" className="mt-8 self-start h-12 px-8 bg-primary text-white text-[12px] font-medium uppercase tracking-[0.2em] inline-flex items-center hover:bg-primary/90">Order on WhatsApp</a>
+            <p className="mt-5 text-sm text-foreground/60 max-w-md">Tuck a bookmark into a gift, carry your books in a jute tote, or stay dry on the way to fellowship. Order online, then collect from 10 Kirinyaga Road or ask us to deliver.</p>
           </div>
         </div>
       </section>

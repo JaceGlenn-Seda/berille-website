@@ -7,7 +7,7 @@ import BookCover from "@/components/BookCover";
 import BookCard from "@/components/store/BookCard";
 import { useBooks } from "@/lib/useBooks";
 import { useCart } from "@/lib/cart";
-import { kes } from "@/lib/brand";
+import { kes, READ_PASS } from "@/lib/brand";
 import { useToast } from "@/components/ui/use-toast";
 
 
@@ -31,6 +31,8 @@ export default function BookPage() {
   const formats = [
     { id: "paperback", label: "Paperback", price: book.price_paperback, kind: "print" },
     book.price_hardcover && { id: "hardcover", label: "Hardcover", price: book.price_hardcover, kind: "print" },
+    book.readable_online && { id: "30_day", label: "Read online · 30 days", price: READ_PASS.thirty, kind: "online", pass: "30_day" },
+    book.readable_online && { id: "lifetime", label: "Read online · lifetime", price: READ_PASS.lifetime, kind: "online", pass: "lifetime" },
   ].filter(Boolean);
   const cur = formats.find((f) => f.id === fmt);
 
@@ -57,19 +59,13 @@ export default function BookPage() {
                 <div className="font-heading text-2xl text-primary">{kes(f.price)}</div>
               </button>
             ))}
-            {book.readable_online && (
-              <div aria-disabled="true" title="Reading passes are coming soon" className="text-left p-4 rounded-xl border border-dashed border-border opacity-70 cursor-not-allowed">
-                <div className="text-sm font-medium">Read Online pass</div>
-                <div className="mt-1 inline-block rounded-full bg-accent/20 text-primary text-[10px] font-mono uppercase tracking-wider px-2 py-1">Coming soon</div>
-              </div>
-            )}
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
             {cur.kind === "print" ? (
               <>
                 <button onClick={addCart} className="px-8 py-3.5 rounded-full bg-primary text-primary-foreground font-medium">Add to Cart</button>
-                <button onClick={buyNow} className="px-8 py-3.5 rounded-full bg-accent text-accent-foreground font-medium">Buy with M-Pesa</button>
+                <button onClick={buyNow} className="px-8 py-3.5 rounded-full bg-accent text-accent-foreground font-medium">Buy now</button>
               </>
             ) : (
               <button onClick={buyNow} className="px-8 py-3.5 rounded-full bg-accent text-accent-foreground font-medium">Buy & Read Now</button>

@@ -39,9 +39,8 @@ export default function Bookstore() {
 
   return (
     <div>
-      <section className="relative h-[60vh] min-h-[420px] grid place-items-center text-center text-white overflow-hidden">
-        <Image src={IMG.shop} alt="Berille bookstore shelves under warm afternoon light" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-[#001a33]/65" />
+      <section className="relative h-[44vh] min-h-[340px] grid place-items-center text-center text-white overflow-hidden bg-primary">
+        <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)", backgroundSize: "28px 28px" }} aria-hidden="true" />
         <div className="relative px-6">
           <h1 className="text-5xl lg:text-8xl font-semibold leading-[0.95]">The Berille Bookstore</h1>
           <p className="mt-4 text-white/85">Kenyan stories in print and online.</p>

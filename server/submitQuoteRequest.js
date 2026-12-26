@@ -1,4 +1,4 @@
-import { json, clean, isEmail, settings, db, sendMail, toBase64 } from "./common.js";
+import { json, clean, isEmail, settings, db, sendMail, toBase64, getUser } from "./common.js";
 import { quotePdf } from "./quotePdf.js";
 import { quoteCustomerEmail, quoteOfficeEmail } from "./emails.js";
 
@@ -34,8 +34,11 @@ export async function onRequestPost({ request, env }) {
     const unit = base.price_kes + addon("Lamination", lamination) + addon("Foil", foil);
     const total = unit * quantity;
 
+    // Signed in? Save it as that person (their own token), so it shows in their account.
+    const user = await getUser(cfg, request).catch(() => null);
     await db(cfg, "quote_requests", {
       method: "POST",
+      ...(user ? { headers: { Authorization: `Bearer ${user.token}` } } : {}),
       body: JSON.stringify({ name, email, phone, service, material, sides, quantity, lamination, foil, total_kes: total, status: "new" }),
     });
 

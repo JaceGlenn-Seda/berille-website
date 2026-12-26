@@ -117,7 +117,7 @@ export default function Footer() {
 
         {/* Bottom: copyright + socials */}
         <div className="flex flex-col-reverse gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-white/55">© {new Date().getFullYear()} Berille Publishers Ltd · All prices in KES</p>
+          <p className="text-xs text-white/55">© {new Date().getFullYear()} Berille Publishers Ltd · All prices in KES · <Link to="/photo-credits" className="hover:text-white underline underline-offset-2">Photo credits</Link></p>
           <div className="flex gap-2">
             {SOCIALS.map(([label, href, icon]) => (
               <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}

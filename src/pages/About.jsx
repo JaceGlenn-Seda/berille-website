@@ -1,3 +1,4 @@
+import StockPhoto from "@/components/StockPhoto";
 import PageHeader from "@/components/PageHeader";
 import JoinBand from "@/components/account/JoinBand";
 import { ADDRESS } from "@/lib/brand";
@@ -7,7 +8,7 @@ const PROCESS = ["Initiating", "Planning", "Executing", "Monitoring", "Delivery"
 export default function About() {
   return (
     <div className="bg-[#FAF7F2]">
-      <PageHeader kicker="About Berille" title="Discipleship Through Literature" text="A Nairobi publishing house helping authors, churches and organisations reach their readers." />
+      <PageHeader kicker="About Berille" title="Discipleship Through Literature" text="A Nairobi publishing house helping authors, churches and organisations reach their readers." photo="about" />
       <section className="mx-auto max-w-[1200px] px-5 lg:px-10 py-20 grid lg:grid-cols-2 gap-14 items-center">
         <div>
           <h2 className="font-heading text-4xl lg:text-5xl text-primary font-semibold leading-[1.05]">We transform bold ideas into beautiful results.</h2>
@@ -18,7 +19,7 @@ export default function About() {
           <p className="mt-8 text-sm text-foreground/60">Visit us at {ADDRESS}.</p>
         </div>
         <div className="relative mx-auto w-full max-w-[480px] aspect-square rounded-full overflow-hidden border border-primary/30 p-2">
-          <img src="/merch/notebook-1.webp" alt="Berille notebooks with the engraved crest" className="w-full h-full object-cover rounded-full" />
+          <StockPhoto name="reader" sizes="480px" className="w-full h-full object-cover rounded-full" />
         </div>
       </section>
       <JoinBand />

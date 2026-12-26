@@ -1,3 +1,4 @@
+import StockPhoto, { PhotoCredit } from "@/components/StockPhoto";
 import { Ruler, FileText, Palette } from "lucide-react";
 import PublishWizard from "@/components/publish/PublishWizard";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
@@ -12,7 +13,8 @@ export default function Publish() {
   return (
     <div>
       <section className="relative h-[42vh] min-h-[320px] grid place-items-center text-center text-white overflow-hidden bg-primary">
-        <img src="/merch/notebook-1.webp" alt="Berille notebooks" className="absolute inset-0 w-full h-full object-cover object-[center] opacity-60" />
+        <StockPhoto name="publish" eager decorative className="absolute inset-0 w-full h-full object-cover" />
+        <PhotoCredit name="publish" className="absolute z-10 right-4 bottom-3" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#001a33]/70 via-[#003366]/55 to-[#001a33]/80" />
         <h1 className="relative text-6xl lg:text-8xl font-semibold">Make a Book</h1>
       </section>

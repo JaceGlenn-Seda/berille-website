@@ -18,7 +18,7 @@ export default function Events() {
   });
   return (
     <div className="bg-[#FAF7F2]">
-      <PageHeader kicker="Events" title="Upcoming events" text="Book launches, readings, conferences and church events with Berille." image="/merch/giftbag-2.webp" />
+      <PageHeader kicker="Events" title="Upcoming events" text="Book launches, readings, conferences and church events with Berille." photo="events" />
       <section className="mx-auto max-w-[1000px] px-5 lg:px-10 py-16">
         {isLoading ? <p className="text-foreground/60">Loading…</p> : events.length === 0 ? (
           <div className="bg-white border border-[#ece6da] p-10 text-center">

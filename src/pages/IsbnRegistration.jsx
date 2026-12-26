@@ -1,3 +1,4 @@
+import StockPhoto, { PhotoCredit } from "@/components/StockPhoto";
 import { Link } from "react-router-dom";
 import { BookMarked, FileCheck2, BadgeCheck } from "lucide-react";
 import IsbnForm from "@/components/isbn/IsbnForm";
@@ -14,8 +15,9 @@ export default function IsbnRegistration() {
   return (
     <div className="pb-24">
       <section className="relative overflow-hidden bg-primary text-primary-foreground">
-        <img src="/merch/notebook-3.webp" alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/50" />
+        <StockPhoto name="isbn" eager decorative className="absolute inset-y-0 right-0 h-full w-full lg:w-[68%] object-cover lg:[mask-image:linear-gradient(90deg,transparent,#000_38%)]" />
+        <PhotoCredit name="isbn" className="absolute z-10 right-4 bottom-3" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/75 to-primary/15 lg:via-primary/45 lg:to-transparent" />
         <div className="relative mx-auto max-w-[1100px] px-5 lg:px-10 py-20 lg:py-24">
           <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent mb-4">Services</div>
           <h1 className="text-5xl lg:text-7xl font-semibold leading-[0.95]">ISBN Registration</h1>

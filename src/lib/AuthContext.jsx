@@ -17,9 +17,10 @@ export const AuthProvider = ({ children }) => {
     setIsLoadingAuth(true);
     try {
       if (await base44.auth.isAuthenticated()) {
-        setUser(await base44.auth.me());
+        const me = await base44.auth.me();
+        setUser(me);
         setIsAuthenticated(true);
-        markReturning();
+        markReturning(me?.account_type);
       } else {
         setUser(null);
         setIsAuthenticated(false);

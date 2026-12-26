@@ -2,7 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import { Link, useLocation } from "react-router-dom";
 import { X, ArrowRight } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
-import BrandArt from "@/components/account/BrandArt";
+import StockPhoto from "@/components/StockPhoto";
+import { SCENE_PHOTO } from "@/components/account/AuthBackdrop";
 import { isReturning } from "@/lib/returning";
 import { ACCOUNT_TYPES } from "@/lib/profiles";
 
@@ -28,12 +29,12 @@ function Shell({ onClose, scene, children, label }) {
   return (
     <div className="fixed inset-0 z-[100] grid place-items-center p-4 bg-[#001a33]/60 backdrop-blur-[2px] animate-in fade-in duration-200" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-[860px] grid md:grid-cols-[0.85fr_1fr] overflow-hidden rounded-2xl bg-primary text-white shadow-[0_40px_120px_-30px_rgba(0,0,0,0.6)] animate-in zoom-in-95 duration-200">
-        <div className="relative hidden md:block min-h-[420px]">
-          <BrandArt scene={scene} />
+        className="relative w-full max-w-[860px] max-h-[92vh] overflow-y-auto grid md:grid-cols-[0.85fr_1fr] rounded-2xl bg-primary text-white shadow-[0_40px_120px_-30px_rgba(0,0,0,0.6)] animate-in zoom-in-95 duration-200">
+        <div className="relative h-36 md:h-auto md:min-h-[420px]">
+          <StockPhoto name={SCENE_PHOTO[scene]} sizes="(min-width:768px) 420px, 100vw" className="absolute inset-0 w-full h-full object-cover" />
         </div>
-        <div className="p-8 sm:p-10">
-          <button onClick={onClose} aria-label="Close" className="absolute top-4 right-4 w-9 h-9 grid place-items-center rounded-full hover:bg-white/10"><X className="w-5 h-5" /></button>
+        <div className="p-6 sm:p-10">
+          <button onClick={onClose} aria-label="Close" className="absolute top-4 right-4 w-9 h-9 grid place-items-center rounded-full bg-[#001f3f]/50 md:bg-transparent hover:bg-white/10"><X className="w-5 h-5" /></button>
           {children}
         </div>
       </div>

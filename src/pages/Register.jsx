@@ -95,8 +95,8 @@ export default function Register() {
             const on = type === a.id;
             return (
               <button key={a.id} type="button" onClick={() => setType(a.id)} aria-pressed={on}
-                className={`text-left flex gap-4 items-start rounded-xl border bg-white p-5 transition ${on ? "border-primary ring-2 ring-primary/20" : "border-[#e2dccf] hover:border-primary/50"}`}>
-                <img src={a.art} alt="" className="w-[76px] h-[76px] shrink-0 self-center object-contain" />
+                className={`text-left flex gap-4 items-start rounded-xl border bg-white p-4 transition ${on ? "border-primary ring-2 ring-primary/20" : "border-[#e2dccf] hover:border-primary/50"}`}>
+                <img src={a.art} alt="" className="w-[68px] h-[68px] shrink-0 self-center object-contain" />
                 <span className="flex-1">
                   <span className="block text-[11px] uppercase tracking-[0.2em] text-[#A8833E]">{a.label}</span>
                   <span className="block mt-0.5 text-lg font-medium text-primary">{a.title}</span>

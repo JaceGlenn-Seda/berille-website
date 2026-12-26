@@ -1,25 +1,25 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import BrandArt from "@/components/account/BrandArt";
+import AuthBackdrop from "@/components/account/AuthBackdrop";
+import { lastProfile } from "@/lib/returning";
 
-// Split-screen sign-in pages: the form on the left, a collage of real Berille products on the right.
-export default function AuthLayout({ title, subtitle, footer, children, scene = "reader", wide = false }) {
+// Sign-in pages: a photo behind, the form card in the centre, the Berille logo top left.
+export default function AuthLayout({ title, subtitle, footer, children, scene, wide = false }) {
   return (
-    <div className="min-h-screen grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] bg-[#FAF7F2] font-body">
-      <div className="flex flex-col px-6 sm:px-12 lg:px-16 py-8">
-        <Link to="/" className="inline-flex items-center gap-2 self-start" aria-label="Berille home">
-          <img src="/berille-logo-navy-sm.png" alt="Berille" className="h-11 w-auto" />
+    <div className="relative min-h-screen font-body">
+      <AuthBackdrop scene={scene || lastProfile() || "login"} />
+      <div className="relative min-h-screen flex flex-col">
+        <Link to="/" className="absolute z-10 top-5 left-5 lg:top-8 lg:left-8" aria-label="Berille home">
+          <img src="/berille-logo-white-sm.png" alt="Berille" className="h-10 lg:h-12 w-auto" />
         </Link>
-        <div className={`flex-1 flex flex-col justify-center w-full mx-auto py-10 ${wide ? "max-w-[620px]" : "max-w-[420px]"}`}>
-          <h1 className="font-heading text-4xl sm:text-5xl font-semibold text-primary leading-[1.05]">{title}</h1>
-          {subtitle && <p className="mt-3 text-[15px] text-foreground/70">{subtitle}</p>}
-          <div className="mt-8">{children}</div>
-          {footer && <p className="mt-8 text-sm text-foreground/70">{footer}</p>}
+        <div className="flex-1 flex items-start lg:items-center justify-center px-4 pb-8 pt-[30vh] lg:py-10">
+          <div className={`w-full rounded-3xl bg-[#FDFBF7] p-6 sm:p-9 shadow-[0_40px_100px_-30px_rgba(0,10,30,0.75)] ${wide ? "max-w-[560px]" : "max-w-[440px]"}`}>
+            <h1 className="font-heading text-[2rem] sm:text-4xl font-semibold text-primary leading-[1.05]">{title}</h1>
+            {subtitle && <div className="mt-2 text-[15px] text-foreground/70">{subtitle}</div>}
+            <div className="mt-6">{children}</div>
+            {footer && <p className="mt-6 text-sm text-foreground/70">{footer}</p>}
+          </div>
         </div>
-        <p className="text-[11px] text-foreground/45">© {new Date().getFullYear()} Berille Publishers · Nairobi</p>
-      </div>
-      <div className="relative hidden lg:block">
-        <BrandArt scene={scene} className="!sticky top-0 !h-screen" />
       </div>
     </div>
   );

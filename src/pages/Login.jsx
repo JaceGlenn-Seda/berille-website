@@ -43,7 +43,6 @@ export default function Login() {
     <AuthLayout
       title="Welcome back"
       subtitle="Log in to your Berille account"
-      scene="author"
       footer={
         <>
           Don't have an account?{" "}
@@ -71,7 +70,7 @@ export default function Login() {
           <div className="w-full border-t border-border" />
         </div>
         <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-[#FAF7F2] px-3 text-muted-foreground">or</span>
+          <span className="bg-[#FDFBF7] px-3 text-muted-foreground">or</span>
         </div>
       </div>
       </>)}

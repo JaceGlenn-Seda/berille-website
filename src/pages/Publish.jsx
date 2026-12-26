@@ -1,3 +1,4 @@
+import BookVideo from "@/components/publish/BookVideo";
 import StockPhoto from "@/components/StockPhoto";
 import { Ruler, FileText, Palette } from "lucide-react";
 import PublishWizard from "@/components/publish/PublishWizard";
@@ -12,11 +13,9 @@ export default function Publish() {
   const { isAuthenticated } = useAuth();
   return (
     <div>
-      <section className="relative h-[42vh] min-h-[320px] grid place-items-center text-center text-white overflow-hidden bg-primary">
-        <video className="absolute inset-0 w-full h-full object-cover motion-reduce:hidden" src="/video/make-a-book.mp4" poster="/video/make-a-book.jpg" autoPlay muted loop playsInline aria-hidden="true" />
-        <img src="/video/make-a-book.jpg" alt="" className="absolute inset-0 w-full h-full object-cover hidden motion-reduce:block" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#001a33]/55 via-[#003366]/40 to-[#001a33]/75" />
-        <h1 className="relative text-6xl lg:text-8xl font-semibold">Make a Book</h1>
+      <section className="relative h-[52vh] min-h-[360px] lg:h-[42vh] lg:min-h-[340px] flex items-end lg:items-center justify-center pb-10 lg:pb-0 text-center text-white overflow-hidden bg-primary">
+        <BookVideo />
+        <h1 className="relative text-5xl sm:text-6xl lg:text-8xl font-semibold [text-shadow:0_4px_30px_rgba(0,20,50,0.55)]">Make a Book</h1>
       </section>
       <section className="mx-auto max-w-[1100px] px-5 py-20 grid md:grid-cols-3 gap-8">
         {[[Ruler, "Choose Size & Binding", "Pick the format that fits your story."], [FileText, "Create Interior PDF", "Upload your manuscript as PDF or Word."], [Palette, "Design Your Cover", "Upload yours or let Berille design it."]].map(([I, t, d], n) => (

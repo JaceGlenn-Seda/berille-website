@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Mail, MessageCircle, CheckCircle2, Layers } from "lucide-react";
 import { base44 } from "@/api/base44Client";
@@ -7,31 +6,19 @@ import { byCategory, itemsOf, quoteTotals, rateFor } from "@/lib/printRates";
 import { kes, WHATSAPP } from "@/lib/brand";
 import { Tile, Group, Accordion } from "@/components/pricing/CalcUI";
 
-const NAVY = "#003366";
-const GOLD = "#C5A059";
-
-// Banner render (no good free photo of a Berille-style roll-up, so we draw one).
-function BannerArt() {
-  return (
-    <div className="absolute inset-0" style={{ background: "linear-gradient(160deg,#eef1f7,#dde3ee)" }}>
-      <div className="absolute shadow-lg flex flex-col items-center justify-center rounded-[2px]"
-        style={{ left: "36%", right: "36%", top: "10%", bottom: "18%", background: NAVY, gap: "7%" }}>
-        <div style={{ width: "46%", height: 3, background: GOLD }} />
-        <div style={{ width: "62%", height: 3, background: "rgba(255,255,255,.75)" }} />
-        <div style={{ width: "40%", height: 3, background: "rgba(255,255,255,.45)" }} />
-      </div>
-      <div className="absolute" style={{ left: "calc(50% - 1px)", bottom: "7%", width: 2, height: "11%", background: "#8a8f99" }} />
-      <div className="absolute rounded" style={{ left: "40%", right: "40%", bottom: "6%", height: 3, background: "#8a8f99" }} />
-    </div>
-  );
-}
+// Banner pictures: 3D product renders carrying Berille's own artwork and studio photos (public/banners).
+const BANNER_IMG = {
+  "PVC 1.07": "pvc-107", "PVC 1.27": "pvc-127", "PVC 1.6": "pvc-160", "PVC 3.2": "pvc-320",
+  "Backlit 1.3": "backlit-13", "Backlit 2.6": "backlit-26", Satin: "satin",
+};
+const bannerImg = (item) => `/banners/${BANNER_IMG[item] || "pvc-107"}.webp`;
 
 const u = (id) => `https://images.unsplash.com/${id}?w=640&h=420&q=70&auto=format&fit=crop`;
 // Photos from Unsplash (Unsplash License): Alexander Grey (paper), Jon Tyson (stickers).
 export const PRINT_TYPES = [
   { id: "paper", label: "Paper Printing", service: "Paper printing", unit: "sheet", photo: u("photo-1562240020-ce31ccb0fa7d") },
   { id: "stickers", label: "Stickers", service: "Stickers", unit: "piece", photo: u("photo-1621252756235-7f37e5e5125e") },
-  { id: "banners", label: "Banners", service: "Banners", unit: "piece", Art: BannerArt },
+  { id: "banners", label: "Banners", service: "Banners", unit: "piece", photo: "/banners/banners.webp" },
 ];
 
 const priceOf = (r) => (r && typeof r.price_kes === "number" ? r.price_kes : null);
@@ -72,15 +59,9 @@ function StickerThumb({ item }) {
     </Frame>
   );
 }
-function BannerThumb({ item }) {
-  const backlit = /backlit/i.test(item), satin = /satin/i.test(item);
-  const bg = backlit ? "radial-gradient(circle at 50% 40%,#fff7d6,#f3d98b 40%,#003366 100%)" : satin ? "linear-gradient(135deg,#f7f1e6,#e9dcc6 50%,#f7f1e6)" : `linear-gradient(135deg,#0b3c6e,${NAVY} 60%,#002446)`;
-  return (
-    <Frame>
-      <div className="absolute rounded-[2px] shadow-md" style={{ left: "34%", right: "34%", top: "12%", bottom: "16%", background: bg }} />
-    </Frame>
-  );
-}
+const BannerThumb = ({ item }) => (
+  <img src={bannerImg(item)} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+);
 const FOIL = (name) => {
   const n = name.toLowerCase();
   if (/laser|wavy|quicksand/.test(n)) return "linear-gradient(120deg,#ffd6e8,#c9f0ff,#fff5b8,#d9c9ff,#c9ffd8)";
@@ -171,8 +152,7 @@ export default function PrintBuilder({ type }) {
           </div>
         </div>
 
-        <Group title={service === "Paper printing" ? "Paper" : service === "Stickers" ? "Sticker Finish" : "Banner Material"}
-          more={["See the full price list", "/print-prices"]}>
+        <Group title={service === "Paper printing" ? "Paper" : service === "Stickers" ? "Sticker Finish" : "Banner Material"}>
           <div className="flex flex-wrap gap-3">
             {items.map((it) => {
               const p = priceOf(service === "Paper printing" ? rateFor(rows, service, it, sides) : rateFor(rows, service, it));
@@ -254,7 +234,7 @@ export default function PrintBuilder({ type }) {
       {/* Summary */}
       <aside className="lg:sticky lg:top-24 rounded-3xl bg-secondary/60 p-4">
         <div className="relative h-64 rounded-2xl overflow-hidden" style={{ background: "linear-gradient(160deg,#e9edf6,#d6deec)" }}>
-          {type.Art ? <type.Art /> : <img src={type.photo} alt={type.label} className="absolute inset-0 w-full h-full object-cover" />}
+          <img src={service === "Banners" && item ? bannerImg(item) : type.photo} alt={service === "Banners" ? `Example of a ${item} banner` : type.label} className="absolute inset-0 w-full h-full object-cover" />
           {foil && <div className="absolute bottom-3 left-3 h-7 px-3 rounded-full text-[11px] font-medium grid place-items-center text-primary shadow" style={{ background: FOIL(foil) }}>{foil} foil</div>}
           {lamination && <div className="absolute bottom-3 right-3 h-7 px-3 rounded-full bg-white/90 text-[11px] font-medium grid place-items-center text-primary shadow">{lamination} film</div>}
         </div>
@@ -299,7 +279,7 @@ export default function PrintBuilder({ type }) {
             </a>
           </div>
         )}
-        <p className="mt-4 px-1 text-[11px] text-muted-foreground">Prices in KES. Our team confirms the final quote. <Link to="/print-prices" className="underline">Full price list</Link></p>
+        <p className="mt-4 px-1 text-[11px] text-muted-foreground">Prices in KES. Our team confirms the final quote.</p>
       </aside>
     </section>
   );

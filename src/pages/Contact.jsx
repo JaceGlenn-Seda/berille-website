@@ -15,11 +15,14 @@ export default function Contact() {
 
   return (
     <div className="pb-24">
-      <section className="bg-primary text-primary-foreground">
-        <div className="mx-auto max-w-[1100px] px-5 lg:px-10 py-20 lg:py-24">
+      <section className="relative overflow-hidden bg-primary text-primary-foreground">
+        <img src="/merch/notebook-3.webp" alt="" aria-hidden="true" className="absolute inset-y-0 right-0 h-full w-full lg:w-[56%] object-cover object-[50%_48%] opacity-25 lg:opacity-100" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 lg:from-[44%] lg:via-primary/70 lg:via-[58%] to-primary/10" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-accent" />
+        <div className="relative mx-auto max-w-[1100px] px-5 lg:px-10 py-20 lg:py-24">
           <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent mb-4">Contact</div>
           <h1 className="text-5xl lg:text-7xl font-semibold leading-[0.95]">Talk to Berille</h1>
-          <p className="mt-5 max-w-xl text-white/80">Publishing, printing, branding or a manuscript you'd like us to read — reach the team in Nairobi.</p>
+          <p className="mt-5 max-w-xl text-white/80">Publishing, printing, merchandise or a manuscript you'd like us to read: reach the team in Nairobi.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={WHATSAPP} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#25D366] text-white text-sm font-medium hover:bg-[#1ebe5b]"><WhatsAppIcon variant="white" className="w-5 h-5" />Chat on WhatsApp</a>
             <a href={`mailto:${EMAIL}`} className="px-7 py-3.5 rounded-full border border-white/60 text-sm font-medium">Email us</a>

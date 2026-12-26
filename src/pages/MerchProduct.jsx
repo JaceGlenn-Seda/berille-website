@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ChevronRight, Minus, Plus, MessageCircle, Store, Truck, Gift, ChevronDown } from "lucide-react";
+import { ChevronRight, Minus, Plus, Store, Truck, Mail, ChevronDown } from "lucide-react";
 import { MERCH, merchById } from "@/lib/merch";
-import { kes, PHONE_PRIMARY } from "@/lib/brand";
+import { kes } from "@/lib/brand";
+import MerchInterest from "@/components/store/MerchInterest";
 
 // Single product page for a merch item, in the same editorial style as /merch.
-const wa = (text) => `https://wa.me/${PHONE_PRIMARY.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 const Kicker = ({ children }) => <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-foreground/55">{children}</div>;
 
 function Fold({ title, children, open: initial = false }) {
@@ -37,7 +37,6 @@ export default function MerchProduct() {
   }
 
   const related = [...MERCH.filter((m) => m.kind === item.kind && m.id !== item.id), ...MERCH.filter((m) => m.kind !== item.kind)].slice(0, 4);
-  const orderText = `Hello Berille, I'd like to order ${qty} × Berille ${item.name}. Please share the price and availability.`;
 
   return (
     <div className="bg-white font-body pb-24">
@@ -80,17 +79,10 @@ export default function MerchProduct() {
             </div>
           </div>
 
-          <div className="mt-6 grid gap-3 max-w-md">
-            <a href={wa(orderText)} target="_blank" rel="noreferrer" className="h-14 bg-primary text-white text-[12px] font-medium uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 hover:bg-primary/90">
-              <MessageCircle className="w-4 h-4" /> Order on WhatsApp
-            </a>
-            <a href={wa(`Hello Berille, I'd like a bulk quote for Berille ${item.name}s for our church, team or event.`)} target="_blank" rel="noreferrer" className="h-14 border border-primary text-primary text-[12px] font-medium uppercase tracking-[0.2em] inline-flex items-center justify-center hover:bg-[#f4f2ee]">
-              Ask for a bulk quote
-            </a>
-          </div>
+          <MerchInterest key={item.id} item={item} qty={qty} />
 
           <div className="mt-8 grid grid-cols-3 gap-3 max-w-md text-center">
-            {[[Store, "Collect in Nairobi"], [Truck, "Delivery available"], [Gift, "Gift & bulk orders"]].map(([I, t]) => (
+            {[[Store, "Collect in Nairobi"], [Truck, "Delivery available"], [Mail, "Price by email"]].map(([I, t]) => (
               <div key={t} className="bg-[#f4f2ee] px-2 py-4"><I className="w-5 h-5 mx-auto text-primary" /><div className="mt-2 text-[11px] uppercase tracking-[0.12em] text-foreground/70">{t}</div></div>
             ))}
           </div>
@@ -100,7 +92,6 @@ export default function MerchProduct() {
               <ul className="space-y-1.5">{item.details.map((d) => <li key={d} className="flex gap-2"><span className="text-accent">•</span>{d}</li>)}</ul>
             </Fold>
             <Fold title="Collection & delivery">Collect from our shop at Speed Printers Building, 10 Kirinyaga Road, Nairobi, or ask us to deliver. We confirm the delivery fee with you when you order.</Fold>
-            <Fold title="Bulk & custom orders">Kitting out a church, school, team or event? Message us with the quantity you need and we'll send you a tailored quote.</Fold>
           </div>
         </div>
       </section>

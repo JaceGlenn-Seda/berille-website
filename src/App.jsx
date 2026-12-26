@@ -19,7 +19,6 @@ import BookPage from '@/pages/BookPage';
 import Pricing from '@/pages/Pricing';
 import Publish from '@/pages/Publish';
 import Cart from '@/pages/Cart';
-import PrintPrices from '@/pages/PrintPrices';
 import IsbnRegistration from '@/pages/IsbnRegistration';
 import Contact from '@/pages/Contact';
 import Reader from '@/pages/Reader';
@@ -60,7 +59,7 @@ const AuthenticatedApp = () => {
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/publish" element={<Publish />} />
         <Route path="/cart" element={<Cart />} />
-        <Route path="/print-prices" element={<PrintPrices />} />
+        <Route path="/print-prices" element={<Navigate to="/pricing" replace />} />
         <Route path="/isbn-registration" element={<IsbnRegistration />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/merch" element={<Merch />} />

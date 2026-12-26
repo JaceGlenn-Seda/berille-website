@@ -186,3 +186,28 @@ export function subscriberOfficeEmail(email) {
     <p style="margin:0;">Someone signed up from the website footer. Add them to the newsletter list.</p>`;
   return layout({ preheader: `New subscriber: ${email}`, title: "New subscriber", body });
 }
+
+export function merchInterestCustomerEmail(r) {
+  const body = `
+    ${heading("Your request", `Thank you, ${esc(r.name.split(" ")[0])}`)}
+    <p style="margin:0 0 16px;">We've saved your interest in the <strong style="color:${NAVY};">Berille ${esc(r.item)}</strong>.</p>
+    ${rows([["Item", `Berille ${esc(r.item)}`], ["Quantity", r.quantity.toLocaleString("en-KE")], ...(r.note ? [["Size, colour or note", esc(r.note)]] : [])])}
+    <p style="margin:20px 0 22px;">Our team will email you the price and availability. We'll also let you know when you can order and pay on our website.</p>
+    ${button(`${SITE}/merch`, "Keep browsing")}`;
+  return layout({ preheader: `We'll email you the price of the Berille ${r.item}`, title: "Your Berille merch request", body });
+}
+
+export function merchInterestOfficeEmail(r) {
+  const body = `
+    ${heading("New merch request", `Berille ${esc(r.item)} &times; ${r.quantity.toLocaleString("en-KE")}`)}
+    ${rows([
+      ["Name", esc(r.name)],
+      ["Email", `<a href="mailto:${esc(r.email)}" style="color:${NAVY};">${esc(r.email)}</a>`],
+      ["Phone", r.phone ? `<a href="tel:${esc(r.phone)}" style="color:${NAVY};">${esc(r.phone)}</a>` : "Not given"],
+      ["Item", `Berille ${esc(r.item)}`],
+      ["Quantity", r.quantity.toLocaleString("en-KE")],
+      ["Size, colour or note", r.note ? esc(r.note) : "None"],
+    ])}
+    <p style="margin:20px 0 0;">Reply to this email with the price and availability. Your reply goes straight to ${esc(r.name.split(" ")[0])}.</p>`;
+  return layout({ preheader: `${r.name} wants the price of a Berille ${r.item}`, title: "New merch request", body });
+}

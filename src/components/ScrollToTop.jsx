@@ -24,7 +24,7 @@ export default function ScrollToTop() {
       let tries = 0, timer;
       const go = () => {
         const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (el) el.scrollIntoView({ behavior: pathname.startsWith("/merch") ? "auto" : "smooth", block: "start" });
         else if (tries++ < 30) timer = window.setTimeout(go, 100);
       };
       timer = window.setTimeout(go, 50);

@@ -2,6 +2,7 @@ import { CATEGORIES } from "@/lib/brand";
 
 const catItems = CATEGORIES.map((c) => ({ label: c, to: `/bookstore?cat=${encodeURIComponent(c)}` }));
 
+// A menu entry is either a dropdown (groups) or a plain link (to).
 export const NAV = [
   {
     label: "Bookstore",
@@ -22,41 +23,11 @@ export const NAV = [
   {
     label: "Publish",
     groups: [
-      {
-        title: "Get published",
-        items: [
-          { label: "Start a submission", to: "/publish", desc: "Upload your manuscript" },
-          { label: "How publishing works", to: "/#services" },
-          { label: "Print & pricing", to: "/pricing" },
-        ],
-      },
-      {
-        title: "Support",
-        items: [
-          { label: "ISBN registration", to: "/isbn-registration" },
-          { label: "Print price list", to: "/print-prices" },
-          { label: "Talk to us", to: "/contact" },
-        ],
-      },
+      { title: "Get published", items: [{ label: "Start a submission", to: "/publish", desc: "Upload your manuscript" }] },
+      { title: "Support", items: [{ label: "ISBN registration", to: "/isbn-registration" }] },
     ],
   },
-  {
-    label: "Pricing",
-    groups: [
-      {
-        title: "Pricing calculator",
-        items: [
-          { label: "Paper printing", to: "/pricing?product=paper" },
-          { label: "Stickers", to: "/pricing?product=stickers" },
-          { label: "Banners", to: "/pricing?product=banners" },
-        ],
-      },
-      {
-        title: "Print services",
-        items: [{ label: "Print price list", to: "/print-prices" }],
-      },
-    ],
-  },
+  { label: "Pricing", to: "/pricing" },
   {
     label: "Company",
     groups: [
@@ -73,21 +44,7 @@ export const NAV = [
       },
     ],
   },
-  {
-    label: "Merch",
-    groups: [
-      {
-        title: "Shop the collection",
-        items: [
-          { label: "All merch", to: "/merch#shop" },
-          { label: "Apparel", to: "/merch?cat=Apparel#shop", desc: "Hoodies and polo shirts" },
-          { label: "Bags", to: "/merch?cat=Bags#shop", desc: "Backpacks, totes and gift bags" },
-          { label: "Accessories", to: "/merch?cat=Accessories#shop", desc: "Umbrellas and bottles" },
-          { label: "Stationery", to: "/merch?cat=Stationery#shop", desc: "Notebooks, pens and bookmarks" },
-        ],
-      },
-    ],
-  },
+  { label: "Merch", to: "/merch" },
 ];
 
 export const READ_LINK = { label: "Read Online", to: "/read/salt-and-sunrise" };

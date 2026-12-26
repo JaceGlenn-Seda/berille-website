@@ -11,7 +11,7 @@ import {
 import { useToast } from "@/components/ui/use-toast";
 
 const GROUPS = [
-  ["Publish", [["Make a book", "/publish"], ["Print pricing calculator", "/pricing"], ["Print price list", "/print-prices"], ["ISBN registration", "/isbn-registration"], ["Author dashboard (coming soon)", "/account"]]],
+  ["Publish", [["Make a book", "/publish"], ["Print pricing calculator", "/pricing"], ["ISBN registration", "/isbn-registration"], ["Author dashboard (coming soon)", "/account"]]],
   ["Read & Shop", [["Bookstore", "/bookstore"], ["Read online", "/read/salt-and-sunrise"], ["Merchandise", "/merch"], ["Cart", "/cart"]]],
   ["Berille", [["About", "/#about"], ["Services", "/#services"], ["Testimonials", "/#testimonials"], ["FAQ", "/#faq"], ["Contact", "/contact"]]],
 ];
@@ -43,7 +43,10 @@ export default function Footer() {
 
   return (
     <footer className="bg-background px-3 pb-3 sm:px-5 sm:pb-5">
-      <div className="mx-auto max-w-[1400px] rounded-[28px] bg-primary text-primary-foreground px-6 sm:px-10 lg:px-14 pt-14 pb-8">
+      <div className="relative isolate overflow-hidden mx-auto max-w-[1400px] rounded-[28px] bg-primary text-primary-foreground px-6 sm:px-10 lg:px-14 pt-14 pb-8">
+        {/* Open Berille notebook, tinted into the navy */}
+        <img src="/merch/notebook-2.webp" alt="" aria-hidden="true" loading="lazy" className="absolute -z-10 inset-y-0 right-0 h-full w-full lg:w-[68%] object-cover object-[50%_35%] opacity-50 mix-blend-luminosity" style={{ WebkitMaskImage: "linear-gradient(90deg, transparent, #000 55%)", maskImage: "linear-gradient(90deg, transparent, #000 55%)" }} />
+        <div aria-hidden="true" className="absolute -z-10 inset-0 bg-gradient-to-r from-primary via-primary/80 to-primary/45" />
 
         {/* Top: brand + newsletter */}
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">

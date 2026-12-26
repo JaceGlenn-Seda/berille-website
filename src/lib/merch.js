@@ -1,6 +1,6 @@
 // Berille merchandise. Photos: Berille's own product shoot (public/merch).
 // Prices are not set yet: price stays null until Berille confirms them, and the pages show "Ask for price".
-// "details" only lists what can be seen in the photos; anything else is confirmed by the team on WhatsApp.
+// "details" only lists what can be seen in the photos; anything else is confirmed by the team by email.
 const p = (id, nums) => nums.map((n) => `/merch/${id}-${n}.webp`);
 
 export const MERCH_CATEGORIES = [
@@ -37,7 +37,7 @@ export const MERCH = [
     details: ["Royal blue cover with engraved cork panel", "Lined pages, ribbon marker and elastic closure", "Also available with a printed crest cover"] },
   { id: "pen", name: "Pens", kind: "Stationery", price: null, images: p("pen", [1, 2]),
     blurb: "Soft white pens with a brushed metal clip and tip, printed with the Berille crest. A small companion for every notebook.",
-    details: ["White body with brushed metal clip and tip", "Printed navy Berille crest and wordmark", "Great for events, gifts and bulk orders"] },
+    details: ["White body with brushed metal clip and tip", "Printed navy Berille crest and wordmark", "Great for events and gifts"] },
   { id: "bookmark", name: "Bookmarks", kind: "Stationery", price: null, images: p("bookmark", [1, 2, 3]),
     blurb: "Printed Berille bookmarks with illustrated designs. A small companion for every book you read.",
     details: ["Printed card bookmarks", "Illustrated Berille designs", "Perfect to gift with a book"] },

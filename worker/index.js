@@ -3,9 +3,10 @@ import { onRequestPost as submitQuoteRequest } from "../server/submitQuoteReques
 import { onRequestPost as submitIsbnRequest } from "../server/submitIsbnRequest.js";
 import { onRequestPost as notifySubmission } from "../server/notifySubmission.js";
 import { onRequestPost as subscribe } from "../server/subscribe.js";
+import { onRequestPost as merchInterest } from "../server/merchInterest.js";
 import { json } from "../server/common.js";
 
-const routes = { submitQuoteRequest, submitIsbnRequest, notifySubmission, subscribe };
+const routes = { submitQuoteRequest, submitIsbnRequest, notifySubmission, subscribe, merchInterest };
 
 export default {
   async fetch(request, env, ctx) {

@@ -6,7 +6,9 @@ export default function HeaderMobileNav({ onClose }) {
   const [active, setActive] = useState(null);
   return (
     <div className="xl:hidden bg-background text-foreground px-5 py-4 max-h-[75vh] overflow-y-auto shadow-xl">
-      {NAV.map((m) => (
+      {NAV.map((m) => m.to ? (
+        <a key={m.label} href={m.to} onClick={onClose} className="block py-3 border-b border-border/60 font-body text-[15px] font-medium text-primary">{m.label}</a>
+      ) : (
         <div key={m.label} className="border-b border-border/60">
           <button
             onClick={() => setActive(active === m.label ? null : m.label)}

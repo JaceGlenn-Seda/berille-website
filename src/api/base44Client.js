@@ -108,7 +108,7 @@ const auth = {
     if (error) throw error;
   },
 
-  // Profile picture: cropped to a square and shrunk to 400px in the browser, then saved in the
+  // Profile picture: cropped to a 400px square in the photo editor, then saved in the
   // public "avatars" folder under the person's own id. Pass null to remove it.
   async setAvatar(file) {
     if (!supabase) throw notConfigured();
@@ -117,12 +117,7 @@ const auth = {
     const { data: old } = await supabase.storage.from("avatars").list(user.id);
     if (old?.length) await supabase.storage.from("avatars").remove(old.map((o) => `${user.id}/${o.name}`));
     if (!file) { await this.updateProfile({ avatar_url: null }); return null; }
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("Please choose a JPG, PNG or WebP picture.");
-    const img = await createImageBitmap(file);
-    const s = Math.min(img.width, img.height), c = document.createElement("canvas");
-    c.width = c.height = 400;
-    c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 400, 400);
-    const blob = await new Promise((ok) => c.toBlob(ok, "image/webp", 0.85));
+    const blob = file; // already cropped to a 400px square by the photo editor
     const path = `${user.id}/avatar-${Date.now()}.webp`;
     const { error } = await supabase.storage.from("avatars").upload(path, blob, { contentType: "image/webp", upsert: true });
     if (error) throw error;
@@ -144,6 +139,9 @@ const auth = {
   async register({ email, password, account_type, full_name }) {
     if (!supabase) throw notConfigured();
     const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: origin() + "/welcome", data: { account_type, full_name } } });
+    // Supabase hides whether an email is taken: it answers with a user that has no sign-in methods.
+    const taken = (error && /already (registered|exists)/i.test(error.message)) || (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0);
+    if (taken) { const e = new Error("You already have a Berille account with this email."); e.code = "account_exists"; throw e; }
     if (error) throw error;
     return data;
   },

@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BookOpen, Package, PenLine, Printer, UserRound, LayoutDashboard, LogOut, ArrowRight, Loader2, Check, Camera } from "lucide-react";
 import Avatar from "@/components/account/Avatar";
+import PhotoEditor from "@/components/account/PhotoEditor";
 import { supabase } from "@/api/supabaseClient";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -120,29 +121,10 @@ function PrintQuotes() {
   );
 }
 
-// Click the picture to choose a new one. Shared by the banner and the Profile tab.
-function PhotoPicker({ user, onSaved, className, children }) {
-  const input = useRef(null);
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
-  const pick = async (file) => {
-    if (!file) return;
-    setBusy(true); setErr("");
-    try { await base44.auth.setAvatar(file); onSaved(); } catch (e) { setErr(e.message || "That picture didn't upload. Please try another."); }
-    setBusy(false);
-  };
-  return (
-    <>
-      <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
-      {children({ open: () => input.current?.click(), busy })}
-      {err && <p role="alert" className={className}>{err}</p>}
-    </>
-  );
-}
-
 function Profile({ user, onSaved }) {
   const [f, setF] = useState({ full_name: user.full_name || "", phone: user.phone || "", county: user.county || "", town: user.town || "", account_type: user.account_type || "reader", marketing_ok: user.marketing_ok !== false });
   const [state, setState] = useState("");
+  const [editor, setEditor] = useState("");
   const field = "w-full h-12 rounded-lg border border-[#e2dccf] bg-white px-4 text-[15px] outline-none focus:border-primary";
   const save = async (e) => {
     e.preventDefault(); setState("saving");
@@ -152,18 +134,15 @@ function Profile({ user, onSaved }) {
   return (
     <form onSubmit={save} className="bg-white border border-[#ece6da] p-6 lg:p-8 grid sm:grid-cols-2 gap-4 max-w-3xl">
       <div className="sm:col-span-2 flex flex-wrap items-center gap-5 pb-5 mb-1 border-b border-[#efe9dc]">
-        <Avatar user={user} className="w-20 h-20 text-4xl" />
+        <button type="button" onClick={() => setEditor("view")} aria-label="View profile photo"><Avatar user={user} className="w-20 h-20 text-4xl" /></button>
         <div>
-          <div className="text-sm font-medium">Profile picture</div>
-          <PhotoPicker user={user} onSaved={onSaved} className="mt-2 text-sm text-destructive">
-            {({ open, busy }) => (
-              <div className="mt-2 flex flex-wrap gap-2">
-                <button type="button" onClick={open} disabled={busy} className="h-10 px-5 rounded-full bg-primary text-white text-sm font-medium inline-flex items-center gap-2">{busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}{user.avatar_url ? "Change picture" : "Add a picture"}</button>
-                {user.avatar_url && <button type="button" disabled={busy} onClick={async () => { await base44.auth.setAvatar(null); onSaved(); }} className="h-10 px-5 rounded-full border border-[#d9d2c3] text-sm font-medium">Remove</button>}
-              </div>
-            )}
-          </PhotoPicker>
-          <p className="mt-2 text-xs text-foreground/50">JPG, PNG or WebP. We crop it to a square.</p>
+          <div className="text-sm font-medium">Profile photo</div>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" onClick={() => setEditor("pick")} className="h-10 px-5 rounded-full bg-primary text-white text-sm font-medium inline-flex items-center gap-2"><Camera className="w-4 h-4" />{user.avatar_url ? "Change photo" : "Add a photo"}</button>
+            {user.avatar_url && <button type="button" onClick={() => setEditor("view")} className="h-10 px-5 rounded-full border border-[#d9d2c3] text-sm font-medium">Edit or delete</button>}
+          </div>
+          <PhotoEditor user={user} open={!!editor} startWithPicker={editor === "pick"} onClose={() => setEditor("")} onSaved={onSaved} />
+          <p className="mt-2 text-xs text-foreground/50">JPG, PNG or WebP. You can move, zoom and turn it before saving.</p>
         </div>
       </div>
       <label className="text-sm">Full name<input className={`${field} mt-1`} value={f.full_name} onChange={(e) => set("full_name", e.target.value)} /></label>
@@ -186,6 +165,7 @@ export default function Account() {
   const { user, isAuthenticated, isLoadingAuth, logout, checkUserAuth } = useAuth();
   const [params, setParams] = useSearchParams();
   const qc = useQueryClient();
+  const [bannerEditor, setBannerEditor] = useState(false);
   const t = accountType(user?.account_type);
   const tab = TABS.some((x) => x.id === params.get("tab")) ? params.get("tab") : FIRST[user?.account_type] || "library";
   useEffect(() => { if (user) base44.auth.updateProfile({ last_seen_at: new Date().toISOString() }).catch(() => {}); }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -202,14 +182,11 @@ export default function Account() {
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#001f3f]/60 lg:bg-[#001f3f]/50" />
         <div className="mx-auto max-w-[1200px] px-5 lg:px-10 pt-14 pb-10 lg:pt-20 lg:pb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="flex items-center gap-5">
-            <PhotoPicker user={user} onSaved={refresh} className="absolute mt-28 text-sm text-red-200">
-              {({ open, busy }) => (
-                <button type="button" onClick={open} aria-label="Change profile picture" className="group relative shrink-0 rounded-full ring-4 ring-white/20">
-                  <Avatar user={user} className="w-20 h-20 lg:w-24 lg:h-24 text-4xl" />
-                  <span className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full bg-white text-primary grid place-items-center shadow-md group-hover:scale-110 transition-transform">{busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}</span>
-                </button>
-              )}
-            </PhotoPicker>
+            <button type="button" onClick={() => setBannerEditor(true)} aria-label="Profile photo" className="group relative shrink-0 rounded-full ring-4 ring-white/20">
+              <Avatar user={user} className="w-20 h-20 lg:w-24 lg:h-24 text-4xl" />
+              <span className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full bg-white text-primary grid place-items-center shadow-md group-hover:scale-110 transition-transform"><Camera className="w-4 h-4" /></span>
+            </button>
+            <PhotoEditor user={user} open={bannerEditor} onClose={() => setBannerEditor(false)} onSaved={refresh} />
             <div>
               <div className="text-[11px] uppercase tracking-[0.25em] text-accent">{t ? `${t.label} account` : "Berille account"}</div>
               <h1 className="mt-1 font-heading text-4xl lg:text-5xl font-semibold">Hello, {first}</h1>

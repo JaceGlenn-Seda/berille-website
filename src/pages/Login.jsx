@@ -13,7 +13,7 @@ import { safeReturnTo } from "@/lib/authReturnTo";
 const GOOGLE_LOGIN = import.meta.env.VITE_GOOGLE_LOGIN === "true";
 
 export default function Login() {
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(() => new URLSearchParams(window.location.search).get("email") || "");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -29,7 +29,9 @@ export default function Login() {
       await base44.auth.loginViaEmailPassword(email, password);
       window.location.href = returnTo;
     } catch (err) {
-      setError(err.message || "Invalid email or password");
+      setError(/invalid login credentials/i.test(err.message || "")
+        ? "That email and password don't match. If you joined with Google, use Continue with Google."
+        : err.message || "Invalid email or password");
     } finally {
       setLoading(false);
     }

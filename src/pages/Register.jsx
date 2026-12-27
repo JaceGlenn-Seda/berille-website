@@ -43,7 +43,8 @@ export default function Register() {
       try { if (type) localStorage.setItem("berille_signup_type", type); } catch {}
       setStep("otp");
     } catch (err) {
-      setError(err.message || "Registration failed");
+      if (err.code === "account_exists") setStep("exists");
+      else setError(err.message || "Registration failed");
     } finally { setLoading(false); }
   };
 
@@ -70,6 +71,20 @@ export default function Register() {
   };
 
   const err = error && <div className="mb-4 p-3 rounded-none bg-destructive/10 text-destructive text-sm">{error}</div>;
+
+  if (step === "exists") {
+    const toLogin = `/login?email=${encodeURIComponent(email)}${returnTo !== "/" ? "&returnTo=" + encodeURIComponent(returnTo) : ""}`;
+    return (
+      <AuthLayout title="Welcome back" subtitle={`You already have a Berille account with ${email}.`} scene="login"
+        footer={<>Not your email? <button onClick={() => setStep("details")} className="text-primary font-medium underline underline-offset-4">Use another one</button></>}>
+        <div className="space-y-3">
+          <Link to={toLogin} className="w-full h-12 rounded-none bg-primary text-white font-medium inline-flex items-center justify-center hover:bg-primary/90">Log in instead</Link>
+          {GOOGLE_LOGIN && <button type="button" onClick={google} className="w-full h-12 rounded-none border border-[#d9d2c3] bg-white text-[15px] font-medium inline-flex items-center justify-center gap-2 hover:bg-[#f4f1ea]"><GoogleIcon className="w-5 h-5" />Continue with Google</button>}
+          <Link to={`/forgot-password?email=${encodeURIComponent(email)}`} className="block text-center text-sm text-primary underline underline-offset-4 pt-2">Forgot your password?</Link>
+        </div>
+      </AuthLayout>
+    );
+  }
 
   if (step === "otp") {
     return (

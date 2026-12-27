@@ -19,11 +19,11 @@ export default function HomeHero() {
       </picture>
       {/* One even shade over the whole photo, so the words read. No gradient. */}
       <div className="absolute inset-0 -z-10 bg-[#001a33]/50" />
-      <div className="mx-auto max-w-6xl px-6 min-h-[calc(100svh-64px)] lg:min-h-[calc(100vh-68px)] pt-[46svh] lg:pt-[27.4vw] pb-9 lg:pb-7 flex flex-col items-center justify-end lg:justify-center">
+      <div className="mx-auto max-w-6xl px-6 min-h-[calc(100svh-64px)] lg:min-h-[max(600px,calc(100vh-68px))] py-20 flex flex-col items-center justify-center">
         <div className="text-[11px] font-medium uppercase tracking-[0.3em] text-white/85">Berille Publishers</div>
-        <h1 className="mt-3 lg:mt-2 font-heading italic font-semibold text-[#E8C47C] text-[clamp(2.7rem,5.2vw,6rem)] leading-[0.95]">Discipleship Through Literature</h1>
-        <p className="mt-4 lg:mt-3 text-[17px] xl:text-xl text-white">Read, publish and print with Berille, all from one free account. Pay with M-Pesa or card.</p>
-        <div className="mt-6 lg:mt-4 flex flex-wrap gap-3 lg:gap-4 justify-center">
+        <h1 className="mt-4 font-heading italic font-semibold text-[#E8C47C] text-[clamp(2.7rem,5.2vw,6rem)] leading-[0.95]">Discipleship Through Literature</h1>
+        <p className="mt-5 text-[17px] xl:text-xl text-white">Read, publish and print with Berille, all from one free account. Pay with M-Pesa or card.</p>
+        <div className="mt-8 flex flex-wrap gap-3 lg:gap-4 justify-center">
           <Link to={to} className="px-8 py-3.5 rounded-full bg-accent text-primary font-medium inline-flex items-center gap-2 hover:bg-[#d4b36f] transition-colors">{label} <ArrowRight className="w-4 h-4" /></Link>
           <Link to="/bookstore" className="px-8 py-3.5 rounded-full border border-white/80 text-white font-medium hover:bg-white/10 transition-colors">Browse the bookstore</Link>
         </div>

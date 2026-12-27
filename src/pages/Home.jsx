@@ -58,7 +58,7 @@ function Suite() {
       </div>
       <div className="hidden lg:block mt-16">
         <ul className="mx-auto max-w-[1180px] px-8 grid grid-cols-6 gap-3 items-end">{SERVICES.map(book)}</ul>
-        <Board />
+        <Board className="mx-auto max-w-[1220px]" />
         {detail("mx-auto mt-12 w-[1116px]")}
       </div>
       <div className="lg:hidden mt-12 space-y-10">
@@ -74,18 +74,20 @@ export default function Home() {
   return (
     <div className="bg-white">
       <HomeHero />
-      {CHAPTERS.map((c, i) => (
-        <section key={c.title} className="grid lg:grid-cols-2 items-stretch bg-white">
-          <div className={`relative h-[62vw] lg:h-[620px] overflow-hidden bg-[#e9e4d8] ${i % 2 ? "lg:order-2" : ""}`}>
-            <StockPhoto name={c.photo} sizes="(min-width:1024px) 50vw, 100vw" pos={c.pos} className="absolute inset-0 w-full h-full object-cover" />
+      <section className="mx-auto max-w-[1400px] px-5 lg:px-10 py-24 lg:py-32 space-y-20 lg:space-y-32">
+        {CHAPTERS.map((c, i) => (
+          <div key={c.title} className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+            <div className={`relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-[#e9e4d8] ${i % 2 ? "lg:order-2" : ""}`}>
+              <StockPhoto name={c.photo} sizes="(min-width:1024px) 50vw, 100vw" pos={c.pos} className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+            </div>
+            <div>
+              <h2 className="font-heading text-6xl lg:text-8xl font-semibold text-primary leading-none">{c.title}</h2>
+              <p className="mt-5 lg:mt-7 text-lg lg:text-xl leading-relaxed text-foreground/70 max-w-md">{c.text}</p>
+              <Link to={c.more[1]} className="group mt-6 inline-flex items-center gap-2 text-lg font-medium text-primary underline underline-offset-[6px] decoration-[#C5A059] decoration-2">{c.more[0]} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></Link>
+            </div>
           </div>
-          <div className="flex flex-col justify-center px-6 lg:px-[7vw] py-12 lg:py-0">
-            <h2 className="font-heading text-6xl lg:text-8xl font-semibold text-primary leading-none">{c.title}</h2>
-            <p className="mt-5 lg:mt-7 text-lg lg:text-xl leading-relaxed text-foreground/70 max-w-md">{c.text}</p>
-            <Link to={c.more[1]} className="group mt-6 self-start inline-flex items-center gap-2 text-lg font-medium text-primary underline underline-offset-[6px] decoration-[#C5A059] decoration-2">{c.more[0]} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></Link>
-          </div>
-        </section>
-      ))}
+        ))}
+      </section>
       <Suite />
       <section className="relative isolate overflow-hidden bg-[#0d0b10] text-white">
         <picture>

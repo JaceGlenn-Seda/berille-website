@@ -77,7 +77,7 @@ export default function Home() {
       <section className="mx-auto max-w-[1400px] px-5 lg:px-10 py-24 lg:py-32 space-y-20 lg:space-y-32">
         {CHAPTERS.map((c, i) => (
           <div key={c.title} className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
-            <div className={`relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-[#e9e4d8] ${i % 2 ? "lg:order-2" : ""}`}>
+            <div className={`relative aspect-[4/3] overflow-hidden bg-[#e9e4d8] ${i % 2 ? "lg:order-2" : ""}`}>
               <StockPhoto name={c.photo} sizes="(min-width:1024px) 50vw, 100vw" pos={c.pos} className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
             </div>
             <div>

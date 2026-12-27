@@ -42,15 +42,19 @@ export async function db(cfg, path, init = {}) {
 
 // Send one email through Resend. Never throws: a failed email must not lose a saved request.
 export async function sendMail(cfg, { to, subject, html, replyTo, attachments }) {
-  if (!cfg.resendKey) return { skipped: "RESEND_API_KEY not set" };
+  if (!cfg.resendKey) { console.warn(`[email] skipped "${subject}": RESEND_API_KEY not set`); return { skipped: "RESEND_API_KEY not set" }; }
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${cfg.resendKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: cfg.from, to: [to], subject, html, reply_to: replyTo || cfg.office, ...(attachments?.length ? { attachments } : {}) }),
     });
-    return res.ok ? { ok: true } : { error: await res.text() };
+    if (res.ok) { console.log(`[email] sent "${subject}" to ${to}`); return { ok: true }; }
+    const error = await res.text();
+    console.error(`[email] FAILED "${subject}" to ${to}: ${res.status} ${error}`);
+    return { error };
   } catch (e) {
+    console.error(`[email] FAILED "${subject}" to ${to}: ${e}`);
     return { error: String(e) };
   }
 }

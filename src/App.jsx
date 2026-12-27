@@ -23,6 +23,7 @@ import MerchProduct from '@/pages/MerchProduct';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import Layout from '@/components/layout/Layout';
 import Home from '@/pages/Home';
+import Pillar from '@/pages/Pillar';
 import Bookstore from '@/pages/Bookstore';
 import BookPage from '@/pages/BookPage';
 import Pricing from '@/pages/Pricing';
@@ -65,6 +66,7 @@ const AuthenticatedApp = () => {
       <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
+        {["reading", "publishing", "printing"].map((id) => <Route key={id} path={`/${id}`} element={<Pillar key={id} id={id} />} />)}
         <Route path="/bookstore" element={<Bookstore />} />
         <Route path="/book/:slug" element={<BookPage />} />
         <Route path="/pricing" element={<Pricing />} />

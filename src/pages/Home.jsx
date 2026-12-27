@@ -1,12 +1,14 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import StockPhoto from "@/components/StockPhoto";
 import { Cta, Icon, SERVICES } from "@/components/landing/shared";
 
 // The homepage: read, publish and print in photographs, the shelf of six services, then the invitation to join.
 const CHAPTERS = [
-  { photo: "reader", pos: "50% 80%", title: "Read", text: "Buy Kenyan books in print, or open them in your browser. Your library stays with your account." },
-  { photo: "citizen", title: "Publish", text: "Send your manuscript and follow it from review to print. We register the ISBN and put it on the shelf." },
-  { photo: "services", title: "Print", text: "Price paper, stickers and banners in seconds, add Berille merch, and hear from us the moment it is ready." },
+  { photo: "reader", pos: "50% 80%", title: "Read", more: ["More about reading", "/reading"], text: "Buy Kenyan books in print, or open them in your browser. Your library stays with your account." },
+  { photo: "citizen", title: "Publish", more: ["How publishing works", "/publishing"], text: "Send your manuscript and follow it from review to print. We register the ISBN and put it on the shelf." },
+  { photo: "services", title: "Print", more: ["How printing works", "/printing"], text: "Price paper, stickers and banners in seconds, add Berille merch, and hear from us the moment it is ready." },
 ];
 
 const MORE = {
@@ -81,6 +83,7 @@ export default function Home() {
           <div className="flex flex-col justify-center px-6 lg:px-[7vw] py-12 lg:py-0">
             <h2 className="font-heading text-6xl lg:text-8xl font-semibold text-primary leading-none">{c.title}</h2>
             <p className="mt-5 lg:mt-7 text-lg lg:text-xl leading-relaxed text-foreground/70 max-w-md">{c.text}</p>
+            <Link to={c.more[1]} className="group mt-6 self-start inline-flex items-center gap-2 text-lg font-medium text-primary underline underline-offset-[6px] decoration-[#C5A059] decoration-2">{c.more[0]} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></Link>
           </div>
         </section>
       ))}

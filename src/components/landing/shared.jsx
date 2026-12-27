@@ -14,9 +14,9 @@ export const SERVICES = [
 ];
 
 // The one button on the page. Same words, same place to go, everywhere it appears.
-export function Cta({ note = true, dark = false, centre = false, className = "" }) {
+export function Cta({ note = true, dark = false, centre = false, className = "", join = "", member }) {
   const { isAuthenticated } = useAuth();
-  const [to, label] = isAuthenticated ? ["/account", "Go to my account"] : isReturning() ? ["/login", "Log in to your account"] : ["/register", "Create your free account"];
+  const [to, label] = isAuthenticated ? member || ["/account", "Go to my account"] : isReturning() ? [`/login${join}`, "Log in to your account"] : [`/register${join}`, "Create your free account"];
   return (
     <div className={`${centre ? "flex flex-col items-center" : ""} ${className}`}>
       <Link to={to} className={`group h-14 px-8 inline-flex items-center justify-center gap-3 text-[17px] font-medium transition-colors ${dark ? "bg-accent text-primary hover:bg-[#d9b56a]" : "bg-primary text-white hover:bg-[#002750]"}`}>

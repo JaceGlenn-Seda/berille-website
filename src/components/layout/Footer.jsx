@@ -11,8 +11,8 @@ import {
 import { useToast } from "@/components/ui/use-toast";
 
 const GROUPS = [
-  ["Publish & print", [["Start a submission", "/publish"], ["Pricing calculator", "/pricing"], ["ISBN registration", "/isbn-registration"], ["My account", "/account"]]],
-  ["Read & shop", [["Bookstore", "/bookstore"], ["Read online", "/read/salt-and-sunrise"], ["Merchandise", "/merch"], ["Cart", "/cart"]]],
+  ["Publish & print", [["How publishing works", "/publishing"], ["How printing works", "/printing"], ["Start a submission", "/publish"], ["Pricing calculator", "/pricing"], ["ISBN registration", "/isbn-registration"], ["My account", "/account"]]],
+  ["Read & shop", [["Why read with Berille", "/reading"], ["Bookstore", "/bookstore"], ["Read online", "/read/salt-and-sunrise"], ["Merchandise", "/merch"], ["Cart", "/cart"]]],
   ["Berille", [["About", "/about"], ["Services", "/services"], ["Events", "/events"], ["FAQ", "/faq"], ["Contact", "/contact"]]],
 ];
 

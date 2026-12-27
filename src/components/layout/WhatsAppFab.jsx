@@ -3,14 +3,14 @@ import { useLocation } from "react-router-dom";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { WHATSAPP } from "@/lib/brand";
 
-// Floating WhatsApp button. On the homepage it stays out of the hero and slides in once the visitor scrolls on.
+// Floating WhatsApp button. On the homepage and service pages it stays out of the hero and slides in once the visitor scrolls on.
 export default function WhatsAppFab() {
   const { pathname } = useLocation();
-  const home = pathname === "/";
+  const home = ["/", "/reading", "/publishing", "/printing"].includes(pathname);
   const [shown, setShown] = useState(!home);
   useEffect(() => {
     if (!home) { setShown(true); return undefined; }
-    const on = () => setShown(window.scrollY > window.innerHeight * 0.7);
+    const on = () => setShown(window.scrollY > window.innerHeight * 1.1);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);

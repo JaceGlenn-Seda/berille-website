@@ -1,21 +1,34 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { IMG } from "@/lib/brand";
+import { ArrowRight } from "lucide-react";
+import { useAuth } from "@/lib/AuthContext";
+import { isReturning } from "@/lib/returning";
+
+// Photo by Tamarcus Brown on Unsplash. Computers load it from Unsplash at the size they need;
+// phones get our own tall cut, with his face in the middle.
+const SRC = "https://images.unsplash.com/photo-1473492201326-7c01dd2e596b?ixid=M3wxMTc2MTYzfDB8MXxzZWFyY2h8Mnx8YWZyaWNhbiUyMG1hbiUyMHJlYWRpbmclMjBib29rfGVufDF8MHx8fDE3OTgzMDQwOTZ8MA&ixlib=rb-4.1.0&auto=format&fit=max&q=75";
+const REF = "utm_source=jace_studio&utm_medium=referral";
 
 export default function HomeHero() {
+  const { isAuthenticated } = useAuth();
+  const [to, label] = isAuthenticated ? ["/account", "Go to my account"] : isReturning() ? ["/login", "Log in to your account"] : ["/register", "Create your free account"];
   return (
-    <section className="relative min-h-[88vh] flex items-center justify-center text-center text-white overflow-hidden">
-      <img src={IMG.hero} alt="Leather-bound book in a Nairobi library" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#001a33]/80 via-[#003366]/65 to-[#001a33]/85" />
-      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className="relative px-6 py-24 max-w-4xl">
-        <div className="text-[11px] font-medium uppercase tracking-[0.3em] text-white/70 mb-6">Berille Publishers · Nairobi</div>
-        <h1 className="font-heading italic font-semibold text-[#C9A55E] text-[clamp(2.8rem,8vw,6.5rem)] leading-[0.95]">Discipleship Through Literature</h1>
-        <p className="mt-7 text-lg md:text-xl text-white/90 max-w-2xl mx-auto">Publish, print and sell your book in Kenya, or read it online. Pay with M-Pesa.</p>
-        <div className="mt-10 flex flex-wrap gap-4 justify-center">
-          <Link to="/publish" className="h-13 px-8 py-3.5 rounded-full bg-white text-primary font-medium hover:bg-accent transition-colors">Publish Your Book</Link>
-          <Link to="/bookstore" className="px-8 py-3.5 rounded-full border border-white/70 text-white font-medium hover:bg-white/10 transition-colors">Shop the Bookstore</Link>
+    <section className="relative isolate overflow-hidden bg-[#001f3f] text-white text-center">
+      <picture>
+        <source media="(min-width:1024px)" sizes="100vw" srcSet={[1080, 1600, 2400].map((w) => `${SRC}&w=${w} ${w}w`).join(", ")} />
+        <img src="/photos/home-hero-tall.webp" alt="A man smiling as he reads a book outdoors" className="absolute -z-10 inset-0 w-full h-full object-cover object-top lg:-top-[4vw] lg:h-[calc(100%+4vw)] lg:object-[100%_0%]" />
+      </picture>
+      {/* One even shade over the whole photo, so the words read. No gradient. */}
+      <div className="absolute inset-0 -z-10 bg-[#001a33]/50" />
+      <div className="mx-auto max-w-6xl px-6 min-h-[calc(100svh-64px)] lg:min-h-[max(600px,calc(100vh-68px))] py-20 flex flex-col items-center justify-center">
+        <div className="text-[11px] font-medium uppercase tracking-[0.3em] text-white/85">Berille Publishers</div>
+        <h1 className="mt-4 font-heading italic font-semibold text-[#E8C47C] text-[clamp(2.7rem,5.2vw,6rem)] leading-[0.95]">Discipleship Through Literature</h1>
+        <p className="mt-5 text-[17px] xl:text-xl text-white">Read, publish and print with Berille, all from one free account. Pay with M-Pesa or card.</p>
+        <div className="mt-8 flex flex-wrap gap-3 lg:gap-4 justify-center">
+          <Link to={to} className="px-8 py-3.5 rounded-full bg-accent text-primary font-medium inline-flex items-center gap-2 hover:bg-[#d4b36f] transition-colors">{label} <ArrowRight className="w-4 h-4" /></Link>
+          <Link to="/bookstore" className="px-8 py-3.5 rounded-full border border-white/80 text-white font-medium hover:bg-white/10 transition-colors">Browse the bookstore</Link>
         </div>
-      </motion.div>
+      </div>
+      <p className="absolute right-4 bottom-3 text-[10.5px] text-white/85 [text-shadow:0_1px_4px_rgba(0,15,35,0.9)]">Photo by <a className="hover:underline" href={`https://unsplash.com/@tamarcusbrown?${REF}`} target="_blank" rel="noreferrer">Tamarcus Brown</a> on <a className="hover:underline" href={`https://unsplash.com/?${REF}`} target="_blank" rel="noreferrer">Unsplash</a></p>
     </section>
   );
 }

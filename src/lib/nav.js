@@ -11,6 +11,7 @@ export const NAV = [
       {
         title: "Browse",
         items: [
+          { label: "Why read with Berille", to: "/reading" },
           { label: "All books", to: "/bookstore" },
           { label: "Featured & best sellers", to: "/bookstore" },
           { label: "Read online", to: "/read/salt-and-sunrise" },
@@ -23,7 +24,8 @@ export const NAV = [
   {
     label: "Publish",
     groups: [
-      { title: "Get published", items: [{ label: "Start a submission", to: "/publish", desc: "Upload your manuscript" }] },
+      { title: "Get published", items: [{ label: "How publishing works", to: "/publishing", desc: "From manuscript to shelf" }, { label: "Start a submission", to: "/publish", desc: "Upload your manuscript" }] },
+      { title: "Printing", items: [{ label: "How printing works", to: "/printing" }] },
       { title: "Support", items: [{ label: "ISBN registration", to: "/isbn-registration" }] },
     ],
   },
@@ -34,10 +36,9 @@ export const NAV = [
       {
         title: "Berille",
         items: [
-          { label: "About us", to: "/#about" },
-          { label: "Services", to: "/#services" },
-          { label: "Testimonials", to: "/#testimonials" },
-          { label: "FAQ", to: "/#faq" },
+          { label: "About us", to: "/about" },
+          { label: "Services", to: "/services" },
+          { label: "FAQ", to: "/faq" },
           { label: "Contact", to: "/contact" },
           { label: "Author dashboard (coming soon)", to: "/account" },
         ],

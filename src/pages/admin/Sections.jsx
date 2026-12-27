@@ -92,7 +92,9 @@ export function Orders() {
             <td className={`${td} text-foreground/75`}>{(o.items || []).map((i, k) => <div key={k}>{i.qty} × {i.title} <span className="text-foreground/50">· {i.format}</span></div>)}</td>
             <td className={`${td} whitespace-nowrap`}>{kes(o.amount)}<div className="text-xs text-foreground/50">{o.status === "paid" ? `paid · ${o.paystack_channel || "paystack"}` : o.status}</div></td>
             <td className={td}>
-              {o.status === "paid" ? (
+              {o.status === "paid" && (o.items || []).length > 0 && (o.items || []).every((i) => i.kind === "online") ? (
+                <span className="text-sm text-foreground/60">Read online<div className="text-xs text-foreground/45">nothing to prepare</div></span>
+              ) : o.status === "paid" ? (
                 <div className="flex items-center gap-2">
                   <select className={input} value={o.fulfilment_status} disabled={busy === o.id} onChange={(e) => move(o, e.target.value)}>{FULFIL.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
                   {busy === o.id && <Loader2 className="w-4 h-4 animate-spin" />}

@@ -2,7 +2,10 @@
 // Settings come from Cloudflare → Pages project → Settings → Variables and secrets.
 
 export const json = (data, status = 200) =>
-  new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
+  new Response(JSON.stringify(data), { status, headers: {
+    "Content-Type": "application/json", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin", "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  } });
 
 // Escape anything a visitor typed before it goes into an HTML email.
 export const esc = (v) =>

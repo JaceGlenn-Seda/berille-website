@@ -186,6 +186,10 @@ export async function onOrderStatus({ request, env }) {
   const status = FULFIL.includes(body.fulfilment_status) ? body.fulfilment_status : null;
   if (!id || !status) return json({ error: "Bad request" }, 400);
   const notify = !!body.notify && ["ready", "delivered", "cancelled"].includes(status);
+  const [cur] = await adminDb(cfg, `orders?id=eq.${id}&select=status,items`);
+  if (!cur) return json({ error: "Order not found" }, 404);
+  if (cur.status !== "paid") return json({ error: "Only paid orders can be moved" }, 400);
+  if ((cur.items || []).every((i) => i.kind === "online")) return json({ error: "Read-online orders have nothing to prepare" }, 400);
   const [o] = await adminDb(cfg, `orders?id=eq.${id}`, { method: "PATCH", body: JSON.stringify({ fulfilment_status: status, ...(notify ? { customer_notified_at: now() } : {}) }) });
   if (!o) return json({ error: "Order not found" }, 404);
   if (notify && o.buyer_email) await sendMail(cfg, { to: o.buyer_email, subject: `Order ${o.reference}: ${status === "ready" ? "ready" : status}`, html: orderStatusEmail(await withCovers(cfg, o)) });

@@ -108,6 +108,29 @@ const auth = {
     if (error) throw error;
   },
 
+  // Profile picture: cropped to a square and shrunk to 400px in the browser, then saved in the
+  // public "avatars" folder under the person's own id. Pass null to remove it.
+  async setAvatar(file) {
+    if (!supabase) throw notConfigured();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) throw new Error("Not signed in");
+    const { data: old } = await supabase.storage.from("avatars").list(user.id);
+    if (old?.length) await supabase.storage.from("avatars").remove(old.map((o) => `${user.id}/${o.name}`));
+    if (!file) { await this.updateProfile({ avatar_url: null }); return null; }
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("Please choose a JPG, PNG or WebP picture.");
+    const img = await createImageBitmap(file);
+    const s = Math.min(img.width, img.height), c = document.createElement("canvas");
+    c.width = c.height = 400;
+    c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 400, 400);
+    const blob = await new Promise((ok) => c.toBlob(ok, "image/webp", 0.85));
+    const path = `${user.id}/avatar-${Date.now()}.webp`;
+    const { error } = await supabase.storage.from("avatars").upload(path, blob, { contentType: "image/webp", upsert: true });
+    if (error) throw error;
+    const url = supabase.storage.from("avatars").getPublicUrl(path).data.publicUrl;
+    await this.updateProfile({ avatar_url: url });
+    return url;
+  },
+
   async loginWithProvider(provider, returnTo = "/") {
     if (!supabase) throw notConfigured();
     const { error } = await supabase.auth.signInWithOAuth({

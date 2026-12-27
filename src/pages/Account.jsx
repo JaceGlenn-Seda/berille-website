@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { BookOpen, Package, PenLine, Printer, UserRound, LayoutDashboard, LogOut, ArrowRight, Loader2, Check } from "lucide-react";
+import { BookOpen, Package, PenLine, Printer, UserRound, LayoutDashboard, LogOut, ArrowRight, Loader2, Check, Camera } from "lucide-react";
+import Avatar from "@/components/account/Avatar";
 import { supabase } from "@/api/supabaseClient";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -119,6 +120,26 @@ function PrintQuotes() {
   );
 }
 
+// Click the picture to choose a new one. Shared by the banner and the Profile tab.
+function PhotoPicker({ user, onSaved, className, children }) {
+  const input = useRef(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const pick = async (file) => {
+    if (!file) return;
+    setBusy(true); setErr("");
+    try { await base44.auth.setAvatar(file); onSaved(); } catch (e) { setErr(e.message || "That picture didn't upload. Please try another."); }
+    setBusy(false);
+  };
+  return (
+    <>
+      <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
+      {children({ open: () => input.current?.click(), busy })}
+      {err && <p role="alert" className={className}>{err}</p>}
+    </>
+  );
+}
+
 function Profile({ user, onSaved }) {
   const [f, setF] = useState({ full_name: user.full_name || "", phone: user.phone || "", county: user.county || "", town: user.town || "", account_type: user.account_type || "reader", marketing_ok: user.marketing_ok !== false });
   const [state, setState] = useState("");
@@ -130,6 +151,21 @@ function Profile({ user, onSaved }) {
   const set = (k, v) => { setF((x) => ({ ...x, [k]: v })); setState(""); };
   return (
     <form onSubmit={save} className="bg-white border border-[#ece6da] p-6 lg:p-8 grid sm:grid-cols-2 gap-4 max-w-3xl">
+      <div className="sm:col-span-2 flex flex-wrap items-center gap-5 pb-5 mb-1 border-b border-[#efe9dc]">
+        <Avatar user={user} className="w-20 h-20 text-4xl" />
+        <div>
+          <div className="text-sm font-medium">Profile picture</div>
+          <PhotoPicker user={user} onSaved={onSaved} className="mt-2 text-sm text-destructive">
+            {({ open, busy }) => (
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button type="button" onClick={open} disabled={busy} className="h-10 px-5 rounded-full bg-primary text-white text-sm font-medium inline-flex items-center gap-2">{busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}{user.avatar_url ? "Change picture" : "Add a picture"}</button>
+                {user.avatar_url && <button type="button" disabled={busy} onClick={async () => { await base44.auth.setAvatar(null); onSaved(); }} className="h-10 px-5 rounded-full border border-[#d9d2c3] text-sm font-medium">Remove</button>}
+              </div>
+            )}
+          </PhotoPicker>
+          <p className="mt-2 text-xs text-foreground/50">JPG, PNG or WebP. We crop it to a square.</p>
+        </div>
+      </div>
       <label className="text-sm">Full name<input className={`${field} mt-1`} value={f.full_name} onChange={(e) => set("full_name", e.target.value)} /></label>
       <label className="text-sm">Phone<input className={`${field} mt-1`} value={f.phone} onChange={(e) => set("phone", e.target.value)} /></label>
       <label className="text-sm">County<select className={`${field} mt-1`} value={f.county} onChange={(e) => set("county", e.target.value)}><option value="">Choose…</option>{COUNTIES.map((c) => <option key={c}>{c}</option>)}</select></label>
@@ -157,13 +193,23 @@ export default function Account() {
   if (isLoadingAuth) return null;
   if (!isAuthenticated) return <Navigate to="/login?returnTo=%2Faccount" replace />;
   const first = (user.full_name || user.email).split(" ")[0];
+  const refresh = () => { checkUserAuth(); qc.invalidateQueries(); };
 
   return (
     <div className="bg-[#FAF7F2] min-h-[70vh]">
-      <section className="bg-primary text-white">
-        <div className="mx-auto max-w-[1200px] px-5 lg:px-10 py-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <section className="relative isolate overflow-hidden bg-primary text-white">
+        <img src="/photos/scene-publishing.webp" alt="" aria-hidden="true" className="absolute inset-0 -z-10 w-full h-full object-cover object-[85%_40%]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#001f3f]/60 lg:bg-[#001f3f]/50" />
+        <div className="mx-auto max-w-[1200px] px-5 lg:px-10 pt-14 pb-10 lg:pt-20 lg:pb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="flex items-center gap-5">
-            <div className="w-16 h-16 rounded-full bg-accent text-primary grid place-items-center font-heading text-3xl">{first.charAt(0).toUpperCase()}</div>
+            <PhotoPicker user={user} onSaved={refresh} className="absolute mt-28 text-sm text-red-200">
+              {({ open, busy }) => (
+                <button type="button" onClick={open} aria-label="Change profile picture" className="group relative shrink-0 rounded-full ring-4 ring-white/20">
+                  <Avatar user={user} className="w-20 h-20 lg:w-24 lg:h-24 text-4xl" />
+                  <span className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full bg-white text-primary grid place-items-center shadow-md group-hover:scale-110 transition-transform">{busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}</span>
+                </button>
+              )}
+            </PhotoPicker>
             <div>
               <div className="text-[11px] uppercase tracking-[0.25em] text-accent">{t ? `${t.label} account` : "Berille account"}</div>
               <h1 className="mt-1 font-heading text-4xl lg:text-5xl font-semibold">Hello, {first}</h1>
@@ -172,12 +218,12 @@ export default function Account() {
           </div>
           <div className="flex gap-2">
             {user.role === "admin" && <Link to="/admin" className="h-11 px-5 rounded-full bg-accent text-primary text-sm font-medium inline-flex items-center gap-2"><LayoutDashboard className="w-4 h-4" /> Team dashboard</Link>}
-            <button onClick={() => logout(true)} className="h-11 px-5 rounded-full border border-white/30 text-sm font-medium inline-flex items-center gap-2"><LogOut className="w-4 h-4" /> Log out</button>
+            <button onClick={() => logout(true)} className="h-11 px-5 rounded-full border border-white/40 bg-[#001f3f]/60 text-sm font-medium inline-flex items-center gap-2 hover:bg-[#001f3f]/80"><LogOut className="w-4 h-4" /> Log out</button>
           </div>
         </div>
         <div className="mx-auto max-w-[1200px] px-5 lg:px-10 flex gap-1 overflow-x-auto">
           {TABS.map((x) => (
-            <button key={x.id} onClick={() => setParams({ tab: x.id })} className={`shrink-0 h-12 px-4 inline-flex items-center gap-2 text-sm border-b-2 transition ${tab === x.id ? "border-accent text-white" : "border-transparent text-white/60 hover:text-white"}`}><x.icon className="w-4 h-4" />{x.label}</button>
+            <button key={x.id} onClick={() => setParams({ tab: x.id })} className={`shrink-0 h-12 px-4 inline-flex items-center gap-2 text-sm border-b-2 transition ${tab === x.id ? "border-accent text-white" : "border-transparent text-white/75 hover:text-white"}`}><x.icon className="w-4 h-4" />{x.label}</button>
           ))}
         </div>
       </section>
@@ -186,7 +232,7 @@ export default function Account() {
         {tab === "orders" && <Orders />}
         {tab === "submissions" && <Submissions />}
         {tab === "print" && <PrintQuotes />}
-        {tab === "profile" && <Profile user={user} onSaved={() => { checkUserAuth(); qc.invalidateQueries(); }} />}
+        {tab === "profile" && <Profile user={user} onSaved={refresh} />}
       </section>
     </div>
   );

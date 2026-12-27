@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { User, BookOpen, Package, PenLine, Printer, Settings, LogOut } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { isReturning } from "@/lib/returning";
+import Avatar from "@/components/account/Avatar";
 
 const LINKS = [["library", "My library", BookOpen], ["orders", "My orders", Package], ["submissions", "My books", PenLine], ["print", "Print quotes", Printer], ["profile", "Profile", Settings]];
 const row = "flex items-center gap-3 px-5 py-2.5 text-[15px] text-foreground/85 hover:bg-[#F4EFE4] hover:text-primary transition-colors";
@@ -33,8 +34,8 @@ export default function AccountMenu({ className }) {
   return (
     <div ref={box} className="relative">
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={isAuthenticated ? "My account" : "Sign up or log in"}
-        className={isAuthenticated ? "ml-1 w-9 h-9 rounded-full bg-accent text-primary grid place-items-center font-medium hover:ring-2 hover:ring-white/40 transition" : `${className} ${open ? "bg-white/15 text-white" : ""}`}>
-        {isAuthenticated ? name.charAt(0).toUpperCase() || "B" : <User className="w-5 h-5" />}
+        className={isAuthenticated ? "ml-1 w-9 h-9 rounded-full hover:ring-2 hover:ring-white/40 transition" : `${className} ${open ? "bg-white/15 text-white" : ""}`}>
+        {isAuthenticated ? <Avatar user={user} className="w-9 h-9 text-base font-medium" /> : <User className="w-5 h-5" />}
       </button>
       {open && (
         <div className="absolute right-0 top-[calc(100%+14px)] z-50 w-[272px] overflow-hidden rounded-none bg-white text-foreground border border-[#e8e1d2] shadow-[0_30px_70px_-24px_rgba(0,20,50,0.5)] animate-in fade-in slide-in-from-top-2 duration-150">

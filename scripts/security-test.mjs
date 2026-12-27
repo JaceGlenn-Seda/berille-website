@@ -7,11 +7,13 @@ import crypto from "node:crypto";
 
 const SITE = process.env.SITE || "http://localhost:8787";
 const vars = Object.fromEntries(
-  fs.readFileSync(new URL("../.dev.vars", import.meta.url), "utf8").split(/\r?\n/)
-    .filter((l) => /^[A-Z_]+=/.test(l)).map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1).trim()]),
+  fs.readFileSync(new URL("../.dev.vars", import.meta.url), "utf8").replace(/^\uFEFF/, "").split(/\r?\n/)
+    .map((l) => l.trim()).filter((l) => /^[A-Z_]+\s*=/.test(l))
+    .map((l) => [l.slice(0, l.indexOf("=")).trim(), l.slice(l.indexOf("=") + 1).trim().replace(/^["']|["']$/g, "")]),
 );
 const SB = vars.SUPABASE_URL, ANON = vars.SUPABASE_ANON_KEY, SERVICE = vars.SUPABASE_SERVICE_ROLE_KEY, PSK = vars.PAYSTACK_SECRET_KEY;
-if (!SB || !ANON || !SERVICE || !PSK) { console.error("Missing values in .dev.vars"); process.exit(1); }
+const missing = Object.entries({ SUPABASE_URL: SB, SUPABASE_ANON_KEY: ANON, SUPABASE_SERVICE_ROLE_KEY: SERVICE, PAYSTACK_SECRET_KEY: PSK }).filter(([, v]) => !v).map(([k]) => k);
+if (missing.length) { console.error(`Missing in .dev.vars: ${missing.join(", ")}`); process.exit(1); }
 if (!SB.includes("lqgtifuixvgcktcdhrxg")) { console.error("Refusing to run: .dev.vars does not point at the practice database."); process.exit(1); }
 if (!PSK.startsWith("sk_test_")) { console.error("Refusing to run: use the Paystack TEST secret key."); process.exit(1); }
 

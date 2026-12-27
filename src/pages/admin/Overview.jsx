@@ -1,17 +1,22 @@
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";
-import { Users, ShoppingBag, Wallet, PenLine, Printer, Mail, BookOpen, Shirt } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Users, ShoppingBag, Wallet, PenLine, Printer, Mail, BookOpen, Shirt, ArrowRight } from "lucide-react";
 import { useTable, lastMonths, monthKey, thisMonth, countBy } from "./adminData";
 import { kes } from "@/lib/brand";
 
 const NAVY = "#003366", GOLD = "#C5A059", TEAL = "#5B8DB8";
 
-function Kpi({ icon: I, label, value, sub }) {
+// Each number opens the section behind it. "View details" shows on hover (always on phones).
+function Kpi({ icon: I, label, value, sub, to }) {
   return (
-    <div className="bg-white border border-[#ece6da] p-5">
+    <Link to={`/admin?tab=${to}`} className="group relative flex flex-col bg-white border border-[#ece6da] p-5 transition-all hover:border-[#C5A059] hover:shadow-[0_10px_30px_-12px_rgba(0,51,102,0.25)] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A059]">
       <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-foreground/55"><I className="w-4 h-4 text-[#A8833E]" />{label}</div>
       <div className="mt-3 font-heading text-4xl text-primary leading-none">{value}</div>
       {sub && <div className="mt-2 text-xs text-foreground/55">{sub}</div>}
-    </div>
+      <div className="mt-4 pt-3 border-t border-[#f1ece2] text-xs font-medium text-primary inline-flex items-center gap-1.5 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100 transition-opacity">
+        View details <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+      </div>
+    </Link>
   );
 }
 function Card({ title, children, note }) {
@@ -65,14 +70,14 @@ export default function Overview() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Kpi icon={Users} label="Accounts" value={people.length} sub={`${people.filter((p) => thisMonth(p.created_date)).length} new this month`} />
-        <Kpi icon={Wallet} label="Revenue this month" value={kes(revenueMonth)} sub={`${kes(revenue)} all time`} />
-        <Kpi icon={ShoppingBag} label="Paid orders" value={paid.length} sub={`${paid.filter((o) => ["pending", "processing"].includes(o.fulfilment_status)).length} to prepare · ${paid.filter((o) => o.fulfilment_status === "ready").length} ready`} />
-        <Kpi icon={PenLine} label="Manuscripts" value={subs.length} sub={`${subs.filter((s) => s.status === "submitted").length} waiting for review`} />
-        <Kpi icon={BookOpen} label="Readers · Authors · Print" value={`${type("reader")} · ${type("author")} · ${type("print")}`} sub="by profile chosen at sign-up" />
-        <Kpi icon={Shirt} label="Merch sales" value={kes(sum(lines.filter((l) => l.kind === "merch")))} sub={`${lines.filter((l) => l.kind === "merch").reduce((s, l) => s + Number(l.qty), 0)} items sold`} />
-        <Kpi icon={Printer} label="Print quotes" value={quotes.length} sub={`${quotes.filter((q) => thisMonth(q.created_date)).length} this month`} />
-        <Kpi icon={Mail} label="Newsletter" value={subscribers.length} sub={`${people.filter((p) => p.marketing_ok).length} accounts accept news`} />
+        <Kpi icon={Users} to="customers" label="Accounts" value={people.length} sub={`${people.filter((p) => thisMonth(p.created_date)).length} new this month`} />
+        <Kpi icon={Wallet} to="orders" label="Revenue this month" value={kes(revenueMonth)} sub={`${kes(revenue)} all time`} />
+        <Kpi icon={ShoppingBag} to="orders" label="Paid orders" value={paid.length} sub={`${paid.filter((o) => ["pending", "processing"].includes(o.fulfilment_status)).length} to prepare · ${paid.filter((o) => o.fulfilment_status === "ready").length} ready`} />
+        <Kpi icon={PenLine} to="submissions" label="Manuscripts" value={subs.length} sub={`${subs.filter((s) => s.status === "submitted").length} waiting for review`} />
+        <Kpi icon={BookOpen} to="customers" label="Readers · Authors · Print" value={`${type("reader")} · ${type("author")} · ${type("print")}`} sub="by profile chosen at sign-up" />
+        <Kpi icon={Shirt} to="orders" label="Merch sales" value={kes(sum(lines.filter((l) => l.kind === "merch")))} sub={`${lines.filter((l) => l.kind === "merch").reduce((s, l) => s + Number(l.qty), 0)} items sold`} />
+        <Kpi icon={Printer} to="print" label="Print quotes" value={quotes.length} sub={`${quotes.filter((q) => thisMonth(q.created_date)).length} this month`} />
+        <Kpi icon={Mail} to="customers" label="Newsletter" value={subscribers.length} sub={`${people.filter((p) => p.marketing_ok).length} accounts accept news`} />
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">

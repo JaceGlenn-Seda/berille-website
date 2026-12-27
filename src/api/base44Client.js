@@ -106,9 +106,9 @@ const auth = {
   },
 
   // Sign-up sends a 6-digit code by email (see SUPABASE_SETUP.md → email template).
-  async register({ email, password }) {
+  async register({ email, password, full_name }) {
     if (!supabase) throw notConfigured();
-    const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: origin() + "/" } });
+    const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: origin() + "/account", data: full_name ? { full_name } : {} } });
     if (error) throw error;
     return data;
   },

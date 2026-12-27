@@ -14,10 +14,10 @@ function layout({ preheader, title, body, banner = "", team = false }) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1efea;padding:32px 12px;">
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;">
-  <tr><td style="background:${NAVY};padding:22px 36px;">
+  <tr><td style="background:#ffffff;padding:26px 36px 22px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-      <td><img src="${SITE}/berille-logo-white-sm.png" alt="Berille Publishers" height="30" style="display:block;height:30px;border:0;"></td>
-      <td align="right" style="font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:${GOLD};">Discipleship Through Literature</td>
+      <td valign="middle"><a href="${SITE}"><img src="${SITE}/berille-logo-navy-sm.png" alt="Berille Publishers" height="44" style="display:block;height:44px;width:auto;border:0;"></a></td>
+      <td valign="middle" align="right" style="padding-left:16px;"><img src="${SITE}/email/tagline.png" alt="Discipleship Through Literature" width="250" style="display:block;width:250px;max-width:100%;height:auto;border:0;"></td>
     </tr></table>
   </td></tr>
   ${banner ? `<tr><td style="line-height:0;font-size:0;">${banner}</td></tr>` : ""}
@@ -239,7 +239,8 @@ const collectCard = () => `<table role="presentation" width="100%" cellpadding="
     <div style="font-family:${SERIF};font-size:19px;color:${NAVY};margin-bottom:4px;">Where to collect</div>
     Berille Publishers, Speed Printers Building<br>10 Kirinyaga Road, Nairobi<br>
     <span style="color:${MUTED};">Bring your order number. Questions? Call +254 119 444 111.</span></td></tr></table>`;
-const banner = `<img src="${SITE}/email/receipt-banner.jpg" width="620" alt="" style="display:block;width:100%;max-width:620px;height:auto;border:0;">`;
+// Linked so Gmail doesn't put a download button on it.
+const banner = `<a href="${SITE}" style="display:block;line-height:0;"><img src="${SITE}/email/receipt-banner.jpg" width="620" alt="Berille Publishers" style="display:block;width:100%;max-width:620px;height:auto;border:0;"></a>`;
 
 export function orderCustomerEmail(o) {
   const items = o.items || [];

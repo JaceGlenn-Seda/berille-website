@@ -95,10 +95,10 @@ export default function Pillar({ id }) {
         </Accordion>
       </section>
 
-      <section className="bg-primary text-white text-center px-6 py-20 lg:py-28 mb-6">
-        <h2 className="font-heading italic text-5xl lg:text-7xl font-semibold text-[#E0BE77] leading-[1.02]">{p.close}</h2>
-        <Cta dark centre {...cta} className="mt-9" />
-        <Link to={p.more[1]} className="mt-6 inline-flex items-center gap-2 text-white/85 underline underline-offset-4 hover:text-white">{p.more[0]} <ArrowRight className="w-4 h-4" /></Link>
+      <section className="bg-[#F3E9D6] text-center px-6 py-20 lg:py-28">
+        <h2 className="font-heading italic text-5xl lg:text-7xl font-semibold text-primary leading-[1.02]">{p.close}</h2>
+        <Cta centre {...cta} className="mt-9" />
+        <Link to={p.more[1]} className="mt-6 inline-flex items-center gap-2 text-primary underline underline-offset-4">{p.more[0]} <ArrowRight className="w-4 h-4" /></Link>
       </section>
     </div>
   );

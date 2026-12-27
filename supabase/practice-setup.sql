@@ -622,6 +622,22 @@ create policy "subscribers: anyone joins" on public.subscribers for insert with 
 drop policy if exists "subscribers: admin reads" on public.subscribers;
 create policy "subscribers: admin reads" on public.subscribers for select using (public.is_admin());
 
+-- API access for the new tables (newer Supabase projects need this; the rules above still decide which rows).
+grant select on public.merch_products, public.events to anon, authenticated;
+grant insert, update, delete on public.merch_products, public.events to authenticated;
+grant insert on public.subscribers to anon, authenticated;
+grant select on public.subscribers to authenticated;
+
+-- Hardening flagged by Supabase's security check.
+alter function public.new_id() set search_path = public;
+alter function public.touch_updated_date() set search_path = public;
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+do $$ begin
+  if to_regprocedure('public.rls_auto_enable()') is not null then
+    execute 'revoke execute on function public.rls_auto_enable() from public, anon, authenticated';
+  end if;
+end $$;
+
 -- 6. Make yourself the first admin -----------------------------------------
 -- Replace the email with the one you sign in with, then run this line on its own.
 -- update public.profiles set role = 'admin' where email = 'you@example.com';

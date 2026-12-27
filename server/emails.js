@@ -7,8 +7,8 @@ const SITE = "https://berillepublishers.com";
 const WA = "https://wa.me/254119444111";
 const money = (n) => "KES " + Number(n).toLocaleString("en-KE");
 
-function layout({ preheader, title, body }) {
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head>
+function layout({ preheader, title, body, banner = "" }) {
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet"><title>${esc(title)}</title></head>
 <body style="margin:0;padding:0;background:#f1efea;">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1efea;padding:32px 12px;">
@@ -20,6 +20,7 @@ function layout({ preheader, title, body }) {
       <td align="right" style="font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:${GOLD};">Discipleship Through Literature</td>
     </tr></table>
   </td></tr>
+  ${banner ? `<tr><td style="line-height:0;font-size:0;">${banner}</td></tr>` : ""}
   <tr><td style="height:3px;background:${GOLD};line-height:3px;font-size:0;">&nbsp;</td></tr>
   <tr><td style="padding:44px 36px 12px;font-family:Arial,Helvetica,sans-serif;color:${INK};font-size:15px;line-height:1.65;">${body}</td></tr>
   <tr><td style="padding:28px 36px 36px;font-family:Arial,Helvetica,sans-serif;">
@@ -189,41 +190,96 @@ export function subscriberOfficeEmail(email) {
 
 // ---- Orders (Phase 3) ----------------------------------------------------
 const FULFIL = { pending: "Received", processing: "Being prepared", ready: "Ready for collection", collected: "Collected", delivered: "Delivered", cancelled: "Cancelled" };
-function orderTable(o) {
-  const lines = (o.items || []).map((i) => [`${esc(i.title)}<div style="font-size:12px;color:${MUTED};">${esc(i.format || "")} &times; ${i.qty}</div>`, money(i.price * i.qty)]);
-  return rows([...lines, ["Delivery", o.delivery_method === "deliver" ? "Delivery (fee confirmed by our team)" : "Collect at Kirinyaga Road"], ["Total paid", money(o.amount), true]]);
+const SERIF = "'Cormorant Garamond',Georgia,'Times New Roman',serif";
+const CHANNEL = { mobile_money: "M-Pesa", card: "Card", bank: "Bank", bank_transfer: "Bank transfer", ussd: "USSD" };
+const fmtDate = (d) => new Date(d || Date.now()).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Nairobi" });
+
+// A small book cover: the real cover photo if the book has one, otherwise the same coloured cover the website draws.
+function coverTile(i) {
+  if (i.cover_image && /^https:\/\//.test(i.cover_image))
+    return `<img src="${esc(i.cover_image)}" width="64" height="94" alt="" style="display:block;width:64px;height:94px;object-fit:cover;border:0;">`;
+  const bg = /^#[0-9a-f]{3,8}$/i.test(i.cover_colour || "") ? i.cover_colour : NAVY;
+  return `<table role="presentation" width="64" cellpadding="0" cellspacing="0" style="width:64px;height:94px;background:${bg};"><tr>
+    <td valign="top" style="height:94px;padding:9px 7px;border-left:3px solid rgba(0,0,0,.25);">
+      <div style="font-family:${SERIF};font-size:11px;line-height:1.15;color:#ffffff;">${esc(String(i.title || "").slice(0, 40))}</div>
+      <div style="margin-top:6px;width:18px;height:1px;background:${GOLD};font-size:0;line-height:0;">&nbsp;</div>
+    </td></tr></table>`;
 }
+function orderItems(o) {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${(o.items || []).map((i) => `<tr>
+    <td width="64" valign="top" style="padding:16px 18px 16px 0;border-bottom:1px solid ${LINE};">${coverTile(i)}</td>
+    <td valign="top" style="padding:16px 0;border-bottom:1px solid ${LINE};font-family:Arial,Helvetica,sans-serif;">
+      <div style="font-family:${SERIF};font-size:21px;line-height:1.2;color:${NAVY};">${esc(i.title)}</div>
+      ${i.author ? `<div style="margin-top:3px;font-size:13px;color:${MUTED};">${esc(i.author)}</div>` : ""}
+      <div style="margin-top:10px;font-size:10px;letter-spacing:2px;line-height:1.7;text-transform:uppercase;color:${GOLD};font-weight:bold;">${esc(i.kind === "online" ? (i.passType === "30_day" ? "Read online · 30 days" : "Read online") : i.format || "Print")} &nbsp;&middot;&nbsp; <span style="white-space:nowrap;">Qty ${i.qty}</span></div>
+    </td>
+    <td valign="top" align="right" style="padding:16px 0 16px 12px;border-bottom:1px solid ${LINE};font-family:Arial,Helvetica,sans-serif;font-size:14px;color:${INK};white-space:nowrap;">${money(i.price * i.qty)}</td>
+  </tr>`).join("")}</table>`;
+}
+const totalBand = (label, amount) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${NAVY};margin-top:18px;"><tr>
+  <td style="padding:20px 22px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:${GOLD};font-weight:bold;">${label}</td>
+  <td align="right" style="padding:20px 22px;font-family:${SERIF};font-size:32px;color:#ffffff;white-space:nowrap;">${money(amount)}</td></tr></table>`;
+// Order number on its own line (it's long), then the other facts side by side. Fits phones.
+const fact = ([k, v]) => `<div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:${MUTED};">${k}</div>
+    <div style="margin-top:5px;font-size:14px;color:${INK};font-weight:bold;white-space:nowrap;">${v}</div>`;
+const facts = ([head, ...rest]) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${CREAM};margin:6px 0 8px;font-family:Arial,Helvetica,sans-serif;">
+  <tr><td colspan="${rest.length}" style="padding:16px 18px 0;">${fact(head)}</td></tr>
+  <tr>${rest.map((f) => `<td valign="top" style="padding:14px 18px 16px;">${fact(f)}</td>`).join("")}</tr></table>`;
+// Three-step "what happens next" line: done steps in gold, the rest in grey.
+function steps(list, doneCount) {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:4px;">${list.map(([t, d], k) => `<tr>
+    <td width="34" valign="top" style="padding:0 0 18px;">
+      <div style="width:26px;height:26px;line-height:26px;text-align:center;border-radius:13px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;${k < doneCount ? `background:${GOLD};color:#ffffff;` : `background:#ffffff;color:${MUTED};border:1px solid ${LINE};line-height:24px;width:24px;height:24px;`}">${k < doneCount ? "&#10003;" : k + 1}</div></td>
+    <td valign="top" style="padding:3px 0 18px;font-family:Arial,Helvetica,sans-serif;">
+      <div style="font-size:14px;color:${k < doneCount ? NAVY : INK};font-weight:bold;">${t}</div>
+      <div style="margin-top:2px;font-size:13px;color:${MUTED};line-height:1.5;">${d}</div></td></tr>`).join("")}</table>`;
+}
+const collectCard = () => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${LINE};margin-top:8px;"><tr>
+  <td style="padding:18px 20px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:${INK};line-height:1.6;">
+    <div style="font-family:${SERIF};font-size:19px;color:${NAVY};margin-bottom:4px;">Where to collect</div>
+    Berille Publishers, Speed Printers Building<br>10 Kirinyaga Road, Nairobi<br>
+    <span style="color:${MUTED};">Bring your order number. Questions? Call +254 119 444 111.</span></td></tr></table>`;
+const banner = `<img src="${SITE}/email/receipt-banner.jpg" width="620" alt="" style="display:block;width:100%;max-width:620px;height:auto;border:0;">`;
+
 export function orderCustomerEmail(o) {
-  const hasOnline = (o.items || []).some((i) => i.kind === "online");
-  const hasPhysical = (o.items || []).some((i) => i.kind !== "online");
+  const items = o.items || [];
+  const hasOnline = items.some((i) => i.kind === "online"), hasPhysical = items.some((i) => i.kind !== "online");
+  const deliver = o.delivery_method === "deliver";
+  const first = esc(String(o.buyer_name || "").split(" ")[0] || "reader");
+  const next = hasPhysical
+    ? steps([["Payment received", "Thank you. Your order is confirmed."], ["We prepare your books", "Our team picks and packs your order."], deliver ? ["On its way", "We'll call you to arrange delivery."] : ["Ready to collect", "We'll email you the moment it's ready at Kirinyaga Road."]], 1)
+    : steps([["Payment received", "Thank you. Your order is confirmed."], ["Your reading pass is active", "Open your book any time from My library."]], 2);
   const body = `
-    ${heading("Payment received", `Thank you, ${esc(String(o.buyer_name || "").split(" ")[0] || "reader")}`)}
-    <p style="margin:0 0 16px;">Your order <strong>${esc(o.reference)}</strong> is confirmed and paid.</p>
-    ${orderTable(o)}
-    ${hasOnline ? `<p style="margin:22px 0 0;">Your reading pass is active. Open it any time from <strong>My library</strong>.</p>` : ""}
-    ${hasPhysical ? `<p style="margin:16px 0 0;">We'll email you the moment your order is ready${o.delivery_method === "deliver" ? " to send out" : " to collect"}.</p>` : ""}
-    <div style="margin-top:24px;">${button(`${SITE}/account`, "View my account")}</div>`;
-  return layout({ preheader: `Order ${o.reference} confirmed`, title: "Order confirmed", body });
+    ${heading("Payment received &#10003;", `Thank you, ${first}`)}
+    <p style="margin:0 0 20px;">Your order is confirmed and paid. ${hasOnline && !hasPhysical ? "Your book is ready to read now." : "Here's your receipt and what happens next."}</p>
+    ${facts([["Order", esc(o.reference)], ["Date", fmtDate(o.paid_at)], ["Paid with", esc(CHANNEL[o.paystack_channel] || "Paystack")]])}
+    ${kicker("Your books")}${orderItems(o)}
+    ${hasPhysical ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;"><tr><td style="padding:14px 0 0;color:${MUTED};">${deliver ? "Delivery" : "Collection"}</td><td align="right" style="padding:14px 0 0;color:${INK};">${deliver ? "Fee confirmed by our team" : "Free, at Kirinyaga Road"}</td></tr></table>` : ""}
+    ${totalBand("Total paid", o.amount)}
+    ${kicker("What happens next")}${next}
+    ${hasPhysical && !deliver ? collectCard() : ""}
+    <div style="margin-top:28px;">${hasOnline ? button(`${SITE}/account?tab=library`, "Start reading") + button(`${SITE}/account?tab=orders`, "View my order", false) : button(`${SITE}/account?tab=orders`, "View my order") + button(WA, "Chat on WhatsApp", false)}</div>`;
+  return layout({ preheader: `Order ${o.reference} confirmed · ${money(o.amount)} paid`, title: "Order confirmed", body, banner });
 }
 export function orderOfficeEmail(o) {
   const body = `
     ${heading("New paid order", `${money(o.amount)} &middot; ${esc(o.reference)}`)}
-    ${rows([["Customer", esc(o.buyer_name || "")], ["Email", esc(o.buyer_email || "")], ["Phone", esc(o.buyer_phone || "")], ["Paid with", esc(o.paystack_channel || "Paystack")]])}
-    ${kicker("Items")}${orderTable(o)}
+    ${rows([["Customer", esc(o.buyer_name || "")], ["Email", esc(o.buyer_email || "")], ["Phone", esc(o.buyer_phone || "")], ["Paid with", esc(CHANNEL[o.paystack_channel] || "Paystack")], ["Delivery", o.delivery_method === "deliver" ? "Deliver" : "Collect at Kirinyaga Road"]])}
+    ${kicker("Items")}${orderItems(o)}${totalBand("Total paid", o.amount)}
     ${o.delivery_address ? `<p style="margin:18px 0 0;"><strong>Deliver to:</strong> ${esc(o.delivery_address)}</p>` : ""}
     <div style="margin-top:24px;">${button(`${SITE}/admin?tab=orders`, "Open the dashboard")}</div>`;
   return layout({ preheader: `New paid order ${o.reference}`, title: "New paid order", body });
 }
 export function orderStatusEmail(o) {
   const status = FULFIL[o.fulfilment_status] || o.fulfilment_status;
-  const ready = o.fulfilment_status === "ready";
+  const ready = o.fulfilment_status === "ready", deliver = o.delivery_method === "deliver";
   const body = `
-    ${heading("Order update", ready ? "Your order is ready" : esc(status))}
-    <p style="margin:0 0 16px;">Order <strong>${esc(o.reference)}</strong>: ${esc(status)}.</p>
-    ${ready ? `<p style="margin:0 0 16px;">${o.delivery_method === "deliver" ? "Our team will call you to arrange delivery." : "Collect it from Speed Printers Building, 10 Kirinyaga Road, Nairobi. Bring your order reference."}</p>` : ""}
-    ${orderTable(o)}
-    <div style="margin-top:24px;">${button(`${SITE}/account`, "View my account")}</div>`;
-  return layout({ preheader: `Order ${o.reference}: ${status}`, title: "Order update", body });
+    ${heading("Order update", ready ? (deliver ? "Your order is on its way" : "Your order is ready") : esc(status))}
+    <p style="margin:0 0 20px;">Order <strong>${esc(o.reference)}</strong>: ${esc(status)}.${ready && deliver ? " Our team will call you to arrange delivery." : ""}</p>
+    ${ready && !deliver ? collectCard() : ""}
+    ${kicker("Your books")}${orderItems(o)}
+    <div style="margin-top:24px;">${button(`${SITE}/account?tab=orders`, "View my order")}${button(WA, "Chat on WhatsApp", false)}</div>`;
+  return layout({ preheader: `Order ${o.reference}: ${status}`, title: "Order update", body, banner: ready ? banner : "" });
 }
 
 export function merchInterestCustomerEmail(r) {

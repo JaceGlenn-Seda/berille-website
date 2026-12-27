@@ -93,6 +93,17 @@ export async function onCheckoutInit({ request, env }) {
 }
 
 // Mark an order paid exactly once, after checking Paystack's amount and currency.
+// Add each book's cover and author so the emails can show them. Never blocks an email if it fails.
+async function withCovers(cfg, o) {
+  try {
+    const ids = [...new Set((o.items || []).map((i) => i.bookId).filter((x) => /^[A-Za-z0-9-]+$/.test(x || "")))];
+    if (!ids.length) return o;
+    const books = await adminDb(cfg, `books?id=in.(${ids.join(",")})&select=id,author,cover_image,cover_colour`);
+    const by = Object.fromEntries((books || []).map((b) => [b.id, b]));
+    return { ...o, items: o.items.map((i) => ({ ...i, author: i.author || by[i.bookId]?.author, cover_image: by[i.bookId]?.cover_image, cover_colour: by[i.bookId]?.cover_colour })) };
+  } catch { return o; }
+}
+
 async function finalize(cfg, reference, tx) {
   const [order] = await adminDb(cfg, `orders?reference=eq.${encodeURIComponent(reference)}&select=*`);
   if (!order) return null;
@@ -109,9 +120,10 @@ async function finalize(cfg, reference, tx) {
     created_by_id: o.created_by_id, created_by: o.buyer_email, order_id: o.id,
   }));
   if (passes.length) await adminDb(cfg, "reading_licences", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify(passes) });
+  const e = await withCovers(cfg, o);
   await Promise.all([
-    o.buyer_email && sendMail(cfg, { to: o.buyer_email, subject: `Order confirmed · ${o.reference}`, html: orderCustomerEmail(o) }),
-    sendMail(cfg, { to: cfg.office, replyTo: o.buyer_email, subject: `New paid order: ${o.reference} (KES ${Number(o.amount).toLocaleString("en-KE")})`, html: orderOfficeEmail(o) }),
+    e.buyer_email && sendMail(cfg, { to: e.buyer_email, subject: `Order confirmed · ${e.reference}`, html: orderCustomerEmail(e) }),
+    sendMail(cfg, { to: cfg.office, replyTo: e.buyer_email, subject: `New paid order: ${e.reference} (KES ${Number(e.amount).toLocaleString("en-KE")})`, html: orderOfficeEmail(e) }),
   ]);
   return o;
 }
@@ -176,6 +188,6 @@ export async function onOrderStatus({ request, env }) {
   const notify = !!body.notify && ["ready", "delivered", "cancelled"].includes(status);
   const [o] = await adminDb(cfg, `orders?id=eq.${id}`, { method: "PATCH", body: JSON.stringify({ fulfilment_status: status, ...(notify ? { customer_notified_at: now() } : {}) }) });
   if (!o) return json({ error: "Order not found" }, 404);
-  if (notify && o.buyer_email) await sendMail(cfg, { to: o.buyer_email, subject: `Order ${o.reference}: ${status === "ready" ? "ready" : status}`, html: orderStatusEmail(o) });
+  if (notify && o.buyer_email) await sendMail(cfg, { to: o.buyer_email, subject: `Order ${o.reference}: ${status === "ready" ? "ready" : status}`, html: orderStatusEmail(await withCovers(cfg, o)) });
   return json({ ok: true, order: o });
 }

@@ -28,7 +28,7 @@ const servicePages = () => {
           .replace("</head>", () => `${head}</head>`)
           .replace('<div id="root"></div>', () => `<div id="root"></div>${words}`))
       }
-      const urls = ["/", ...Object.values(PILLARS).map((p) => p.path), "/bookstore", "/publish", "/pricing", "/isbn-registration", "/merch", "/about", "/services", "/events", "/faq", "/contact"]
+      const urls = ["/", ...Object.values(PILLARS).map((p) => p.path), "/bookstore", "/publish", "/pricing", "/isbn-registration", "/merch", "/about", "/services", "/events", "/faq", "/contact", "/privacy"]
       writeFileSync(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`)
       writeFileSync(path.join(out, "robots.txt"), `User-agent: *\nDisallow: /account\nDisallow: /admin\nDisallow: /checkout\n\nSitemap: ${SITE}/sitemap.xml\n`)
     },

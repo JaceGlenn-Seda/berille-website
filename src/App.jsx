@@ -24,6 +24,7 @@ import ProtectedRoute from '@/components/ProtectedRoute';
 import Layout from '@/components/layout/Layout';
 import Home from '@/pages/Home';
 import Pillar from '@/pages/Pillar';
+import Privacy from '@/pages/Privacy';
 import Bookstore from '@/pages/Bookstore';
 import BookPage from '@/pages/BookPage';
 import Pricing from '@/pages/Pricing';
@@ -82,6 +83,7 @@ const AuthenticatedApp = () => {
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
         <Route path="/faq" element={<Faq />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="/events" element={<Events />} />
         <Route path="/read-online" element={<Navigate to="/read/salt-and-sunrise" replace />} />
         <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>

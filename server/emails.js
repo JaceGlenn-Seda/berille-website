@@ -7,7 +7,7 @@ const SITE = "https://berillepublishers.com";
 const WA = "https://wa.me/254119444111";
 const money = (n) => "KES " + Number(n).toLocaleString("en-KE");
 
-function layout({ preheader, title, body, banner = "" }) {
+function layout({ preheader, title, body, banner = "", team = false }) {
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet"><title>${esc(title)}</title></head>
 <body style="margin:0;padding:0;background:#f1efea;">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader)}</div>
@@ -34,7 +34,7 @@ function layout({ preheader, title, body, banner = "" }) {
     </tr></table>
   </td></tr>
 </table>
-<div style="max-width:620px;margin:14px auto 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#9a9a9a;text-align:center;">You received this email because you used a form on berillepublishers.com.</div>
+<div style="max-width:620px;margin:14px auto 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#9a9a9a;text-align:center;">${team ? "Sent to the Berille team by berillepublishers.com." : "You received this email because you used a form on berillepublishers.com."}</div>
 </td></tr></table></body></html>`;
 }
 
@@ -261,14 +261,53 @@ export function orderCustomerEmail(o) {
     <div style="margin-top:28px;">${hasOnline ? button(`${SITE}/account?tab=library`, "Start reading") + button(`${SITE}/account?tab=orders`, "View my order", false) : button(`${SITE}/account?tab=orders`, "View my order") + button(WA, "Chat on WhatsApp", false)}</div>`;
   return layout({ preheader: `Order ${o.reference} confirmed · ${money(o.amount)} paid`, title: "Order confirmed", body, banner });
 }
+// Kenyan number → WhatsApp link (07.. / 01.. / +254..), or null.
+const waLink = (phone) => {
+  let d = String(phone || "").replace(/\D/g, "");
+  if (/^0[17]\d{8}$/.test(d)) d = "254" + d.slice(1);
+  return /^254[17]\d{8}$/.test(d) ? `https://wa.me/${d}` : null;
+};
+const fmtTime = (d) => new Date(d || Date.now()).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Africa/Nairobi" });
+
+// For the Berille team: what was bought, who to contact, and what to do next.
 export function orderOfficeEmail(o) {
+  const items = o.items || [];
+  const deliver = o.delivery_method === "deliver";
+  const physical = items.filter((i) => i.kind !== "online");
+  const online = items.filter((i) => i.kind === "online");
+  const count = physical.reduce((n, i) => n + Number(i.qty || 0), 0);
+  const wa = waLink(o.buyer_phone);
+  const link = (href, text) => `<a href="${href}" style="color:${NAVY};text-decoration:underline;">${text}</a>`;
+  const todo = physical.length
+    ? steps([["Paid", `${money(o.amount)} received by ${esc(CHANNEL[o.paystack_channel] || "Paystack")} at ${fmtTime(o.paid_at)}.`],
+        ["Pick and pack", `${count} ${count === 1 ? "copy" : "copies"} (list below). Mark the order <strong>Being prepared</strong> in the dashboard.`],
+        deliver ? ["Arrange delivery", "Call the customer to agree the delivery fee and time, then mark it <strong>Delivered</strong>."]
+                : ["Mark it ready", "Mark it <strong>Ready</strong> in the dashboard. The customer gets the \"ready to collect\" email automatically."]], 1)
+    : steps([["Paid", `${money(o.amount)} received by ${esc(CHANNEL[o.paystack_channel] || "Paystack")} at ${fmtTime(o.paid_at)}.`],
+        ["Nothing to do", "The reading pass was given automatically. The customer can read now."]], 2);
   const body = `
-    ${heading("New paid order", `${money(o.amount)} &middot; ${esc(o.reference)}`)}
-    ${rows([["Customer", esc(o.buyer_name || "")], ["Email", esc(o.buyer_email || "")], ["Phone", esc(o.buyer_phone || "")], ["Paid with", esc(CHANNEL[o.paystack_channel] || "Paystack")], ["Delivery", o.delivery_method === "deliver" ? "Deliver" : "Collect at Kirinyaga Road"]])}
-    ${kicker("Items")}${orderItems(o)}${totalBand("Total paid", o.amount)}
-    ${o.delivery_address ? `<p style="margin:18px 0 0;"><strong>Deliver to:</strong> ${esc(o.delivery_address)}</p>` : ""}
-    <div style="margin-top:24px;">${button(`${SITE}/admin?tab=orders`, "Open the dashboard")}</div>`;
-  return layout({ preheader: `New paid order ${o.reference}`, title: "New paid order", body });
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td valign="top">
+        <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:${GOLD};font-weight:bold;">New paid order</div>
+        <div style="margin-top:10px;font-family:${SERIF};font-size:40px;line-height:1;color:${NAVY};">${money(o.amount)}</div>
+        <div style="margin-top:8px;font-size:13px;color:${MUTED};">${esc(o.reference)} &middot; ${fmtTime(o.paid_at)}</div>
+      </td>
+      <td valign="top" align="right">
+        <div style="display:inline-block;padding:8px 12px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;white-space:nowrap;${physical.length ? (deliver ? `background:#FDF1E3;color:#9A5B13;` : `background:#E9F2EC;color:#1E6B3A;`) : `background:${CREAM};color:${NAVY};`}">${physical.length ? (deliver ? "To deliver" : "To collect") : "Read online"}</div>
+      </td></tr></table>
+    ${kicker("Customer")}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${CREAM};font-family:Arial,Helvetica,sans-serif;"><tr><td style="padding:18px 20px;font-size:14px;line-height:1.7;color:${INK};">
+      <div style="font-family:${SERIF};font-size:22px;color:${NAVY};line-height:1.2;margin-bottom:4px;">${esc(o.buyer_name || "Customer")}</div>
+      ${o.buyer_phone ? `${link(`tel:${esc(String(o.buyer_phone).replace(/\s/g, ""))}`, esc(o.buyer_phone))}${wa ? ` &nbsp;&middot;&nbsp; ${link(wa, "WhatsApp")}` : ""}<br>` : ""}
+      ${o.buyer_email ? `${link(`mailto:${esc(o.buyer_email)}`, esc(o.buyer_email))}<br>` : ""}
+      ${deliver && o.delivery_address ? `<div style="margin-top:8px;"><span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:${MUTED};">Deliver to</span><br>${esc(o.delivery_address)}</div>` : ""}
+    </td></tr></table>
+    ${kicker("What to do")}${todo}
+    ${kicker(physical.length ? `Pick list &middot; ${count} ${count === 1 ? "copy" : "copies"}` : "Items")}${orderItems({ ...o, items: [...physical, ...online] })}
+    ${totalBand("Total paid", o.amount)}
+    <div style="margin-top:26px;">${button(`${SITE}/admin?tab=orders`, "Open in dashboard")}${wa ? button(wa, "WhatsApp customer", false) : o.buyer_email ? button(`mailto:${esc(o.buyer_email)}`, "Email customer", false) : ""}</div>
+    <p style="margin:22px 0 0;font-size:12px;color:${MUTED};">Paystack has confirmed this payment. You can also see it in the Paystack dashboard under Transactions, reference ${esc(o.reference)}.</p>`;
+  return layout({ preheader: `${money(o.amount)} from ${o.buyer_name || o.buyer_email || "a customer"} · ${physical.length ? (deliver ? "to deliver" : "to collect") : "read online"}`, title: "New paid order", body, team: true });
 }
 export function orderStatusEmail(o) {
   const status = FULFIL[o.fulfilment_status] || o.fulfilment_status;

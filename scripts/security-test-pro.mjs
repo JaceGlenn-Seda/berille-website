@@ -40,7 +40,9 @@ const count = async (table, filter = "") => {
   const res = await admin(`/rest/v1/${table}?select=*${filter}`, { method: "HEAD", headers: { Prefer: "count=exact" } });
   return Number((res.headers.get("content-range") || "*/0").split("/")[1]);
 };
-const noLeak = (t) => !/stack|at Object\.|database error|pgrst\d|postgres|syntax error|node_modules/i.test(t || "");
+// Signs of an internal error leaking out (a stack trace, database messages, file paths).
+// Careful: "stack" alone would match "paystack" in every normal checkout reply.
+const noLeak = (t) => !/"stack"|\n\s+at [\w.<]+ \(|at Object\.|database error|pgrst\d|postgres|syntax error|node_modules/i.test(t || "");
 
 const stamp = Date.now(), PASSWORD = crypto.randomBytes(18).toString("base64url") + "aA1!";
 const users = {};

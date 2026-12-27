@@ -12,7 +12,9 @@
     "preview": "vite preview",
     "pay-test": "vite build --mode practice && wrangler dev --port 8787",
     "security-test": "node scripts/security-test.mjs",
-    "security-test:deep": "node scripts/security-test-deep.mjs"
+    "security-test:deep": "node scripts/security-test-deep.mjs",
+    "security-test:pro": "node scripts/security-test-pro.mjs",
+    "security-test:all": "node scripts/security-test.mjs && node scripts/security-test-deep.mjs && node scripts/security-test-pro.mjs"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^17.0.0",

@@ -180,3 +180,16 @@ create policy "avatars: delete own" on storage.objects for delete to authenticat
 drop policy if exists "submissions: author creates" on public.submissions;
 create policy "submissions: author creates" on public.submissions
   for insert to authenticated with check (created_by_id = auth.uid() and coalesce(status, 'submitted') = 'submitted');
+
+-- Junk can't be planted by going around the website: real emails, sensible sizes and totals.
+-- (NOT VALID: checks every new row without failing on anything already saved.)
+alter table public.subscribers drop constraint if exists subscribers_email_ok;
+alter table public.subscribers add constraint subscribers_email_ok
+  check (length(email) <= 160 and email ~ '^[^[:space:]@<>"]+@[^[:space:]@<>"]+\.[^[:space:]@<>"]+$') not valid;
+alter table public.quote_requests drop constraint if exists quote_requests_sane;
+alter table public.quote_requests add constraint quote_requests_sane
+  check (quantity between 1 and 100000 and total_kes >= 0 and total_kes < 100000000
+         and length(name) <= 120 and length(email) <= 160 and coalesce(length(phone), 0) <= 40) not valid;
+alter table public.isbn_requests drop constraint if exists isbn_requests_sane;
+alter table public.isbn_requests add constraint isbn_requests_sane
+  check (length(name) <= 120 and length(email) <= 160 and length(book_title) <= 200) not valid;

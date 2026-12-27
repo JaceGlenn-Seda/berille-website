@@ -36,8 +36,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative isolate overflow-hidden bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-[1240px] px-6 lg:px-8 pt-16 lg:pt-20 pb-8">
+    <footer className="bg-background px-3 pb-3 sm:px-5 sm:pb-5">
+      <div className="relative isolate overflow-hidden mx-auto max-w-[1400px] rounded-[28px] bg-primary text-primary-foreground px-6 sm:px-10 lg:px-14 pt-14 pb-8">
         {/* Open Berille notebook, tinted into the navy */}
         <img src="/merch/notebook-2.webp" alt="" aria-hidden="true" loading="lazy" className="absolute -z-10 inset-y-0 right-0 h-full w-full lg:w-[68%] object-cover object-[50%_35%] opacity-50 mix-blend-luminosity" style={{ WebkitMaskImage: "linear-gradient(90deg, transparent, #000 55%)", maskImage: "linear-gradient(90deg, transparent, #000 55%)" }} />
         <div aria-hidden="true" className="absolute -z-10 inset-0 bg-gradient-to-r from-primary via-primary/80 to-primary/45" />

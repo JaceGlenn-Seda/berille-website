@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { IMG } from "@/lib/brand";
+import HomeHero from "@/components/home/HomeHero";
+import HomeFaq from "@/components/home/HomeFaq";
+import ContactBand from "@/components/home/ContactBand";
 import StockPhoto from "@/components/StockPhoto";
 import { Cta, Icon, SERVICES } from "@/components/landing/shared";
 
@@ -71,15 +73,7 @@ function Suite() {
 export default function Home() {
   return (
     <div className="bg-white">
-      <section className="relative isolate min-h-[82svh] lg:min-h-[88vh] flex items-center justify-center text-center text-white overflow-hidden bg-[#001a33]">
-        <img src={IMG.hero} alt="Leather-bound book in a Nairobi library" className="absolute inset-0 -z-10 w-full h-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-[#001a33]/45 lg:bg-transparent lg:bg-gradient-to-b lg:from-[#001a33]/80 lg:via-[#003366]/65 lg:to-[#001a33]/85" />
-        <div className="px-6 py-24 max-w-4xl">
-          <h1 className="font-heading italic font-semibold text-[#C9A55E] text-[clamp(3rem,8vw,6.5rem)] leading-[0.95] [text-shadow:0_2px_18px_rgba(0,15,35,0.6)] lg:[text-shadow:none]">Discipleship Through Literature</h1>
-          <p className="mt-7 text-lg md:text-xl text-white/90 max-w-2xl mx-auto">Read, publish and print with Berille, all from one free account. Pay with M-Pesa or card.</p>
-          <Cta dark centre className="mt-10" />
-        </div>
-      </section>
+      <HomeHero />
       {CHAPTERS.map((c, i) => (
         <section key={c.title} className="grid lg:grid-cols-2 items-stretch bg-white">
           <div className={`relative h-[62vw] lg:h-[620px] overflow-hidden bg-[#e9e4d8] ${i % 2 ? "lg:order-2" : ""}`}>
@@ -103,6 +97,8 @@ export default function Home() {
           <Cta dark className="mt-8 lg:mt-10" />
         </div>
       </section>
+      <HomeFaq />
+      <ContactBand />
     </div>
   );
 }

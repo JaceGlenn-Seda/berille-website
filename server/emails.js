@@ -307,7 +307,7 @@ export function orderOfficeEmail(o) {
     ${totalBand("Total paid", o.amount)}
     <div style="margin-top:26px;">${button(`${SITE}/admin?tab=orders`, "Open in dashboard")}${wa ? button(wa, "WhatsApp customer", false) : o.buyer_email ? button(`mailto:${esc(o.buyer_email)}`, "Email customer", false) : ""}</div>
     <p style="margin:22px 0 0;font-size:12px;color:${MUTED};">Paystack has confirmed this payment. You can also see it in the Paystack dashboard under Transactions, reference ${esc(o.reference)}.</p>`;
-  return layout({ preheader: `${money(o.amount)} from ${o.buyer_name || o.buyer_email || "a customer"} · ${physical.length ? (deliver ? "to deliver" : "to collect") : "read online"}`, title: "New paid order", body, team: true });
+  return layout({ preheader: `${money(o.amount)} from ${o.buyer_name || o.buyer_email || "a customer"} · ${physical.length ? (deliver ? "to deliver" : "to collect") : "read online"}`, title: "New paid order", body, team: true, banner });
 }
 export function orderStatusEmail(o) {
   const status = FULFIL[o.fulfilment_status] || o.fulfilment_status;

@@ -44,3 +44,4 @@ base44/.app.jsonc
 .dev.vars
 .dev.vars.*
 security-results.json
+security-results-deep.json

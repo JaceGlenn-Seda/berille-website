@@ -668,3 +668,9 @@ create policy "avatars: change own" on storage.objects for update to authenticat
 drop policy if exists "avatars: delete own" on storage.objects;
 create policy "avatars: delete own" on storage.objects for delete to authenticated
   using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- 8. Security hardening (from the security tests) --------------------------------
+-- New manuscripts always start as "submitted": authors can't mark their own work approved or live.
+drop policy if exists "submissions: author creates" on public.submissions;
+create policy "submissions: author creates" on public.submissions
+  for insert to authenticated with check (created_by_id = auth.uid() and coalesce(status, 'submitted') = 'submitted');

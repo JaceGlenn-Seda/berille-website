@@ -11,7 +11,8 @@ export const json = (data, status = 200) =>
 export const esc = (v) =>
   String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-export const clean = (v, max) => String(v ?? "").trim().slice(0, max);
+// Trim, drop invisible control and text-direction characters (they can crash the database or disguise text), cut to length.
+export const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g, "").trim().slice(0, max);
 export const isEmail = (v) => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(v);
 
 export function settings(env) {

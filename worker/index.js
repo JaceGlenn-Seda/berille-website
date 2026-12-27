@@ -16,7 +16,8 @@ export default {
       const handler = routes[url.pathname.slice(5)];
       if (!handler) return json({ error: "Not found" }, 404);
       if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
-      return handler({ request, env, ctx });
+      try { return await handler({ request, env, ctx }); }
+      catch (e) { console.error(`[api] ${url.pathname} failed:`, e?.message || e); return json({ error: "Something went wrong. Please try again." }, 500); }
     }
     return env.ASSETS.fetch(request);
   },

@@ -40,7 +40,11 @@ export async function db(cfg, path, init = {}) {
       ...(init.headers || {}),
     },
   });
-  if (!res.ok) throw new Error(`Database error ${res.status}: ${await res.text()}`);
+  if (!res.ok) {
+    // Full details go to the server log only; customers see a plain message.
+    console.error(`[db] ${res.status} ${path}: ${(await res.text()).slice(0, 500)}`);
+    throw new Error("Something went wrong on our side. Please try again in a moment.");
+  }
   return res.status === 204 || res.headers.get("content-length") === "0" ? null : res.json().catch(() => null);
 }
 
@@ -96,7 +100,11 @@ export async function adminDb(cfg, path, init = {}) {
       ...(init.headers || {}),
     },
   });
-  if (!res.ok) throw new Error(`Database error ${res.status}: ${await res.text()}`);
+  if (!res.ok) {
+    // Full details go to the server log only; customers see a plain message.
+    console.error(`[db] ${res.status} ${path}: ${(await res.text()).slice(0, 500)}`);
+    throw new Error("Something went wrong on our side. Please try again in a moment.");
+  }
   return res.status === 204 ? null : res.json().catch(() => null);
 }
 

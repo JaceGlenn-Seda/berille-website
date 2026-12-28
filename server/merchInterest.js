@@ -1,4 +1,4 @@
-import { json, clean, isEmail, settings, db, sendMail } from "./common.js";
+import { json, clean, readBody, isEmail, settings, adminDb, sendMail } from "./common.js";
 import { merchInterestCustomerEmail, merchInterestOfficeEmail } from "./emails.js";
 import { merchById } from "../src/lib/merch.js";
 
@@ -6,7 +6,7 @@ import { merchById } from "../src/lib/merch.js";
 // Saved as a quote request (service "Merchandise", total 0 because no price is set yet) so no lead is lost.
 export async function onRequestPost({ request, env }) {
   const cfg = settings(env);
-  const body = await request.json().catch(() => ({}));
+  const body = await readBody(request);
   const product = merchById(clean(body.item_id, 40));
   const name = clean(body.name, 120), email = clean(body.email, 160), phone = clean(body.phone, 40), note = clean(body.note, 300);
   const quantity = Math.max(1, Math.min(999, Math.floor(Number(body.quantity)) || 1));
@@ -15,8 +15,8 @@ export async function onRequestPost({ request, env }) {
 
   const r = { item: product.name, name, email, phone, note, quantity };
   try {
-    await db(cfg, "quote_requests", {
-      method: "POST",
+    await adminDb(cfg, "quote_requests", {
+      method: "POST", headers: { Prefer: "return=minimal" },
       body: JSON.stringify({ name, email, phone, service: "Merchandise", material: `Berille ${product.name}${note ? ` (${note})` : ""}`, quantity, total_kes: 0, status: "new" }),
     });
   } catch {

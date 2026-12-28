@@ -1,4 +1,4 @@
-import { json, clean, settings, sendMail } from "./common.js";
+import { json, clean, readBody, settings, sendMail } from "./common.js";
 import { submissionOfficeEmail, submissionAuthorEmail } from "./emails.js";
 
 // Called by the publish form right after a submission is saved. The submission is
@@ -8,7 +8,7 @@ export async function onRequestPost({ request, env }) {
   const cfg = settings(env);
   const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   if (!token) return json({ error: "Please sign in" }, 401);
-  const body = await request.json().catch(() => ({}));
+  const body = await readBody(request);
   const reference = clean(body.reference, 20);
   if (!/^BER-[A-Z0-9]{4,12}$/.test(reference)) return json({ error: "Bad reference" }, 400);
 

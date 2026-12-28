@@ -48,3 +48,4 @@ security-results-deep.json
 security-results-pro.json
 .dev.vars.live
 security-results*-live.json
+security-results*.json

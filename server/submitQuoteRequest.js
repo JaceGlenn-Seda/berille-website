@@ -1,4 +1,4 @@
-import { json, clean, isEmail, settings, db, sendMail, toBase64, getUser } from "./common.js";
+import { json, clean, readBody, isEmail, settings, db, adminDb, sendMail, toBase64, getUser } from "./common.js";
 import { quotePdf } from "./quotePdf.js";
 import { quoteCustomerEmail, quoteOfficeEmail } from "./emails.js";
 
@@ -7,7 +7,7 @@ const SERVICES = ["Paper printing", "Stickers", "Banners"];
 export async function onRequestPost({ request, env }) {
   const origin = new URL(request.url).origin;
   const cfg = settings(env);
-  const body = await request.json().catch(() => ({}));
+  const body = await readBody(request);
 
   const name = clean(body.name, 120);
   const email = clean(body.email, 160);
@@ -34,12 +34,11 @@ export async function onRequestPost({ request, env }) {
     const unit = base.price_kes + addon("Lamination", lamination) + addon("Foil", foil);
     const total = unit * quantity;
 
-    // Signed in? Save it as that person (their own token), so it shows in their account.
+    // Signed in? Save it under that person, so it shows in their account. Only the server may save quotes.
     const user = await getUser(cfg, request).catch(() => null);
-    await db(cfg, "quote_requests", {
-      method: "POST",
-      ...(user ? { headers: { Authorization: `Bearer ${user.token}` } } : {}),
-      body: JSON.stringify({ name, email, phone, service, material, sides, quantity, lamination, foil, total_kes: total, status: "new" }),
+    await adminDb(cfg, "quote_requests", {
+      method: "POST", headers: { Prefer: "return=minimal" },
+      body: JSON.stringify({ created_by_id: user?.id || null, created_by: user?.email || null, name, email, phone, service, material, sides, quantity, lamination, foil, total_kes: total, status: "new" }),
     });
 
     const now = new Date();

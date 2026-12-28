@@ -1,4 +1,4 @@
-import { json, clean, settings, sendMail, getUser, adminDb, isAdmin } from "./common.js";
+import { json, clean, readBody, settings, sendMail, getUser, adminDb, isAdmin } from "./common.js";
 import { orderCustomerEmail, orderOfficeEmail, orderStatusEmail } from "./emails.js";
 import { MERCH } from "../src/lib/merch.js";
 import { READ_PASS } from "../src/lib/brand.js";
@@ -20,6 +20,7 @@ const idList = (ids) => [...new Set(ids)].map((x) => `"${String(x).replace(/[^A-
 // Turn what the browser sent into priced order lines. Anything unknown, unpriced or unavailable is refused.
 async function priceItems(cfg, raw) {
   if (!Array.isArray(raw) || raw.length === 0 || raw.length > 30) throw new Error("Your cart is empty");
+  if (raw.some((i) => !i || typeof i !== "object" || Array.isArray(i))) throw new Error("Unknown item in cart");
   const bookIds = raw.filter((i) => i.kind === "print" || i.kind === "online").map((i) => i.bookId);
   const merchIds = raw.filter((i) => i.kind === "merch").map((i) => i.merchId);
   const books = bookIds.length ? await adminDb(cfg, `books?id=in.(${idList(bookIds)})&status=eq.live&select=id,slug,title,author,price_paperback,price_hardcover,readable_online`) : [];
@@ -35,7 +36,7 @@ async function priceItems(cfg, raw) {
     }
     if (i.kind === "online") {
       const b = books.find((x) => x.id === i.bookId);
-      const pass = PASS[i.passType];
+      const pass = Object.hasOwn(PASS, String(i.passType)) ? PASS[i.passType] : null;
       if (!b || !b.readable_online || !pass) throw new Error(`${i.title || "A reading pass"} is not available`);
       return { kind: "online", bookId: b.id, slug: b.slug, title: b.title, author: b.author, format: pass.label, passType: i.passType, price: pass.price, qty: 1 };
     }
@@ -56,7 +57,7 @@ export async function onCheckoutInit({ request, env }) {
   const user = await getUser(cfg, request);
   if (!user) return json({ error: "Please sign in to check out" }, 401);
   if (!cfg.paystackKey || !cfg.serviceKey) return json({ error: "Online payments are being set up. Please try again soon." }, 503);
-  const body = await request.json().catch(() => ({}));
+  const body = await readBody(request);
   let lines;
   try { lines = await priceItems(cfg, body.items); } catch (e) { return json({ error: e.message }, 400); }
   const physical = lines.some((l) => l.kind !== "online");
@@ -66,7 +67,7 @@ export async function onCheckoutInit({ request, env }) {
   if (physical && !/^\+?[0-9 ]{9,16}$/.test(phone)) return json({ error: "Please add a phone number we can call about your order" }, 400);
   if (delivery === "deliver" && address.length < 6) return json({ error: "Please add a delivery address" }, 400);
   const amount = lines.reduce((s, l) => s + l.price * l.qty, 0);
-  if (amount <= 0) return json({ error: "Nothing to pay for" }, 400);
+  if (!Number.isFinite(amount) || amount <= 0) return json({ error: "Nothing to pay for" }, 400);
 
   const reference = newRef();
   const [order] = await adminDb(cfg, "orders", { method: "POST", body: JSON.stringify({
@@ -139,7 +140,7 @@ export async function onCheckoutVerify({ request, env }) {
   const cfg = settings(env);
   const user = await getUser(cfg, request);
   if (!user) return json({ error: "Please sign in" }, 401);
-  const body = await request.json().catch(() => ({}));
+  const body = await readBody(request);
   const reference = clean(body.reference, 40);
   if (!/^BRL-\d{6}-[A-F0-9]{6}$/.test(reference)) return json({ error: "Unknown order" }, 400);
   const [order] = await adminDb(cfg, `orders?reference=eq.${reference}&select=id,reference,status,amount,items,created_by_id,delivery_method,fulfilment_status`);
@@ -168,7 +169,7 @@ export async function onPaystackWebhook({ request, env }) {
   const sig = request.headers.get("x-paystack-signature") || "";
   if (!sameText(await hmac512(cfg.paystackKey, raw), sig.toLowerCase())) return json({ error: "Bad signature" }, 401);
   let event; try { event = JSON.parse(raw); } catch { return json({ error: "Bad body" }, 400); }
-  if (event.event === "charge.success" && event.data?.reference) {
+  if (event?.event === "charge.success" && event.data?.reference) {
     const tx = await verifyWithPaystack(cfg, event.data.reference);
     if (tx) await finalize(cfg, event.data.reference, tx);
   }
@@ -181,7 +182,7 @@ export async function onOrderStatus({ request, env }) {
   const cfg = settings(env);
   const user = await getUser(cfg, request);
   if (!(await isAdmin(cfg, user))) return json({ error: "Team members only" }, 403);
-  const body = await request.json().catch(() => ({}));
+  const body = await readBody(request);
   const id = clean(body.id, 40).replace(/[^A-Za-z0-9]/g, "");
   const status = FULFIL.includes(body.fulfilment_status) ? body.fulfilment_status : null;
   if (!id || !status) return json({ error: "Bad request" }, 400);

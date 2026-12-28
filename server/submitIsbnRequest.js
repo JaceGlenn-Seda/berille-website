@@ -1,9 +1,9 @@
-import { json, clean, isEmail, settings, db, sendMail } from "./common.js";
+import { json, clean, readBody, isEmail, settings, adminDb, sendMail } from "./common.js";
 import { isbnCustomerEmail, isbnOfficeEmail } from "./emails.js";
 
 export async function onRequestPost({ request, env }) {
   const cfg = settings(env);
-  const body = await request.json().catch(() => ({}));
+  const body = await readBody(request);
 
   const name = clean(body.name, 120);
   const email = clean(body.email, 160);
@@ -16,8 +16,8 @@ export async function onRequestPost({ request, env }) {
   if (!isEmail(email)) return json({ error: "A valid email is required" }, 400);
 
   try {
-    await db(cfg, "isbn_requests", {
-      method: "POST",
+    await adminDb(cfg, "isbn_requests", {
+      method: "POST", headers: { Prefer: "return=minimal" },
       body: JSON.stringify({ name, email, phone, book_title, pages, description, status: "new" }),
     });
 

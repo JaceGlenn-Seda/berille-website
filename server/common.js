@@ -13,6 +13,11 @@ export const esc = (v) =>
 
 // Trim, drop invisible control and text-direction characters (they can crash the database or disguise text), cut to length.
 export const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g, "").trim().slice(0, max);
+// The request body as a plain object, whatever was sent (null, a list, text or garbage become {}).
+export async function readBody(request) {
+  const b = await request.json().catch(() => null);
+  return b && typeof b === "object" && !Array.isArray(b) ? b : {};
+}
 export const isEmail = (v) => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(v);
 
 export function settings(env) {

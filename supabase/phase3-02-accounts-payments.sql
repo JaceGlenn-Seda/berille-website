@@ -200,3 +200,56 @@ grant all on all sequences in schema public to service_role;
 grant execute on all functions in schema public to service_role;
 alter default privileges in schema public grant all on tables to service_role;
 alter default privileges in schema public grant all on sequences to service_role;
+
+-- 10. Second hardening round (28 Dec 2026) ---------------------------------------
+-- Deploy the website code that goes with this FIRST: from here on only the server saves quotes, ISBN requests and subscribers.
+drop policy if exists "quote_requests: anyone submits" on public.quote_requests;
+drop policy if exists "isbn_requests: anyone submits" on public.isbn_requests;
+drop policy if exists "subscribers: anyone joins" on public.subscribers;
+
+-- Nobody but the server ever needs these table-wide powers (TRUNCATE ignores row rules).
+revoke truncate, references, trigger on all tables in schema public from anon, authenticated;
+alter default privileges in schema public revoke truncate, references, trigger on tables from anon, authenticated;
+
+-- Pictures still open by their link, but nobody can list the folders (folder names are account ids).
+drop policy if exists "avatars: public read" on storage.objects;
+drop policy if exists "avatars: list own" on storage.objects;
+create policy "avatars: list own" on storage.objects for select to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "covers: public read" on storage.objects;
+drop policy if exists "covers: admin lists" on storage.objects;
+create policy "covers: admin lists" on storage.objects for select using (bucket_id = 'covers' and public.is_admin());
+
+-- Manuscripts: the file types the publish form accepts, up to 50 MB.
+update storage.buckets set file_size_limit = 52428800, allowed_mime_types = array[
+  'application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'image/jpeg','image/png','application/octet-stream'] where id = 'manuscripts';
+
+-- Sensible sizes, and a profile picture must be the person's own uploaded file (no outside tracking links).
+alter table public.profiles drop constraint if exists profiles_sane;
+alter table public.profiles add constraint profiles_sane check (
+  coalesce(length(full_name), 0) <= 200 and coalesce(length(phone), 0) <= 40 and coalesce(length(county), 0) <= 120
+  and coalesce(length(town), 0) <= 120 and coalesce(length(heard_from), 0) <= 200
+  and coalesce(cardinality(interests), 0) <= 30 and coalesce(length(interests::text), 0) <= 2000
+  and (avatar_url is null or avatar_url ~ ('^https://[a-z0-9]+\.supabase\.co/storage/v1/object/public/avatars/' || id::text || '/[A-Za-z0-9._-]{1,120}$'))) not valid;
+alter table public.submissions drop constraint if exists submissions_sane;
+alter table public.submissions add constraint submissions_sane check (
+  (reference is null or reference ~ '^BER-[A-Z0-9]{4,12}$') and length(title) <= 300 and coalesce(length(subtitle), 0) <= 300
+  and coalesce(length(author_name), 0) <= 200 and coalesce(length(category), 0) <= 120 and coalesce(length(description), 0) <= 10000
+  and coalesce(length(product_type), 0) <= 120 and coalesce(length(specs::text), 0) <= 20000 and coalesce(length(channels::text), 0) <= 2000
+  and coalesce(retail_price, 0) between 0 and 1000000
+  and (coalesce(manuscript_file, '') = '' or (length(manuscript_file) <= 500 and manuscript_file like 'manuscripts/' || created_by_id::text || '/%'))
+  and (coalesce(cover_file, '') = '' or (length(cover_file) <= 500 and cover_file like 'manuscripts/' || created_by_id::text || '/%'))) not valid;
+
+-- A very long name at sign-up is shortened instead of blocking the account.
+create or replace function public.handle_new_user() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare t text := new.raw_user_meta_data ->> 'account_type';
+begin
+  insert into public.profiles (id, email, full_name, account_type)
+  values (new.id, new.email,
+          left(coalesce(new.raw_user_meta_data ->> 'full_name', new.raw_user_meta_data ->> 'name'), 200),
+          case when t in ('reader', 'author', 'print') then t end)
+  on conflict (id) do nothing;
+  return new;
+end $$;

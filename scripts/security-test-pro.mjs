@@ -212,7 +212,10 @@ async function main() {
     ["profiles", "PATCH", `id=neq.${A.id}`, { full_name: "Hacked" }],
     ["profiles", "DELETE", `id=eq.${A.id}`],
   ];
-  for (const [table, method, filter, body] of writes) {
+  // On the live site, only attack this test's own records. security-test-max covers the shared tables there
+  // by writing back the value already in place, so a hole could never damage real prices or customers.
+  const safe = LIVE ? writes.filter(([, , f]) => f.includes(A.id) && !f.includes("neq") || (anyOrder?.id && f.includes(anyOrder.id))) : writes;
+  for (const [table, method, filter, body] of safe) {
     const before = await count(table);
     const res = await as(A.token, `/rest/v1/${table}?${filter}`, { method, body: body ? JSON.stringify(body) : undefined });
     const d = await jsonOf(res);

@@ -222,7 +222,7 @@ async function main() {
   record("Database", "Visitors can't plant fake approved quotes with made-up totals", x.status >= 400, `status ${x.status}`);
   x = await as(null, "/rest/v1/subscribers", { method: "POST", body: JSON.stringify({ email: "<script>alert(1)</script>" }) });
   record("Database", "Visitors can't plant junk in the newsletter list", x.status >= 400, `status ${x.status}`);
-  x = await as(A.token, "/rest/v1/reading_licences?licence_id=neq.zzz", { method: "DELETE", headers: { Prefer: "return=representation" } });
+  x = await as(A.token, LIVE ? `/rest/v1/reading_licences?created_by_id=eq.${B.id}` : "/rest/v1/reading_licences?licence_id=neq.zzz", { method: "DELETE", headers: { Prefer: "return=representation" } });
   d = await jsonOf(x);
   record("Database", "A customer can't delete reading passes", blocked(x, d), `status ${x.status}`);
   x = await as(A.token, "/graphql/v1", { method: "POST", body: JSON.stringify({ query: "{ ordersCollection { edges { node { reference created_by_id } } } }" }) });

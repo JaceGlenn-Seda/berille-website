@@ -13,7 +13,9 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) {
-      const handler = routes[url.pathname.slice(5)];
+      // Own routes only: built-in object names such as "constructor" must not match.
+      const name = url.pathname.slice(5);
+      const handler = Object.hasOwn(routes, name) ? routes[name] : null;
       if (!handler) return json({ error: "Not found" }, 404);
       if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
       try { return await handler({ request, env, ctx }); }

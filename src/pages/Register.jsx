@@ -88,10 +88,10 @@ export default function Register() {
 
   if (step === "otp") {
     return (
-      <AuthLayout title="Check your email" subtitle={`We sent a 6-digit code to ${email}`} scene={t?.id || "reader"}>
+      <AuthLayout title="Check your email" subtitle={`We sent a code to ${email}. Enter all the digits.`} scene={t?.id || "reader"}>
         {err}
-        <InputOTP maxLength={6} value={otpCode} onChange={setOtpCode} autoFocus autoComplete="one-time-code">
-          <InputOTPGroup>{[0, 1, 2, 3, 4, 5].map((i) => <InputOTPSlot key={i} index={i} className="!rounded-none w-12 h-14 text-lg bg-white" />)}</InputOTPGroup>
+        <InputOTP maxLength={8} value={otpCode} onChange={(v) => setOtpCode(v.replace(/\D/g, ""))} pattern="^[0-9]*$" autoFocus autoComplete="one-time-code">
+          <InputOTPGroup>{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <InputOTPSlot key={i} index={i} className="!rounded-none w-9 h-12 sm:w-11 sm:h-14 text-lg bg-white" />)}</InputOTPGroup>
         </InputOTP>
         <button className={`${primaryBtn} mt-6`} onClick={verify} disabled={loading || otpCode.length < 6}>
           {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Verifying…</> : "Verify and continue"}

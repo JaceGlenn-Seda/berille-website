@@ -193,3 +193,10 @@ alter table public.quote_requests add constraint quote_requests_sane
 alter table public.isbn_requests drop constraint if exists isbn_requests_sane;
 alter table public.isbn_requests add constraint isbn_requests_sane
   check (length(name) <= 120 and length(email) <= 160 and length(book_title) <= 200) not valid;
+
+-- 9. Server key access (older projects don't grant this by default) --------------
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant execute on all functions in schema public to service_role;
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant all on sequences to service_role;

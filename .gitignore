@@ -46,3 +46,5 @@ base44/.app.jsonc
 security-results.json
 security-results-deep.json
 security-results-pro.json
+.dev.vars.live
+security-results*-live.json

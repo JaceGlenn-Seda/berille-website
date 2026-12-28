@@ -5,17 +5,21 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
 
-const SITE = process.env.SITE || "http://localhost:8787";
+// --live attacks the real site (berillepublishers.com) using the keys in .dev.vars.live.
+// The live site must be switched to the Paystack TEST key while this runs, so no real transactions are created.
+const LIVE = process.argv.includes("--live");
+const SITE = process.env.SITE || (LIVE ? "https://berillepublishers.com" : "http://localhost:8787");
 const vars = Object.fromEntries(
-  fs.readFileSync(new URL("../.dev.vars", import.meta.url), "utf8").replace(/^\uFEFF/, "").split(/\r?\n/)
+  fs.readFileSync(new URL(LIVE ? "../.dev.vars.live" : "../.dev.vars", import.meta.url), "utf8").replace(/^\uFEFF/, "").split(/\r?\n/)
     .map((l) => l.trim()).filter((l) => /^[A-Z_]+\s*=/.test(l))
     .map((l) => [l.slice(0, l.indexOf("=")).trim(), l.slice(l.indexOf("=") + 1).trim().replace(/^["']|["']$/g, "")]),
 );
 const SB = vars.SUPABASE_URL, ANON = vars.SUPABASE_ANON_KEY, SERVICE = vars.SUPABASE_SERVICE_ROLE_KEY, PSK = vars.PAYSTACK_SECRET_KEY;
 const missing = Object.entries({ SUPABASE_URL: SB, SUPABASE_ANON_KEY: ANON, SUPABASE_SERVICE_ROLE_KEY: SERVICE, PAYSTACK_SECRET_KEY: PSK }).filter(([, v]) => !v).map(([k]) => k);
 if (missing.length) { console.error(`Missing in .dev.vars: ${missing.join(", ")}`); process.exit(1); }
-if (!SB.includes("lqgtifuixvgcktcdhrxg")) { console.error("Refusing to run: .dev.vars does not point at the practice database."); process.exit(1); }
+if (!SB.includes(LIVE ? "ydiyofxvzdlfjowwqbbk" : "lqgtifuixvgcktcdhrxg")) { console.error(`Refusing to run: the keys file does not point at the ${LIVE ? "live" : "practice"} database.`); process.exit(1); }
 if (!PSK.startsWith("sk_test_")) { console.error("Refusing to run: use the Paystack TEST secret key."); process.exit(1); }
+if (LIVE) console.log("⚠️  LIVE mode: make sure the live site's Cloudflare PAYSTACK_SECRET_KEY is the TEST key right now, and switch it back to the live key afterwards.");
 
 const results = [];
 const record = (area, test, pass, detail = "") => {
@@ -193,6 +197,6 @@ catch (e) { console.error(`\nThe test stopped early: ${e.message}`); }
 finally {
   await cleanup();
   const passed = results.filter((r) => r.pass).length;
-  fs.writeFileSync(new URL("../security-results.json", import.meta.url), JSON.stringify({ ran_at: new Date().toISOString(), site: SITE, passed, total: results.length, results }, null, 2));
+  fs.writeFileSync(new URL(`../security-results${LIVE ? "-live" : ""}.json`, import.meta.url), JSON.stringify({ target: LIVE ? "live" : "practice", ran_at: new Date().toISOString(), site: SITE, passed, total: results.length, results }, null, 2));
   console.log(`\n${passed === results.length ? "🛡️" : "⚠️"}  ${passed} of ${results.length} passed · test accounts removed · saved to security-results.json\n`);
 }
